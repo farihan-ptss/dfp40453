@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Pembelajaran Interaktif — Sesi 4: Pembangunan Aplikasi Android Pertama</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        code, pre, textarea.code-editor {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Android Phone Frame Shadow */
+        .phone-frame {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 10px #1e293b, 0 0 0 13px #334155;
+        }
+        /* Smooth tab transitions */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- Brand & Session Info -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-500/20 border border-emerald-500/40 p-2.5 rounded-xl text-emerald-400">
+                        <i data-lucide="smartphone" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-md">Sesi 4 • 120 Minit</span>
+                            <span class="text-xs text-slate-400 hidden sm:inline">Pembangunan Aplikasi Mudah Alih</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">Hub Pembelajaran: Aplikasi Android Pertama (XML)</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex overflow-x-auto pb-1 md:pb-0 gap-1.5" aria-label="Menu Utama">
+                    <button onclick="switchTab('nota')" id="btn-nota" class="nav-btn active flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow-sm whitespace-nowrap">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>1. Nota & Konsep</span>
+                    </button>
+                    <button onclick="switchTab('corak')" id="btn-corak" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all whitespace-nowrap">
+                        <i data-lucide="code-2" class="w-4 h-4"></i>
+                        <span>2. Bank Corak Kod</span>
+                    </button>
+                    <button onclick="switchTab('simulator')" id="btn-simulator" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all whitespace-nowrap">
+                        <i data-lucide="play-circle" class="w-4 h-4"></i>
+                        <span>3. Makmal XML</span>
+                    </button>
+                    <button onclick="switchTab('aktiviti')" id="btn-aktiviti" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all whitespace-nowrap">
+                        <i data-lucide="check-square" class="w-4 h-4"></i>
+                        <span>4. Buku Kerja & Kuiz</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="info" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toast-msg">Mesej notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: NOTA & KONSEP (PART 1 TEACHING PLAN) -->
+        <!-- ========================================== -->
+        <section id="tab-nota" class="tab-content active space-y-8">
+            
+            <!-- Hero Learning Outcomes Banner -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-slate-700">
+                <div class="max-w-3xl">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-2">Hasil Pembelajaran Sesi 4</h2>
+                    <p class="text-slate-300 text-sm sm:text-base mb-6">Pada akhir sesi pembelajaran 2 jam (120 minit) ini, pelajar berupaya untuk menguasai asas reka bentuk antara muka pengguna (UI) Android:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-start gap-3 bg-white/10 p-3.5 rounded-xl backdrop-blur-sm border border-white/10">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium">Membina UI Android ringkas menggunakan kod XML.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/10 p-3.5 rounded-xl backdrop-blur-sm border border-white/10">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium">Mengenal pasti atribut-atribut umum XML.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/10 p-3.5 rounded-xl backdrop-blur-sm border border-white/10">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium">Mencipta komponen <code class="text-emerald-300">TextView</code> dan <code class="text-emerald-300">Button</code>.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/10 p-3.5 rounded-xl backdrop-blur-sm border border-white/10">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium">Melaksanakan aplikasi pada Emulator & membaiki ralat XML.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Component Explorer -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Komponen Asas UI Android</h3>
+                        <p class="text-sm text-slate-500">Klik pada kad komponen di bawah untuk melihat fungsi dan contoh penggunaannya.</p>
+                    </div>
+                    <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">Kandungan Pengajaran</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- LinearLayout -->
+                    <div class="p-5 rounded-2xl border-2 border-slate-100 hover:border-emerald-500 bg-slate-50/50 hover:bg-emerald-50/30 transition-all cursor-pointer group" onclick="showComponentDetail('LinearLayout')">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="layout-list" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg">LinearLayout</h4>
+                        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wide mt-0.5">Bekas Susun Atur (Container)</p>
+                        <p class="text-sm text-slate-600 mt-2">Menyusun komponen anak (child Views) secara menegak (vertical) atau melintang (horizontal).</p>
+                    </div>
+
+                    <!-- TextView -->
+                    <div class="p-5 rounded-2xl border-2 border-slate-100 hover:border-blue-500 bg-slate-50/50 hover:bg-blue-50/30 transition-all cursor-pointer group" onclick="showComponentDetail('TextView')">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="type" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg">TextView</h4>
+                        <p class="text-xs font-semibold text-blue-600 uppercase tracking-wide mt-0.5">Paparan Teks</p>
+                        <p class="text-sm text-slate-600 mt-2">Memaparkan teks statik atau maklumat pada skrin kepada pengguna.</p>
+                    </div>
+
+                    <!-- Button -->
+                    <div class="p-5 rounded-2xl border-2 border-slate-100 hover:border-purple-500 bg-slate-50/50 hover:bg-purple-50/30 transition-all cursor-pointer group" onclick="showComponentDetail('Button')">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg">Button</h4>
+                        <p class="text-xs font-semibold text-purple-600 uppercase tracking-wide mt-0.5">Komponen Butang</p>
+                        <p class="text-sm text-slate-600 mt-2">Membolehkan pengguna menekan butang untuk mencetuskan sesuatu tindakan.</p>
+                    </div>
+
+                    <!-- EditText -->
+                    <div class="p-5 rounded-2xl border-2 border-slate-100 hover:border-amber-500 bg-slate-50/50 hover:bg-amber-50/30 transition-all cursor-pointer group" onclick="showComponentDetail('EditText')">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="text-cursor-input" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg">EditText</h4>
+                        <p class="text-xs font-semibold text-amber-600 uppercase tracking-wide mt-0.5">Input Teks</p>
+                        <p class="text-sm text-slate-600 mt-2">Membolehkan pengguna menaip dan memasukkan input teks ke dalam aplikasi.</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Component Detail Box -->
+                <div id="comp-detail-box" class="mt-5 p-4 bg-slate-900 text-slate-200 rounded-xl border border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-emerald-400 font-bold" id="comp-detail-title">Tip Pensyarah:</span>
+                        <p class="text-sm mt-1" id="comp-detail-desc">Klik mana-mana kad komponen di atas untuk melihat sintaks XML terperinci atau cuba terus di Makmal XML.</p>
+                    </div>
+                    <button onclick="switchTab('simulator')" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs rounded-lg shrink-0 transition-colors">
+                        Cuba di Makmal XML &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Attributes & Width/Height Patterns -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- XML Attributes Table -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Atribut Penting XML (XML Attributes)</h3>
+                    <p class="text-sm text-slate-500 mb-4">Atribut menentukan rupa bentuk, saiz, dan identiti setiap komponen dalam <code class="text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">activity_main.xml</code>.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                                    <th class="py-3 px-4 rounded-tl-lg">Atribut</th>
+                                    <th class="py-3 px-4 rounded-tr-lg">Fungsi & Penerangan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:id</td>
+                                    <td class="py-3 px-4 text-slate-700">Memberi identiti unik kepada View (cth: <code class="bg-slate-100 px-1 rounded">@+id/tvTitle</code>).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:layout_width</td>
+                                    <td class="py-3 px-4 text-slate-700">Menentukan kelebaran sesuatu View.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:layout_height</td>
+                                    <td class="py-3 px-4 text-slate-700">Menentukan ketinggian sesuatu View.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:text</td>
+                                    <td class="py-3 px-4 text-slate-700">Menentukan teks yang akan dipaparkan pada komponen.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:textSize</td>
+                                    <td class="py-3 px-4 text-slate-700">Menentukan saiz fon teks (menggunakan unit <code class="bg-slate-100 px-1 rounded">sp</code>).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:orientation</td>
+                                    <td class="py-3 px-4 text-slate-700">Menentukan arah susunan LinearLayout (<code class="bg-slate-100 px-1 rounded">vertical</code> atau <code class="bg-slate-100 px-1 rounded">horizontal</code>).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-mono font-semibold text-blue-600">android:padding</td>
+                                    <td class="py-3 px-4 text-slate-700">Menambah ruang jarak di bahagian dalam View atau bekas layout.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Width, Height & Unit Patterns -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Corak Saiz & Unit</h3>
+                        <p class="text-sm text-slate-500 mb-4">Nilai standard untuk dimensi komponen dan teks dalam Android.</p>
+                        
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono font-bold text-emerald-800 text-sm">match_parent</span>
+                                    <span class="text-[11px] font-semibold bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded">Dimensi</span>
+                                </div>
+                                <p class="text-xs text-emerald-900 mt-1">Memenuhi keseluruhan ruang lebar atau tinggi bekas induk (parent) yang tersedia.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono font-bold text-blue-800 text-sm">wrap_content</span>
+                                    <span class="text-[11px] font-semibold bg-blue-200 text-blue-900 px-2 py-0.5 rounded">Dimensi</span>
+                                </div>
+                                <p class="text-xs text-blue-900 mt-1">Saiz komponen dilaraskan secara automatik mengikut saiz kandungan/teks di dalamnya.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono font-bold text-purple-800 text-sm">dp (Density-independent)</span>
+                                    <span class="text-[11px] font-semibold bg-purple-200 text-purple-900 px-2 py-0.5 rounded">Unit Layout</span>
+                                </div>
+                                <p class="text-xs text-purple-900 mt-1">Unit ukuran bebas ketumpatan skrin untuk padding, margin, lebar, dan tinggi.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono font-bold text-amber-800 text-sm">sp (Scale-independent)</span>
+                                    <span class="text-[11px] font-semibold bg-amber-200 text-amber-900 px-2 py-0.5 rounded">Unit Teks</span>
+                                </div>
+                                <p class="text-xs text-amber-900 mt-1">Unit ukuran berskala yang digunakan khusus untuk saiz teks (<code class="font-mono">textSize</code>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 2: BANK CORAK KOD (PART 2 CODE PATTERN BANK) -->
+        <!-- ============================================== -->
+        <section id="tab-corak" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Bank Corak Kod XML (Code Pattern Bank)</h2>
+                    <p class="text-sm text-slate-500">Salin templat kod di bawah atau muatkan terus ke dalam Makmal XML untuk melihat hasil paparan.</p>
+                </div>
+                <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl self-start sm:self-center">Bahagian 2 • Rujukan Pantas</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pattern 1: LinearLayout -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Corak 1</span>
+                            <h3 class="font-bold text-slate-900">Bekas Susun Atur (LinearLayout)</h3>
+                        </div>
+                        <button onclick="copyPattern('code-p1')" class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-grow">
+<pre id="code-p1"><code>&lt;LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;!-- Komponen anak diletakkan di sini --&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+                    </div>
+                    <div class="p-4 bg-white text-xs text-slate-600 border-t border-slate-100">
+                        <strong>Tujuan:</strong> Mencipta bekas utama susun atur. Orientasi <code class="text-slate-900 font-semibold">vertical</code> menyusun komponen dari atas ke bawah secara berturutan.
+                    </div>
+                </div>
+
+                <!-- Pattern 2: TextView -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-600 uppercase">Corak 2</span>
+                            <h3 class="font-bold text-slate-900">Komponen Teks (TextView)</h3>
+                        </div>
+                        <button onclick="copyPattern('code-p2')" class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-grow">
+<pre id="code-p2"><code>&lt;TextView
+    android:id="@+id/tvTitle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Welcome to Android"
+    android:textSize="24sp" /&gt;</code></pre>
+                    </div>
+                    <div class="p-4 bg-white text-xs text-slate-600 border-t border-slate-100">
+                        <strong>Tujuan:</strong> Memaparkan teks kepada pengguna. Pastikan tag ditutup dengan <code class="text-slate-900 font-semibold">/&gt;</code>.
+                    </div>
+                </div>
+
+                <!-- Pattern 3: Button -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-purple-600 uppercase">Corak 3</span>
+                            <h3 class="font-bold text-slate-900">Komponen Butang (Button)</h3>
+                        </div>
+                        <button onclick="copyPattern('code-p3')" class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-grow">
+<pre id="code-p3"><code>&lt;Button
+    android:id="@+id/btnStart"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="START" /&gt;</code></pre>
+                    </div>
+                    <div class="p-4 bg-white text-xs text-slate-600 border-t border-slate-100">
+                        <strong>Nota:</strong> Butang boleh diklik pada UI, namun tindakan logik hanya berlaku apabila kod Java/Kotlin ditambah dalam <code class="text-slate-900 font-semibold">MainActivity</code>.
+                    </div>
+                </div>
+
+                <!-- Pattern 4: View ID Naming Convention -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-amber-600 uppercase">Corak 4</span>
+                            <h3 class="font-bold text-slate-900">Konvensyen Penamaan ID View</h3>
+                        </div>
+                        <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">Amalan Terbaik</span>
+                    </div>
+                    <div class="p-4 flex-grow">
+                        <p class="text-xs text-slate-600 mb-3">Gunakan format <strong>Awalan (Prefix) + Nama Komponen</strong> (<code class="bg-slate-100 px-1 rounded">android:id="@+id/btnStart"</code>):</p>
+                        <table class="w-full text-left text-xs border border-slate-200 rounded-lg overflow-hidden">
+                            <thead class="bg-slate-100 text-slate-700">
+                                <tr>
+                                    <th class="py-2 px-3">Komponen</th>
+                                    <th class="py-2 px-3">Awalan</th>
+                                    <th class="py-2 px-3">Contoh ID</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-mono">
+                                <tr>
+                                    <td class="py-2 px-3 font-sans font-medium">TextView</td>
+                                    <td class="py-2 px-3 text-blue-600">tv</td>
+                                    <td class="py-2 px-3">tvTitle, tvMessage</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-sans font-medium">Button</td>
+                                    <td class="py-2 px-3 text-purple-600">btn</td>
+                                    <td class="py-2 px-3">btnStart, btnSubmit</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-sans font-medium">EditText</td>
+                                    <td class="py-2 px-3 text-amber-600">et</td>
+                                    <td class="py-2 px-3">etName, etEmail</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-sans font-medium">ImageView</td>
+                                    <td class="py-2 px-3 text-emerald-600">iv</td>
+                                    <td class="py-2 px-3">ivLogo, ivBanner</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 bg-slate-50 text-[11px] text-slate-500 border-t border-slate-100">
+                        *Awalan ini adalah konvensyen standard bilik darjah bagi memudahkan rujukan ID dalam Java.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 3: MAKMAL XML INTERAKTIF (LIVE ANDROID SIMULATOR)   -->
+        <!-- ======================================================= -->
+        <section id="tab-simulator" class="tab-content space-y-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-5 h-5 text-emerald-600"></i>
+                        Makmal Simulator XML Android
+                    </h2>
+                    <p class="text-sm text-slate-500">Tulis atau sunting kod XML di sebelah kiri dan lihat pratonton langsung pada skrin Emulator di sebelah kanan.</p>
+                </div>
+                
+                <!-- Preset Templates Selector -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500">Muatkan Templat:</span>
+                    <button onclick="loadPreset('demo')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
+                        Demo Pensyarah
+                    </button>
+                    <button onclick="loadPreset('aktiviti2')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-colors">
+                        Aktiviti 2: Student Welcome
+                    </button>
+                    <button onclick="loadPreset('aktiviti4')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors">
+                        Aktiviti 4: Campus App (PTSS)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Split Editor & Emulator Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left: XML Code Editor -->
+                <div class="lg:col-span-7 bg-slate-900 rounded-2xl shadow-lg border border-slate-800 overflow-hidden flex flex-col">
+                    <!-- Android Studio style tab bar -->
+                    <div class="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="flex items-center gap-1.5 bg-slate-800 text-emerald-400 text-xs font-mono px-3 py-1 rounded-md border border-slate-700">
+                                <i data-lucide="file-code" class="w-3.5 h-3.5"></i> activity_main.xml
+                            </span>
+                            <span id="xml-status-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">
+                                Sintaks Sah
+                            </span>
+                        </div>
+                        <button onclick="renderXML()" class="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors shadow">
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Jalankan (Run)
+                        </button>
+                    </div>
+
+                    <!-- Textarea Editor -->
+                    <div class="relative">
+                        <textarea id="xml-editor" rows="20" spellcheck="false" oninput="renderXML()" class="code-editor w-full bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm leading-relaxed focus:outline-none resize-y" placeholder="Taip kod XML Android anda di sini..."></textarea>
+                    </div>
+
+                    <!-- Error Console Output -->
+                    <div id="xml-error-panel" class="hidden bg-red-950/90 border-t border-red-800 p-3.5 text-red-200 text-xs flex items-start gap-2.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-red-300">Ralat Sintaks XML Dikesan:</p>
+                            <p id="xml-error-text" class="mt-0.5 font-mono"></p>
+                        </div>
+                    </div>
+
+                    <!-- Component Inspector Bar -->
+                    <div class="bg-slate-950 px-4 py-3 border-t border-slate-800 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+                        <span>Tip: Gunakan <code class="text-emerald-400">android:gravity="center"</code> untuk menengahkan teks.</span>
+                        <span id="view-count">0 Komponen dikesan</span>
+                    </div>
+                </div>
+
+                <!-- Right: Android Emulator Preview -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-200/70 rounded-2xl p-6 border border-slate-300/80">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Pixel Emulator • Android 14 (API 34)
+                    </div>
+
+                    <!-- Phone Frame -->
+                    <div class="phone-frame w-full max-w-[320px] h-[560px] bg-white rounded-[2.2rem] overflow-hidden flex flex-col relative">
+                        <!-- Status Bar -->
+                        <div class="bg-slate-900 text-white px-5 py-2 flex items-center justify-between text-[11px] font-medium select-none">
+                            <span>16:25</span>
+                            <div class="w-16 h-3.5 bg-black rounded-full"></div>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="wifi" class="w-3 h-3"></i>
+                                <i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+
+                        <!-- App Action Bar -->
+                        <div class="bg-slate-800 text-white px-4 py-3 text-sm font-semibold shadow-sm flex items-center justify-between">
+                            <span id="emulator-app-title">MyFirstApplication</span>
+                            <span class="text-[10px] bg-slate-700 px-2 py-0.5 rounded text-slate-300">XML Preview</span>
+                        </div>
+
+                        <!-- Rendered Android Screen Canvas -->
+                        <div id="emulator-screen" class="flex-grow bg-white overflow-y-auto flex flex-col transition-all">
+                            <!-- Dynamic XML Views Render Here -->
+                        </div>
+
+                        <!-- Android Navigation Gesture Bar -->
+                        <div class="bg-white py-2 flex justify-center border-t border-slate-100">
+                            <div class="w-28 h-1 bg-slate-800 rounded-full opacity-40"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Inspector Feedback -->
+                    <div id="emulator-click-log" class="mt-4 w-full max-w-[320px] bg-white p-3 rounded-xl border border-slate-200 text-xs text-center text-slate-600 shadow-sm">
+                        Klik mana-mana komponen pada skrin telefon di atas untuk memeriksa ID & atributnya.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 4: BUKU KERJA & AKTIVITI INTERAKTIF (PART 3 WORKBOOK)  -->
+        <!-- ========================================================== -->
+        <section id="tab-aktiviti" class="tab-content space-y-8">
+            
+            <!-- Progress Header -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Buku Kerja & Aktiviti Pengukuhan (Bahagian 3)</h2>
+                    <p class="text-sm text-slate-500">Lengkapkan keempat-empat aktiviti di bawah untuk menguji kefahaman anda tentang XML Android.</p>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-100 px-4 py-2.5 rounded-xl">
+                    <span class="text-xs font-semibold text-slate-600">Status Semakan:</span>
+                    <span id="overall-score" class="text-sm font-bold text-emerald-600">Sedia untuk dijawab</span>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 1: XML READING ACTIVITY -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Aktiviti 1 • 15 Minit</span>
+                        <h3 class="text-lg font-bold text-slate-900">Aktiviti Membaca Kod XML (XML Reading)</h3>
+                    </div>
+                    <span class="text-xs bg-white border border-slate-200 px-3 py-1 rounded-full font-medium text-slate-600">Individu</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Code Snippet to Study -->
+                    <div class="lg:col-span-5">
+                        <p class="text-sm text-slate-600 mb-3 font-medium">Teliti kod XML di bawah dan jawab 6 soalan berkaitan:</p>
+                        <div class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto border border-slate-800">
+<pre><code>&lt;TextView
+    android:id="@+id/tvStudent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Student Information" /&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Questions -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">1. Apakah komponen yang digunakan?</label>
+                                <select id="a1-q1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- Pilih jawapan --</option>
+                                    <option value="Button">Button</option>
+                                    <option value="TextView">TextView</option>
+                                    <option value="EditText">EditText</option>
+                                    <option value="LinearLayout">LinearLayout</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">2. Apakah nama ID komponen tersebut?</label>
+                                <input type="text" id="a1-q2" placeholder="cth: tvTitle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">3. Apakah teks yang dipaparkan?</label>
+                                <input type="text" id="a1-q3" placeholder="Masukkan teks tepat..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">4. Apakah nilai kelebaran (width)?</label>
+                                <select id="a1-q4" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- Pilih jawapan --</option>
+                                    <option value="match_parent">match_parent</option>
+                                    <option value="wrap_content">wrap_content</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">5. Apakah nilai ketinggian (height)?</label>
+                                <select id="a1-q5" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- Pilih jawapan --</option>
+                                    <option value="match_parent">match_parent</option>
+                                    <option value="wrap_content">wrap_content</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">6. Apakah tujuan <code class="text-blue-600">wrap_content</code>?</label>
+                                <select id="a1-q6" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- Pilih jawapan --</option>
+                                    <option value="full">Memenuhi keseluruhan skrin induk</option>
+                                    <option value="content">Melaraskan saiz mengikut kandungan di dalamnya</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="checkActivity1()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl transition-colors shadow-sm">
+                                Semak Jawapan Aktiviti 1
+                            </button>
+                            <div id="a1-feedback" class="text-sm font-medium"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 2: UI RECONSTRUCTION -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Aktiviti 2 • 15 Minit</span>
+                        <h3 class="text-lg font-bold text-slate-900">Pembinaan Semula UI (Student Welcome Screen)</h3>
+                    </div>
+                    <button onclick="loadPresetAndSwitch('aktiviti2')" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Bina di Makmal XML
+                    </button>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                    <!-- Target Mockup Visual -->
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Paparan Sasaran (Target UI):</p>
+                        <div class="border-2 border-slate-200 rounded-2xl p-6 bg-white shadow-inner text-center space-y-4">
+                            <div class="pb-3 border-b border-slate-100 font-bold text-slate-900 tracking-wide text-sm">
+                                STUDENT WELCOME
+                            </div>
+                            <div class="pt-2">
+                                <h4 class="text-lg font-semibold text-slate-800">Welcome to Mobile Application Development</h4>
+                                <p class="text-sm text-slate-500 mt-1">Learn Android. Build Apps. Solve Problems.</p>
+                            </div>
+                            <div class="pt-2">
+                                <div class="w-full py-3 bg-blue-100 text-slate-900 font-bold text-xs tracking-wider rounded-xl">
+                                    START LEARNING
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Requirements Table -->
+                    <div>
+                        <p class="text-sm text-slate-600 mb-3">Bina kod XML yang memenuhi kesemua spesifikasi berikut menggunakan ID yang sesuai (cth: <code class="bg-slate-100 px-1 rounded">tvTitle</code>, <code class="bg-slate-100 px-1 rounded">btnStartLearning</code>):</p>
+                        <table class="w-full text-left text-xs border border-slate-200 rounded-xl overflow-hidden">
+                            <thead class="bg-slate-100 text-slate-700">
+                                <tr>
+                                    <th class="py-2.5 px-3">Komponen</th>
+                                    <th class="py-2.5 px-3">Keperluan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold">Layout</td>
+                                    <td class="py-2.5 px-3"><code>LinearLayout</code> dengan orientasi <code>vertical</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold">TextView 1</td>
+                                    <td class="py-2.5 px-3">Tajuk: "STUDENT WELCOME"</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold">TextView 2</td>
+                                    <td class="py-2.5 px-3">Mesej alu-aluan: "Welcome to Mobile Application Development"</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold">TextView 3</td>
+                                    <td class="py-2.5 px-3">Mesej motivasi: "Learn Android. Build Apps. Solve Problems."</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold">Button</td>
+                                    <td class="py-2.5 px-3">Teks butang: "START LEARNING"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 3: DEBUGGING XML -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Aktiviti 3 • 15 Minit</span>
+                        <h3 class="text-lg font-bold text-slate-900">Nyahpepijat Kod XML & Rujukan ID (Debugging)</h3>
+                    </div>
+                    <span class="text-xs bg-white border border-slate-200 px-3 py-1 rounded-full font-medium text-slate-600">Penyelesaian Masalah</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Error Case 1 -->
+                    <div class="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <span class="text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-1 rounded-md">Kes Ralat 1: Sintaks XML</span>
+                        <div class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto">
+<pre>&lt;TextView
+    android:id="@+id/tvMessage"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Hello Android"
+    android:textSize="20sp"</pre>
+                        </div>
+                        <p class="text-xs text-slate-700 font-semibold">Apakah simbol yang tertinggal pada penghujung kod di atas?</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="a3-q1" placeholder="Taip simbol (cth: />)" class="flex-grow rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono bg-white focus:border-rose-500 focus:outline-none">
+                            <button onclick="checkActivity3Case1()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition-colors">Semak</button>
+                        </div>
+                        <p id="a3-f1" class="text-xs font-medium"></p>
+                    </div>
+
+                    <!-- Error Case 2 -->
+                    <div class="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-md">Kes Ralat 2: Ketidakpadanan ID (XML & Java)</span>
+                        <div class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto">
+<pre>&lt;!-- Dalam XML --&gt;
+&lt;Button
+    android:id="@+id/btnStart"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="START" /&gt;
+
+// Dalam Java (MainActivity.java)
+findViewById(R.id.btnSubmit);</pre>
+                        </div>
+                        <p class="text-xs text-slate-700 font-semibold">Mengapakah ralat berlaku apabila kod Java di atas dilaksanakan?</p>
+                        <select id="a3-q2" onchange="checkActivity3Case2()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white focus:border-amber-500 focus:outline-none">
+                            <option value="">-- Pilih punca masalah --</option>
+                            <option value="wrong_type">Komponen sepatutnya TextView bukan Button</option>
+                            <option value="mismatch">ID dalam XML (btnStart) tidak sepadan dengan rujukan ID dalam Java (btnSubmit)</option>
+                            <option value="missing_tag">Tag Button tidak ditutup dengan betul</option>
+                        </select>
+                        <p id="a3-f2" class="text-xs font-medium"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITI 4: INDEPENDENT CHALLENGE & CHECKLIST -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 bg-emerald-950 text-white flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Aktiviti 4 • Cabaran Kendiri (10 Minit)</span>
+                        <h3 class="text-lg font-bold">Aplikasi Selamat Datang Kampus (My Campus Welcome App)</h3>
+                    </div>
+                    <button onclick="loadPresetAndSwitch('aktiviti4')" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5">
+                        <i data-lucide="rocket" class="w-4 h-4"></i> Uji Cabaran di Makmal XML
+                    </button>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Challenge Instructions & Suggested Interface -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-sm text-slate-600">Bina satu skrin aplikasi Android untuk kampus anda (cth: <strong>PTSS</strong>) yang mengandungi tajuk aplikasi, mesej alu-aluan, penerangan ringkas, serta satu butang tindakan menggunakan <code class="bg-slate-100 px-1 rounded">LinearLayout</code>.</p>
+                        
+                        <!-- Suggested Mockup -->
+                        <div class="border-2 border-emerald-100 rounded-2xl p-6 bg-emerald-50/20 text-center space-y-3">
+                            <div class="pb-2 border-b border-slate-200/80 font-bold text-slate-900 tracking-wide text-sm">
+                                CAMPUS APP
+                            </div>
+                            <div class="pt-1">
+                                <h4 class="text-lg font-semibold text-slate-800">Welcome to PTSS</h4>
+                                <p class="text-sm text-slate-500 mt-1">Your digital campus companion.</p>
+                            </div>
+                            <div class="pt-2">
+                                <div class="w-full py-3 bg-emerald-100/90 text-slate-900 font-bold text-xs tracking-wider rounded-xl">
+                                    EXPLORE
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Submission Checklist -->
+                    <div class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base mb-1">Senarai Semak Penghantaran</h4>
+                            <p class="text-xs text-slate-500 mb-4">Tandakan setiap keperluan di bawah sebelum menghantar tangkapan skrin (screenshot) Emulator anda.</p>
+                            
+                            <div class="space-y-2.5" id="submission-checklist">
+                                <label class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-400 transition-colors">
+                                    <input type="checkbox" onchange="updateChecklistProgress()" class="chk-item w-4 h-4 accent-emerald-600 rounded">
+                                    <span class="text-sm text-slate-700 font-medium">Aplikasi berjaya dijalankan (Runs)</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-400 transition-colors">
+                                    <input type="checkbox" onchange="updateChecklistProgress()" class="chk-item w-4 h-4 accent-emerald-600 rounded">
+                                    <span class="text-sm text-slate-700 font-medium">Tajuk aplikasi dipaparkan</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-400 transition-colors">
+                                    <input type="checkbox" onchange="updateChecklistProgress()" class="chk-item w-4 h-4 accent-emerald-600 rounded">
+                                    <span class="text-sm text-slate-700 font-medium">Mesej alu-aluan dipaparkan</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-400 transition-colors">
+                                    <input type="checkbox" onchange="updateChecklistProgress()" class="chk-item w-4 h-4 accent-emerald-600 rounded">
+                                    <span class="text-sm text-slate-700 font-medium">Butang (Button) dipaparkan</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-400 transition-colors">
+                                    <input type="checkbox" onchange="updateChecklistProgress()" class="chk-item w-4 h-4 accent-emerald-600 rounded">
+                                    <span class="text-sm text-slate-700 font-medium">ID XML yang sesuai digunakan</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-emerald-400 transition-colors">
+                                    <input type="checkbox" onchange="updateChecklistProgress()" class="chk-item w-4 h-4 accent-emerald-600 rounded">
+                                    <span class="text-sm text-slate-700 font-medium">Tangkapan skrin (Screenshot) dihantar</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Kemajuan Tugasan:</span>
+                            <span id="checklist-status" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">0 / 6 Selesai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p><strong>Sesi 4:</strong> Pembangunan Aplikasi Android Pertama (XML UI & Layout) • Modul Pembelajaran Interaktif</p>
+            <p>Direka khas untuk sesi amali makmal Android Studio.</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Preset XML Templates based on Teaching Plan & Activities
+        const xmlPresets = {
+            demo: `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Welcome to Android"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="My First Mobile Application"
+        android:textSize="18sp"
+        android:paddingTop="8dp" />
+
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="START"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>`,
+
+            aktiviti2: `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutStudentWelcome"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT WELCOME"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvWelcomeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Welcome to Mobile Application Development"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:paddingTop="12dp" />
+
+    <TextView
+        android:id="@+id/tvMotivation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Learn Android. Build Apps. Solve Problems."
+        android:textSize="14sp"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnStartLearning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="START LEARNING" />
+
+</LinearLayout>`,
+
+            aktiviti4: `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutCampus"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvAppTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CAMPUS APP"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvCampusWelcome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Welcome to PTSS"
+        android:textSize="22sp"
+        android:gravity="center"
+        android:paddingTop="12dp" />
+
+    <TextView
+        android:id="@+id/tvCampusDesc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your digital campus companion."
+        android:textSize="15sp"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnExplore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="EXPLORE" />
+
+</LinearLayout>`
+        };
+
+        // Toast Notification Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-msg');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Tab Navigation Controller
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Reset all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-slate-950', 'font-semibold', 'shadow-sm');
+                btn.classList.add('text-slate-300', 'font-medium', 'hover:bg-slate-800', 'hover:text-white');
+            });
+
+            // Activate selected tab
+            document.getElementById('tab-' + tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-300', 'font-medium', 'hover:bg-slate-800', 'hover:text-white');
+            activeBtn.classList.add('bg-emerald-500', 'text-slate-950', 'font-semibold', 'shadow-sm');
+
+            if (tabId === 'simulator') {
+                renderXML();
+            }
+        }
+
+        // Component Explorer Interaction (Tab 1)
+        function showComponentDetail(compName) {
+            const details = {
+                LinearLayout: {
+                    title: 'LinearLayout — Bekas Susun Atur Utama',
+                    desc: 'Wajib mempunyai atribut android:orientation="vertical" atau "horizontal". Semua komponen anak di dalamnya akan disusun mengikut arah tersebut.'
+                },
+                TextView: {
+                    title: 'TextView — Paparan Teks Statik',
+                    desc: 'Gunakan atribut android:text="..." untuk menetapkan kandungan teks dan android:textSize="20sp" untuk melaraskan saiz tulisan.'
+                },
+                Button: {
+                    title: 'Button — Butang Interaktif',
+                    desc: 'Mewujudkan butang yang boleh ditekan pengguna. Berikan ID seperti android:id="@+id/btnStart" supaya boleh dirujuk dalam fail Java.'
+                },
+                EditText: {
+                    title: 'EditText — Kotak Input Pengguna',
+                    desc: 'Membenarkan pengguna menaip teks (cth: nama atau kata laluan). Biasanya menggunakan awalan ID "et" seperti android:id="@+id/etName".'
+                }
+            };
+
+            const info = details[compName];
+            if (info) {
+                document.getElementById('comp-detail-title').textContent = info.title;
+                document.getElementById('comp-detail-desc').textContent = info.desc;
+            }
+        }
+
+        // Copy Code Pattern (Tab 2)
+        function copyPattern(elementId) {
+            const codeText = document.getElementById(elementId).innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            showToast('Kod XML berjaya disalin ke papan keratan!');
+        }
+
+        // Load Preset into XML Simulator
+        function loadPreset(presetKey) {
+            const editor = document.getElementById('xml-editor');
+            editor.value = xmlPresets[presetKey];
+            renderXML();
+            showToast('Templat kod dimuatkan ke dalam editor.');
+        }
+
+        function loadPresetAndSwitch(presetKey) {
+            switchTab('simulator');
+            loadPreset(presetKey);
+        }
+
+        // Parse and Render XML onto Emulator Canvas
+        function renderXML() {
+            const rawXml = document.getElementById('xml-editor').value.trim();
+            const screen = document.getElementById('emulator-screen');
+            const errorPanel = document.getElementById('xml-error-panel');
+            const errorText = document.getElementById('xml-error-text');
+            const statusBadge = document.getElementById('xml-status-badge');
+            const viewCountEl = document.getElementById('view-count');
+
+            screen.innerHTML = '';
+
+            if (!rawXml) {
+                viewCountEl.textContent = '0 Komponen dikesan';
+                return;
+            }
+
+            try {
+                // Ensure android namespace is declared so DOMParser doesn't fail if user omits xmlns:android
+                let parsableXml = rawXml;
+                if (!parsableXml.includes('xmlns:android=')) {
+                    parsableXml = parsableXml.replace(/<([a-zA-Z0-9_.]+)/, '<$1 xmlns:android="http://schemas.android.com/apk/res/android"');
+                }
+
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(parsableXml, 'text/xml');
+                const parserError = xmlDoc.querySelector('parsererror');
+
+                if (parserError) {
+                    throw new Error(parserError.textContent.split('\n')[0] || 'Tag XML tidak ditutup atau struktur tidak sah.');
+                }
+
+                // Hide error state
+                errorPanel.classList.add('hidden');
+                statusBadge.textContent = 'Sintaks Sah';
+                statusBadge.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
+
+                const rootNode = xmlDoc.documentElement;
+                let count = 0;
+
+                function buildAndroidNode(xmlNode) {
+                    if (xmlNode.nodeType !== 1) return null; // Only Element nodes
+                    count++;
+
+                    const tagName = xmlNode.tagName;
+                    const idAttr = xmlNode.getAttribute('android:id') || '(tiada ID)';
+                    const widthAttr = xmlNode.getAttribute('android:layout_width') || 'wrap_content';
+                    const heightAttr = xmlNode.getAttribute('android:layout_height') || 'wrap_content';
+                    const textAttr = xmlNode.getAttribute('android:text') || '';
+                    const textSizeAttr = xmlNode.getAttribute('android:textSize') || '';
+                    const textStyleAttr = xmlNode.getAttribute('android:textStyle') || '';
+                    const orientationAttr = xmlNode.getAttribute('android:orientation') || 'vertical';
+                    const gravityAttr = xmlNode.getAttribute('android:gravity') || '';
+                    const paddingAttr = xmlNode.getAttribute('android:padding') || '';
+                    const paddingTopAttr = xmlNode.getAttribute('android:paddingTop') || '';
+                    const paddingBottomAttr = xmlNode.getAttribute('android:paddingBottom') || '';
+                    const marginTopAttr = xmlNode.getAttribute('android:layout_marginTop') || '';
+
+                    const el = document.createElement('div');
+
+                    // Apply Width
+                    if (widthAttr === 'match_parent') {
+                        el.style.width = '100%';
+                    } else if (widthAttr === 'wrap_content') {
+                        el.style.width = 'fit-content';
+                    } else if (widthAttr.endsWith('dp')) {
+                        el.style.width = widthAttr.replace('dp', 'px');
+                    }
+
+                    // Apply Height
+                    if (heightAttr === 'match_parent') {
+                        el.style.flexGrow = '1';
+                    } else if (heightAttr.endsWith('dp')) {
+                        el.style.height = heightAttr.replace('dp', 'px');
+                    }
+
+                    // Apply Padding & Margin
+                    if (paddingAttr.endsWith('dp')) el.style.padding = paddingAttr.replace('dp', 'px');
+                    if (paddingTopAttr.endsWith('dp')) el.style.paddingTop = paddingTopAttr.replace('dp', 'px');
+                    if (paddingBottomAttr.endsWith('dp')) el.style.paddingBottom = paddingBottomAttr.replace('dp', 'px');
+                    if (marginTopAttr.endsWith('dp')) el.style.marginTop = marginTopAttr.replace('dp', 'px');
+
+                    // Gravity alignment
+                    if (gravityAttr.includes('center')) {
+                        el.style.textAlign = 'center';
+                        el.style.alignItems = 'center';
+                    }
+
+                    // Component Specific Rendering
+                    if (tagName.includes('LinearLayout') || tagName.includes('ConstraintLayout')) {
+                        el.style.display = 'flex';
+                        el.style.flexDirection = orientationAttr === 'horizontal' ? 'row' : 'column';
+                        if (orientationAttr === 'horizontal') el.style.gap = '8px';
+
+                        Array.from(xmlNode.children).forEach(child => {
+                            const childEl = buildAndroidNode(child);
+                            if (childEl) el.appendChild(childEl);
+                        });
+                    } else if (tagName === 'TextView') {
+                        el.textContent = textAttr;
+                        el.style.color = '#1e293b';
+                        el.style.lineHeight = '1.4';
+                        if (textSizeAttr.endsWith('sp')) {
+                            el.style.fontSize = textSizeAttr.replace('sp', 'px');
+                        } else {
+                            el.style.fontSize = '15px';
+                        }
+                        if (textStyleAttr === 'bold') el.style.fontWeight = '700';
+                        el.className = 'cursor-pointer hover:outline hover:outline-1 hover:outline-blue-400 rounded transition-all';
+                    } else if (tagName === 'Button') {
+                        const btn = document.createElement('button');
+                        btn.textContent = textAttr || 'BUTTON';
+                        btn.className = 'bg-blue-100 hover:bg-blue-200 active:scale-[0.98] text-slate-900 font-bold text-xs tracking-wider py-3 px-5 rounded-xl shadow-sm transition-all cursor-pointer';
+                        if (widthAttr === 'match_parent') btn.style.width = '100%';
+                        el.appendChild(btn);
+                    } else if (tagName === 'EditText') {
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.placeholder = xmlNode.getAttribute('android:hint') || textAttr || 'Masukkan teks...';
+                        input.className = 'border-b-2 border-slate-400 focus:border-emerald-600 px-2 py-2 text-sm text-slate-800 bg-slate-50 w-full focus:outline-none';
+                        el.appendChild(input);
+                    } else {
+                        // Generic fallback view
+                        el.textContent = `<${tagName}> ${textAttr}`;
+                        el.className = 'p-2 border border-dashed border-slate-300 text-xs text-slate-500 rounded';
+                    }
+
+                    // Click Inspector Handler
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const logBox = document.getElementById('emulator-click-log');
+                        logBox.innerHTML = `<span class="font-bold text-emerald-700">&lt;${tagName}&gt;</span> diklik • ID: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-900">${idAttr}</code>`;
+                    });
+
+                    return el;
+                }
+
+                const renderedRoot = buildAndroidNode(rootNode);
+                if (renderedRoot) {
+                    screen.appendChild(renderedRoot);
+                }
+                viewCountEl.textContent = `${count} Komponen dikesan`;
+
+            } catch (err) {
+                errorPanel.classList.remove('hidden');
+                errorText.textContent = err.message;
+                statusBadge.textContent = 'Ralat XML';
+                statusBadge.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400';
+                viewCountEl.textContent = '0 Komponen (Ralat)';
+            }
+        }
+
+        // Activity 1 Checker
+        function checkActivity1() {
+            const q1 = document.getElementById('a1-q1').value;
+            const q2 = document.getElementById('a1-q2').value.trim();
+            const q3 = document.getElementById('a1-q3').value.trim();
+            const q4 = document.getElementById('a1-q4').value;
+            const q5 = document.getElementById('a1-q5').value;
+            const q6 = document.getElementById('a1-q6').value;
+
+            let score = 0;
+            if (q1 === 'TextView') score++;
+            if (q2 === 'tvStudent' || q2 === '@+id/tvStudent') score++;
+            if (q3 === 'Student Information') score++;
+            if (q4 === 'match_parent') score++;
+            if (q5 === 'wrap_content') score++;
+            if (q6 === 'content') score++;
+
+            const fb = document.getElementById('a1-feedback');
+            if (score === 6) {
+                fb.innerHTML = '<span class="text-emerald-600 font-bold flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> Tahniah! Semua 6 jawapan tepat (6/6).</span>';
+                showToast('Aktiviti 1 selesai dengan markah penuh!');
+            } else {
+                fb.innerHTML = `<span class="text-amber-600 font-semibold">Skor anda: ${score}/6. Semak semula atribut id, text, width, dan height pada kod di sebelah kiri.</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        // Activity 3 Case 1 Checker
+        function checkActivity3Case1() {
+            const ans = document.getElementById('a3-q1').value.trim();
+            const fb = document.getElementById('a3-f1');
+            if (ans === '/>' || ans === '>') {
+                fb.innerHTML = '<span class="text-emerald-600 font-bold">Tepat sekali! Tag penutup sendiri <code class="bg-emerald-50 px-1 rounded">/&gt;</code> tertinggal pada akhir komponen TextView.</span>';
+            } else {
+                fb.innerHTML = '<span class="text-rose-600">Kurang tepat. Setiap tag XML terbuka perlu ditutup dengan simbol <code class="font-mono">/&gt;</code>.</span>';
+            }
+        }
+
+        // Activity 3 Case 2 Checker
+        function checkActivity3Case2() {
+            const val = document.getElementById('a3-q2').value;
+            const fb = document.getElementById('a3-f2');
+            if (val === 'mismatch') {
+                fb.innerHTML = '<span class="text-emerald-600 font-bold">Betul! ID dalam XML ialah <code class="font-mono">btnStart</code>, manakala Java mencari <code class="font-mono">btnSubmit</code>. Kedua-duanya mesti sama.</span>';
+            } else if (val !== '') {
+                fb.innerHTML = '<span class="text-rose-600">Cuba lagi. Perhatikan nama ID pada <code class="font-mono">android:id</code> dan dalam <code class="font-mono">R.id</code>.</span>';
+            } else {
+                fb.innerHTML = '';
+            }
+        }
+
+        // Activity 4 Checklist Progress
+        function updateChecklistProgress() {
+            const checkboxes = document.querySelectorAll('.chk-item');
+            const total = checkboxes.length;
+            let checked = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checked++;
+            });
+
+            const statusEl = document.getElementById('checklist-status');
+            statusEl.textContent = `${checked} / ${total} Selesai`;
+
+            if (checked === total) {
+                statusEl.className = 'text-xs font-bold text-white bg-emerald-600 px-2.5 py-1 rounded-lg';
+                showToast('Syabas! Semua senarai semak penghantaran telah lengkap.');
+            } else {
+                statusEl.className = 'text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg';
+            }
+        }
+
+        // Initialize Default XML in Simulator on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('xml-editor').value = xmlPresets.demo;
+            renderXML();
+        });
+    </script>
+</body>
+</html>

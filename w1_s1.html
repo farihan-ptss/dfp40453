@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAD Learning Hub — Week 1: Discover Android</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            android: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+    .arch-layer {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .arch-layer:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+      <span id="toast-icon" class="text-green-400 text-lg">✓</span>
+      <p id="toast-message" class="text-sm font-medium">Action completed</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Android Robot SVG Icon -->
+        <div class="w-11 h-11 rounded-2xl bg-android-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.6h17c0-1.98-1.3-3.75-2.9-5.12zM8.5 12.75c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm7 0c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zM5 16v4c0 .55.45 1 1 1h1v2.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V21h4v2.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V21h1c.55 0 1-.45 1-1v-4H5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-android-700 bg-android-100 px-2.5 py-0.5 rounded-full">Week 1 • Session 1</span>
+            <span class="text-xs font-medium text-slate-500">Mobile Application Development</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-0.5">Discover Android & Architecture Hub</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
+      <nav class="flex space-x-2 min-w-max" aria-label="Tabs">
+        <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+          <span>📚</span> Part 1: Teaching Plan & Architecture
+        </button>
+        <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+          <span>🧩</span> Part 2: Code Pattern Bank
+        </button>
+        <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+          <span>✍️</span> Part 3: Workbook & Activities (1–4)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ========================================================= -->
+    <!-- PART 1: TEACHING PLAN & LECTURER NOTES                    -->
+    <!-- ========================================================= -->
+    <section id="section-part1" class="space-y-8">
+      
+      <!-- Section A: Learning Outcomes -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-android-100 text-android-700 flex items-center justify-center text-sm font-extrabold">A</span>
+            Learning Outcomes
+          </h2>
+          <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Click items to mark self-check</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-5">At the end of this session, students should be able to:</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-android-500 hover:bg-android-50/40 cursor-pointer transition-all">
+            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-android-600 focus:ring-android-500 accent-green-600">
+            <span class="text-sm font-medium text-slate-800">Explain the basic concept of Android.</span>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-android-500 hover:bg-android-50/40 cursor-pointer transition-all">
+            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-android-600 focus:ring-android-500 accent-green-600">
+            <span class="text-sm font-medium text-slate-800">Identify Android versions and major Android features.</span>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-android-500 hover:bg-android-50/40 cursor-pointer transition-all">
+            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-android-600 focus:ring-android-500 accent-green-600">
+            <span class="text-sm font-medium text-slate-800">Identify Android device categories.</span>
+          </label>
+          <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-android-500 hover:bg-android-50/40 cursor-pointer transition-all">
+            <input type="checkbox" class="mt-1 w-5 h-5 rounded text-android-600 focus:ring-android-500 accent-green-600">
+            <span class="text-sm font-medium text-slate-800">Explain the simplified Android architecture.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Section B: Teaching Content Cards -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-6">
+          <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-extrabold">B</span>
+          Teaching Content Overview
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 1.1.1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-md transition-all">
+            <span class="inline-block text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg mb-3">1.1.1</span>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Android Versions</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Android platform releases and API levels (e.g., Android 14 / API 34).</p>
+          </div>
+          <!-- 1.1.2 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-md transition-all">
+            <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg mb-3">1.1.2</span>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Android Features</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">GPS, camera, Bluetooth, Wi-Fi, sensors, notifications, touch screen.</p>
+          </div>
+          <!-- 1.1.3 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-md transition-all">
+            <span class="inline-block text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg mb-3">1.1.3</span>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Android Devices</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Smartphone, tablet, smartwatch, Android TV, automotive.</p>
+          </div>
+          <!-- 1.1.4 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:shadow-md transition-all">
+            <span class="inline-block text-xs font-bold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg mb-3">1.1.4</span>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Android Architecture</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Applications, application framework, runtime/libraries, Linux kernel.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section C: Interactive Simplified Android Architecture Diagram -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-sm font-extrabold">C</span>
+              Lecturer Notes: Simplified Android Architecture
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">Click any architectural layer below to inspect its role and components.</p>
+          </div>
+          <span class="text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1.5 rounded-xl self-start">Top-to-Bottom Stack</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive Stack Diagram -->
+          <div class="lg:col-span-7 space-y-3">
+            <!-- Layer 1: Applications -->
+            <button onclick="selectArchLayer(0)" id="arch-btn-0" class="arch-layer w-full text-center p-5 rounded-2xl bg-sky-100 border-2 border-sky-400 shadow-sm focus:outline-none">
+              <div class="text-base sm:text-lg font-extrabold tracking-wide text-slate-900 uppercase">Applications</div>
+              <div class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">Phone, Messages, Maps, Camera, Apps</div>
+            </button>
+
+            <!-- Layer 2: Application Framework -->
+            <button onclick="selectArchLayer(1)" id="arch-btn-1" class="arch-layer w-full text-center p-5 rounded-2xl bg-emerald-100 border-2 border-transparent hover:border-emerald-400 focus:outline-none">
+              <div class="text-base sm:text-lg font-extrabold tracking-wide text-slate-900 uppercase">Application Framework</div>
+              <div class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">Activity Manager, Notification, UI, Location and other services</div>
+            </button>
+
+            <!-- Layer 3: Android Runtime & Native Libraries -->
+            <button onclick="selectArchLayer(2)" id="arch-btn-2" class="arch-layer w-full text-center p-5 rounded-2xl bg-amber-100 border-2 border-transparent hover:border-amber-400 focus:outline-none">
+              <div class="text-base sm:text-lg font-extrabold tracking-wide text-slate-900 uppercase">Android Runtime &amp; Native Libraries</div>
+              <div class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">Execution environment and system libraries</div>
+            </button>
+
+            <!-- Layer 4: Linux Kernel -->
+            <button onclick="selectArchLayer(3)" id="arch-btn-3" class="arch-layer w-full text-center p-5 rounded-2xl bg-purple-100 border-2 border-transparent hover:border-purple-400 focus:outline-none">
+              <div class="text-base sm:text-lg font-extrabold tracking-wide text-slate-900 uppercase">Linux Kernel</div>
+              <div class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">Hardware-related services, drivers and system management</div>
+            </button>
+          </div>
+
+          <!-- Layer Inspector Panel -->
+          <div id="arch-inspector" class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-800">
+            <div class="flex items-center justify-between mb-3">
+              <span id="inspector-badge" class="text-xs font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30 px-3 py-1 rounded-full">Layer 1 (Top)</span>
+              <span class="text-xs text-slate-400">Inspector</span>
+            </div>
+            <h3 id="inspector-title" class="text-xl font-extrabold text-white mb-2">Applications</h3>
+            <p id="inspector-desc" class="text-sm text-slate-300 leading-relaxed mb-5">
+              Apps that users interact with directly on their devices. Both system apps (Phone, Camera, Messages) and third-party apps (WhatsApp, Google Maps) live here.
+            </p>
+            <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Key Examples &amp; Keywords</p>
+              <div id="inspector-tags" class="flex flex-wrap gap-2">
+                <span class="text-xs bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">Phone</span>
+                <span class="text-xs bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">Messages</span>
+                <span class="text-xs bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">Maps</span>
+                <span class="text-xs bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">Camera</span>
+                <span class="text-xs bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">User Apps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="switchTab('part2')" class="bg-android-600 hover:bg-android-700 text-white font-semibold px-6 py-3 rounded-2xl shadow-sm transition-all flex items-center gap-2">
+          Next: Part 2 Code Pattern Bank <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: CODE PATTERN BANK (CONCEPTUAL PATTERNS)           -->
+    <!-- ========================================================= -->
+    <section id="section-part2" class="hidden space-y-8">
+      
+      <!-- Intro Banner -->
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <span class="text-xs font-bold uppercase tracking-wider text-android-400 bg-android-900/60 border border-android-500/30 px-3 py-1 rounded-full">Conceptual Foundation</span>
+        <h2 class="text-2xl font-extrabold mt-3">Part 2 — Code Pattern Bank (Session 1)</h2>
+        <p class="text-sm text-slate-300 mt-2 max-w-3xl leading-relaxed">
+          This session does not require writing Java code yet. These conceptual patterns form the mental blueprint you will repeatedly apply during later coding sessions.
+        </p>
+      </div>
+
+      <!-- Pattern 1: Android Application Development Process -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-android-700 bg-android-100 px-3 py-1 rounded-full">Pattern 1</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-2">Android Application Development Process</h3>
+          <p class="text-sm text-slate-500 mt-1">Click each lifecycle stage to explore what the developer does.</p>
+        </div>
+
+        <!-- Interactive Stepper Flow -->
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 mb-6">
+          <button onclick="selectDevStage(0)" id="stage-btn-0" class="stage-btn p-4 rounded-2xl border-2 border-android-600 bg-android-50 text-left transition-all">
+            <div class="text-xs font-bold text-android-700">Step 1</div>
+            <div class="font-extrabold text-slate-900 text-base mt-0.5">Understand</div>
+          </button>
+          <button onclick="selectDevStage(1)" id="stage-btn-1" class="stage-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-left transition-all">
+            <div class="text-xs font-bold text-slate-500">Step 2</div>
+            <div class="font-extrabold text-slate-900 text-base mt-0.5">Design</div>
+          </button>
+          <button onclick="selectDevStage(2)" id="stage-btn-2" class="stage-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-left transition-all">
+            <div class="text-xs font-bold text-slate-500">Step 3</div>
+            <div class="font-extrabold text-slate-900 text-base mt-0.5">Develop</div>
+          </button>
+          <button onclick="selectDevStage(3)" id="stage-btn-3" class="stage-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-left transition-all">
+            <div class="text-xs font-bold text-slate-500">Step 4</div>
+            <div class="font-extrabold text-slate-900 text-base mt-0.5">Test</div>
+          </button>
+          <button onclick="selectDevStage(4)" id="stage-btn-4" class="stage-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-left transition-all">
+            <div class="text-xs font-bold text-slate-500">Step 5</div>
+            <div class="font-extrabold text-slate-900 text-base mt-0.5">Improve</div>
+          </button>
+        </div>
+
+        <!-- Stage Detail Display -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-android-700" id="stage-subtitle">Stage 1: Understand</span>
+            <p class="text-base font-semibold text-slate-900 mt-1" id="stage-action">Identify the problem and user requirements.</p>
+          </div>
+          <div class="text-xs font-mono bg-white border border-slate-200 px-3.5 py-2 rounded-xl text-slate-600 shrink-0">
+            Understand → Design → Develop → Test → Improve
+          </div>
+        </div>
+      </div>
+
+      <!-- Pattern 2: Android Feature Identification -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Pattern 2</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Android Feature Identification</h3>
+          </div>
+          <input type="text" id="feature-search" onkeyup="filterFeatures()" placeholder="Filter feature or app..." class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-64">
+        </div>
+
+        <div id="feature-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Cards populated via JS -->
+        </div>
+      </div>
+
+      <!-- Pattern 3: Android Version vs API Level -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Pattern 3</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-2">Android Version vs API Level</h3>
+          <p class="text-sm text-slate-500 mt-1">Essential SDK terminology for project configuration and compatibility.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span> Android Version
+            </h4>
+            <p class="text-sm text-slate-600 mt-2">Platform release name/number intended for users, e.g., <strong>Android 14</strong>.</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> API Level
+            </h4>
+            <p class="text-sm text-slate-600 mt-2">Numeric platform identifier used for compatibility and development decisions (e.g., API 34).</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Minimum SDK
+            </h4>
+            <p class="text-sm text-slate-600 mt-2">Minimum Android API level that an application is configured to support.</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Target SDK
+            </h4>
+            <p class="text-sm text-slate-600 mt-2">API level against which the application is designed and tested for expected platform behavior.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 italic mt-4">* Note: The actual project configuration and Android Studio terminology may vary depending on the version being used.</p>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchTab('part1')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-5 py-3 rounded-2xl transition-all">
+          ← Part 1
+        </button>
+        <button onclick="switchTab('part3')" class="bg-android-600 hover:bg-android-700 text-white font-semibold px-6 py-3 rounded-2xl shadow-sm transition-all flex items-center gap-2">
+          Next: Part 3 Workbook &amp; Activities <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 3: CODE RECALL WORKBOOK & ACTIVITIES                 -->
+    <!-- ========================================================= -->
+    <section id="section-part3" class="hidden space-y-10">
+
+      <!-- Workbook Header & Export Summary -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Interactive Lab Workbook</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Part 3 — Code Recall Workbook &amp; Activities</h2>
+          <p class="text-sm text-slate-600 mt-1">Complete all 4 activities below. You can copy your complete workbook answers anytime to submit to your lecturer.</p>
+        </div>
+        <button onclick="copyAllWorkbook()" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-3 rounded-2xl shadow-sm transition-all flex items-center gap-2 shrink-0 self-start md:self-auto">
+          <span>📋</span> Copy All Answers
+        </button>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- ACTIVITY 1: ANDROID FEATURE DETECTIVE                   -->
+      <!-- ======================================================= -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Activity 1</span>
+              <span class="text-xs font-semibold text-slate-500">Group Activity • 15 mins • 3 students/group</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mt-1.5">Android Feature Detective</h3>
+          </div>
+          <span id="badge-act1" class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">In Progress</span>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-sm text-slate-700">
+          <strong>Scenario:</strong> You are a mobile application developer. Your team needs to analyze a mobile application before developing it. Choose <strong>ONE</strong> application below and complete the feature table.
+        </div>
+
+        <!-- App Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Step 1: Choose Target Application</label>
+          <select id="act1-app-select" onchange="updateProgress()" class="w-full sm:w-96 px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="">-- Select an Application --</option>
+            <option value="Food delivery application">Food delivery application</option>
+            <option value="Campus navigation application">Campus navigation application</option>
+            <option value="Online shopping application">Online shopping application</option>
+            <option value="Emergency application">Emergency application</option>
+            <option value="Student information application">Student information application</option>
+          </select>
+        </div>
+
+        <!-- Feature Analysis Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-xs font-bold uppercase text-slate-500">
+                <th class="py-3 px-3 w-1/4">Application</th>
+                <th class="py-3 px-3 w-1/4">Feature Used</th>
+                <th class="py-3 px-3 w-2/4">Why is the feature needed?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              <!-- Example Row -->
+              <tr class="bg-slate-50/80 text-slate-500 italic">
+                <td class="py-3 px-3 font-medium">Example: Campus Navigation</td>
+                <td class="py-3 px-3">GPS</td>
+                <td class="py-3 px-3">To determine the user's location.</td>
+              </tr>
+              <!-- Row 1 -->
+              <tr>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r1-app" oninput="updateProgress()" placeholder="Selected App" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r1-feat" oninput="updateProgress()" placeholder="e.g. GPS / Camera" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r1-why" oninput="updateProgress()" placeholder="Explain why it is needed..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+              </tr>
+              <!-- Row 2 -->
+              <tr>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r2-app" oninput="updateProgress()" placeholder="Selected App" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r2-feat" oninput="updateProgress()" placeholder="e.g. Notifications" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r2-why" oninput="updateProgress()" placeholder="Explain why it is needed..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+              </tr>
+              <!-- Row 3 -->
+              <tr>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r3-app" oninput="updateProgress()" placeholder="Selected App" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r3-feat" oninput="updateProgress()" placeholder="e.g. Internet / Wi-Fi" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+                <td class="py-2.5 px-2"><input type="text" id="act1-r3-why" oninput="updateProgress()" placeholder="Explain why it is needed..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Discussion Questions -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+          <h4 class="text-sm font-bold text-slate-900">Group Discussion Prompts (Prepare a 1-minute explanation):</h4>
+          <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+            <li>What happens if the application does not have GPS access?</li>
+            <li>Does the application require internet connectivity?</li>
+            <li>What mobile device features can the application use?</li>
+            <li>Which feature may require user permission?</li>
+          </ul>
+          <textarea id="act1-notes" rows="2" oninput="updateProgress()" placeholder="Jot down your group's 1-minute summary notes here..." class="w-full mt-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- ACTIVITY 2: ANDROID ARCHITECTURE SORTING                -->
+      <!-- ======================================================= -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-purple-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Activity 2</span>
+              <span class="text-xs font-semibold text-slate-500">Group Activity • 15 mins</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mt-1.5">Android Architecture Sorting</h3>
+          </div>
+          <span id="badge-act2" class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">In Progress</span>
+        </div>
+
+        <!-- Reference Cards A-F -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Component / Function Cards</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <span class="inline-block w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold leading-6 mb-1">A</span>
+              <p class="text-xs font-semibold text-slate-800">Mobile application</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <span class="inline-block w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold leading-6 mb-1">B</span>
+              <p class="text-xs font-semibold text-slate-800">Notification service</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <span class="inline-block w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold leading-6 mb-1">C</span>
+              <p class="text-xs font-semibold text-slate-800">Android Runtime</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <span class="inline-block w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold leading-6 mb-1">D</span>
+              <p class="text-xs font-semibold text-slate-800">Linux Kernel</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <span class="inline-block w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold leading-6 mb-1">E</span>
+              <p class="text-xs font-semibold text-slate-800">Application UI framework</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <span class="inline-block w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold leading-6 mb-1">F</span>
+              <p class="text-xs font-semibold text-slate-800">Hardware driver</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Sorting Checkboxes -->
+        <div class="space-y-3">
+          <p class="text-sm font-semibold text-slate-800">Select the matching Card(s) for each Simplified Architecture Layer:</p>
+          
+          <!-- Layer 1 -->
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-bold text-slate-900 text-sm">1. Applications</span>
+            <div class="flex flex-wrap gap-2" data-layer="applications">
+              <label class="cursor-pointer"><input type="checkbox" value="A" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 inline-block">Card A</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="B" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 inline-block">Card B</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="C" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 inline-block">Card C</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="D" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 inline-block">Card D</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="E" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 inline-block">Card E</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="F" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 inline-block">Card F</span></label>
+            </div>
+          </div>
+
+          <!-- Layer 2 -->
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-bold text-slate-900 text-sm">2. Application Framework</span>
+            <div class="flex flex-wrap gap-2" data-layer="framework">
+              <label class="cursor-pointer"><input type="checkbox" value="A" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 inline-block">Card A</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="B" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 inline-block">Card B</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="C" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 inline-block">Card C</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="D" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 inline-block">Card D</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="E" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 inline-block">Card E</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="F" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 inline-block">Card F</span></label>
+            </div>
+          </div>
+
+          <!-- Layer 3 -->
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-bold text-slate-900 text-sm">3. Android Runtime &amp; Native Libraries</span>
+            <div class="flex flex-wrap gap-2" data-layer="runtime">
+              <label class="cursor-pointer"><input type="checkbox" value="A" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block">Card A</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="B" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block">Card B</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="C" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block">Card C</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="D" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block">Card D</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="E" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block">Card E</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="F" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 inline-block">Card F</span></label>
+            </div>
+          </div>
+
+          <!-- Layer 4 -->
+          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-bold text-slate-900 text-sm">4. Linux Kernel</span>
+            <div class="flex flex-wrap gap-2" data-layer="kernel">
+              <label class="cursor-pointer"><input type="checkbox" value="A" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 inline-block">Card A</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="B" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 inline-block">Card B</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="C" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 inline-block">Card C</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="D" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 inline-block">Card D</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="E" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 inline-block">Card E</span></label>
+              <label class="cursor-pointer"><input type="checkbox" value="F" class="act2-cb peer hidden"><span class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 inline-block">Card F</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="checkActivity2()" class="bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">
+            Verify Sorting
+          </button>
+          <span id="act2-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <!-- Challenge Question -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+          <label class="block text-sm font-bold text-slate-900 mb-2">Challenge: Explain why an application developer does not normally write a hardware driver to display a button on the screen.</label>
+          <textarea id="act2-challenge" rows="2" oninput="updateProgress()" placeholder="Write your explanation here..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- ACTIVITY 3: INDIVIDUAL CODE / CONCEPT RECALL            -->
+      <!-- ======================================================= -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Activity 3</span>
+              <span class="text-xs font-semibold text-slate-500">Individual Activity • 10 mins</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mt-1.5">Individual Code / Concept Recall</h3>
+          </div>
+          <span id="badge-act3" class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">In Progress</span>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Q1 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-1.5">Question 1: Name FOUR Android device types.</label>
+            <input type="text" id="act3-q1" oninput="updateProgress()" placeholder="e.g., Smartphone, ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+          </div>
+
+          <!-- Q2 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-1.5">Question 2: Identify THREE features that an Android application can use.</label>
+            <input type="text" id="act3-q2" oninput="updateProgress()" placeholder="e.g., GPS, ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+          </div>
+
+          <!-- Q3 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-2">Question 3: Arrange the simplified Android architecture from top to bottom.</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <span class="text-xs font-semibold text-slate-500">1st (Top)</span>
+                <select id="act3-q3-1" onchange="updateProgress()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Select layer...</option>
+                  <option value="Applications">Applications</option>
+                  <option value="Application Framework">Application Framework</option>
+                  <option value="Android Runtime & Native Libraries">Android Runtime & Native Libraries</option>
+                  <option value="Linux Kernel">Linux Kernel</option>
+                </select>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-slate-500">2nd</span>
+                <select id="act3-q3-2" onchange="updateProgress()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Select layer...</option>
+                  <option value="Applications">Applications</option>
+                  <option value="Application Framework">Application Framework</option>
+                  <option value="Android Runtime & Native Libraries">Android Runtime & Native Libraries</option>
+                  <option value="Linux Kernel">Linux Kernel</option>
+                </select>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-slate-500">3rd</span>
+                <select id="act3-q3-3" onchange="updateProgress()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Select layer...</option>
+                  <option value="Applications">Applications</option>
+                  <option value="Application Framework">Application Framework</option>
+                  <option value="Android Runtime & Native Libraries">Android Runtime & Native Libraries</option>
+                  <option value="Linux Kernel">Linux Kernel</option>
+                </select>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-slate-500">4th (Bottom)</span>
+                <select id="act3-q3-4" onchange="updateProgress()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="">Select layer...</option>
+                  <option value="Applications">Applications</option>
+                  <option value="Application Framework">Application Framework</option>
+                  <option value="Android Runtime & Native Libraries">Android Runtime & Native Libraries</option>
+                  <option value="Linux Kernel">Linux Kernel</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-1.5">Question 4: What is the difference between Android version and API level?</label>
+            <textarea id="act3-q4" rows="2" oninput="updateProgress()" placeholder="Explain the difference..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+
+          <!-- Q5 -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-1.5">Question 5: A student wants to develop an application that detects the user's location. Identify the Android feature required.</label>
+            <input type="text" id="act3-q5" oninput="updateProgress()" placeholder="Enter required feature..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="checkActivity3()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">
+            Check Q3 &amp; Q5 Answers
+          </button>
+          <span id="act3-feedback" class="text-sm font-semibold"></span>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- ACTIVITY 4: INDEPENDENT CHALLENGE                       -->
+      <!-- ======================================================= -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Activity 4</span>
+              <span class="text-xs font-semibold text-slate-500">Individual Activity • 10 mins</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mt-1.5">Independent Challenge: Mobile Application Analysis</h3>
+          </div>
+          <span id="badge-act4" class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">In Progress</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Student Input Form -->
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-sm text-slate-600">Select an application that you frequently use and complete the analysis below:</p>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Application Name</label>
+              <input type="text" id="act4-name" oninput="updateProgress()" placeholder="e.g., Grab / Spotify / TikTok" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Main Purpose</label>
+              <input type="text" id="act4-purpose" oninput="updateProgress()" placeholder="e.g., Ride-hailing and food delivery" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Three Features Used</label>
+              <input type="text" id="act4-features" oninput="updateProgress()" placeholder="e.g., GPS, Notifications, Camera" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">One Android Device Capability</label>
+              <input type="text" id="act4-cap" oninput="updateProgress()" placeholder="e.g., GPS" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Why is the capability important?</label>
+              <textarea id="act4-why" rows="2" oninput="updateProgress()" placeholder="Explain why this capability is crucial for the app..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+          </div>
+
+          <!-- Reference Example Card -->
+          <div class="lg:col-span-5 bg-amber-50/70 border border-amber-200 rounded-2xl p-5 self-start">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-lg">Reference Example</span>
+            <dl class="mt-4 space-y-3 text-sm">
+              <div>
+                <dt class="text-xs font-bold text-slate-500 uppercase">Application Name</dt>
+                <dd class="font-semibold text-slate-900">Google Maps</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-slate-500 uppercase">Main Purpose</dt>
+                <dd class="font-semibold text-slate-900">Navigation</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-slate-500 uppercase">Three Features Used</dt>
+                <dd class="font-semibold text-slate-900">GPS, Internet, Map display</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-slate-500 uppercase">Device Capability</dt>
+                <dd class="font-semibold text-slate-900">GPS</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold text-slate-500 uppercase">Why is it important?</dt>
+                <dd class="font-semibold text-slate-900">GPS determines the user's current location.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p>Mobile Application Development • Week 1 Session 1: Discover Android</p>
+      <p>@2026 - Pn Farihan Elyana binti Zahari, JTMK PTSS</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // --- Toast Helper (Never uses alert()) ---
+    function showToast(message, isSuccess = true) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+      
+      msg.textContent = message;
+      icon.textContent = isSuccess ? '✓' : '!';
+      icon.className = isSuccess ? 'text-green-400 text-lg font-bold' : 'text-amber-400 text-lg font-bold';
+      
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        box.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => box.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // --- Tab Navigation ---
+    function switchTab(tabName) {
+      ['part1', 'part2', 'part3'].forEach(id => {
+        document.getElementById('section-' + id).classList.add('hidden');
+        const btn = document.getElementById('tab-' + id);
+        btn.classList.remove('tab-active');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+
+      document.getElementById('section-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tabName);
+      activeBtn.classList.add('tab-active');
+      activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Part 1: Architecture Layer Inspector ---
+    const archData = [
+      {
+        badge: 'Layer 1 (Top)',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+        borderClass: 'border-sky-400',
+        title: 'Applications',
+        desc: 'Apps that users interact with directly on their devices. Both built-in system apps and user-installed apps operate at this top layer.',
+        tags: ['Phone', 'Messages', 'Maps', 'Camera', 'Third-party Apps']
+      },
+      {
+        badge: 'Layer 2',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+        borderClass: 'border-emerald-400',
+        title: 'Application Framework',
+        desc: 'Services and tools (APIs) that help developers build apps easily without writing low-level system code from scratch.',
+        tags: ['Activity Manager', 'Notification Service', 'UI Framework', 'Location Manager']
+      },
+      {
+        badge: 'Layer 3',
+        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+        borderClass: 'border-amber-400',
+        title: 'Android Runtime & Native Libraries',
+        desc: 'Execution environment (ART) and core C/C++ system libraries used to support app execution, graphics, and core system functionality.',
+        tags: ['Android Runtime (ART)', 'Core Libraries', 'Media & Graphics Libraries', 'SQLite']
+      },
+      {
+        badge: 'Layer 4 (Bottom)',
+        badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-400/30',
+        borderClass: 'border-purple-400',
+        title: 'Linux Kernel',
+        desc: 'Low-level operating system foundation that supports hardware communication, device drivers, memory, power, and system operations.',
+        tags: ['Display Driver', 'Camera Driver', 'Wi-Fi / Bluetooth Drivers', 'Power & Memory Management']
+      }
+    ];
+
+    function selectArchLayer(index) {
+      archData.forEach((item, i) => {
+        const btn = document.getElementById('arch-btn-' + i);
+        btn.classList.remove('border-sky-400', 'border-emerald-400', 'border-amber-400', 'border-purple-400', 'shadow-sm');
+        btn.classList.add('border-transparent');
+      });
+
+      const selected = archData[index];
+      const activeBtn = document.getElementById('arch-btn-' + index);
+      activeBtn.classList.remove('border-transparent');
+      activeBtn.classList.add(selected.borderClass, 'shadow-sm');
+
+      const badge = document.getElementById('inspector-badge');
+      badge.textContent = selected.badge;
+      badge.className = `text-xs font-bold uppercase tracking-wider border px-3 py-1 rounded-full ${selected.badgeClass}`;
+      
+      document.getElementById('inspector-title').textContent = selected.title;
+      document.getElementById('inspector-desc').textContent = selected.desc;
+      
+      const tagsContainer = document.getElementById('inspector-tags');
+      tagsContainer.innerHTML = selected.tags.map(t => `<span class="text-xs bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">${t}</span>`).join('');
+    }
+
+    // --- Part 2: Development Process Stepper ---
+    const devStages = [
+      { subtitle: 'Stage 1: Understand', action: 'Identify the problem and user requirements.' },
+      { subtitle: 'Stage 2: Design', action: 'Sketch the screen and determine app components.' },
+      { subtitle: 'Stage 3: Develop', action: 'Write Java code and XML layout.' },
+      { subtitle: 'Stage 4: Test', action: 'Run the app and verify expected output.' },
+      { subtitle: 'Stage 5: Improve', action: 'Fix errors and improve functionality.' }
+    ];
+
+    function selectDevStage(idx) {
+      devStages.forEach((_, i) => {
+        const btn = document.getElementById('stage-btn-' + i);
+        btn.classList.remove('border-android-600', 'bg-android-50');
+        btn.classList.add('border-slate-200', 'bg-slate-50');
+        btn.firstElementChild.classList.remove('text-android-700');
+        btn.firstElementChild.classList.add('text-slate-500');
+      });
+
+      const active = document.getElementById('stage-btn-' + idx);
+      active.classList.remove('border-slate-200', 'bg-slate-50');
+      active.classList.add('border-android-600', 'bg-android-50');
+      active.firstElementChild.classList.remove('text-slate-500');
+      active.firstElementChild.classList.add('text-android-700');
+
+      document.getElementById('stage-subtitle').textContent = devStages[idx].subtitle;
+      document.getElementById('stage-action').textContent = devStages[idx].action;
+    }
+
+    // --- Part 2: Feature Identification Grid ---
+    const featurePatterns = [
+      { feature: 'GPS', example: 'Google Maps', icon: '📍' },
+      { feature: 'Camera', example: 'QR Scanner', icon: '📷' },
+      { feature: 'Notification', example: 'WhatsApp', icon: '🔔' },
+      { feature: 'Bluetooth', example: 'Smartwatch connectivity', icon: '📶' },
+      { feature: 'Internet', example: 'Online banking', icon: '🌐' },
+      { feature: 'Accelerometer', example: 'Motion-based application', icon: '📱' },
+      { feature: 'Touchscreen', example: 'Mobile interface interaction', icon: '👆' }
+    ];
+
+    function renderFeatures(list) {
+      const grid = document.getElementById('feature-grid');
+      grid.innerHTML = list.map(item => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center gap-3.5 hover:bg-white hover:shadow-sm transition-all">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg shrink-0">${item.icon}</div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm">${item.feature}</div>
+            <div class="text-xs text-slate-600 mt-0.5">Example: <span class="font-medium text-slate-800">${item.example}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterFeatures() {
+      const q = document.getElementById('feature-search').value.toLowerCase();
+      const filtered = featurePatterns.filter(f => 
+        f.feature.toLowerCase().includes(q) || f.example.toLowerCase().includes(q)
+      );
+      renderFeatures(filtered);
+    }
+
+    // --- Part 3: Activity 2 Verification ---
+    let act2Verified = false;
+    function checkActivity2() {
+      const expected = {
+        applications: ['A'],
+        framework: ['B', 'E'],
+        runtime: ['C'],
+        kernel: ['D', 'F']
+      };
+
+      let allCorrect = true;
+      Object.keys(expected).forEach(layer => {
+        const container = document.querySelector(`[data-layer="${layer}"]`);
+        const checked = Array.from(container.querySelectorAll('input:checked')).map(cb => cb.value).sort();
+        if (JSON.stringify(checked) !== JSON.stringify(expected[layer])) {
+          allCorrect = false;
+        }
+      });
+
+      const fb = document.getElementById('act2-feedback');
+      if (allCorrect) {
+        act2Verified = true;
+        fb.textContent = '✓ Spot on! All cards are sorted into the right layers.';
+        fb.className = 'text-sm font-semibold text-green-600';
+        showToast('Activity 2 Architecture Sorting verified!');
+      } else {
+        fb.textContent = '✗ Not quite. Hint: Framework has 2 cards (B & E) and Kernel has 2 cards (D & F).';
+        fb.className = 'text-sm font-semibold text-amber-600';
+      }
+      updateProgress();
+    }
+
+    // --- Part 3: Activity 3 Quick Check ---
+    let act3Verified = false;
+    function checkActivity3() {
+      const l1 = document.getElementById('act3-q3-1').value === 'Applications';
+      const l2 = document.getElementById('act3-q3-2').value === 'Application Framework';
+      const l3 = document.getElementById('act3-q3-3').value === 'Android Runtime & Native Libraries';
+      const l4 = document.getElementById('act3-q3-4').value === 'Linux Kernel';
+      const q5 = document.getElementById('act3-q5').value.trim().toLowerCase().includes('gps') || 
+                 document.getElementById('act3-q5').value.trim().toLowerCase().includes('location');
+
+      const fb = document.getElementById('act3-feedback');
+      if (l1 && l2 && l3 && l4 && q5) {
+        act3Verified = true;
+        fb.textContent = '✓ Great job! Architecture stack order and GPS feature are correct.';
+        fb.className = 'text-sm font-semibold text-green-600';
+        showToast('Activity 3 Recall check passed!');
+      } else {
+        fb.textContent = '✗ Check your top-to-bottom architecture sequence or Question 5 (GPS).';
+        fb.className = 'text-sm font-semibold text-amber-600';
+      }
+      updateProgress();
+    }
+
+    // --- Progress Tracker ---
+    function updateProgress() {
+      let completed = 0;
+
+      // Act 1 check
+      const act1Done = document.getElementById('act1-app-select').value !== '' &&
+                       document.getElementById('act1-r1-feat').value.trim() !== '' &&
+                       document.getElementById('act1-r1-why').value.trim() !== '';
+      setBadge('badge-act1', act1Done);
+      if (act1Done) completed++;
+
+      // Act 2 check
+      const act2Done = act2Verified && document.getElementById('act2-challenge').value.trim() !== '';
+      setBadge('badge-act2', act2Done);
+      if (act2Done) completed++;
+
+      // Act 3 check
+      const act3Done = document.getElementById('act3-q1').value.trim() !== '' &&
+                       document.getElementById('act3-q2').value.trim() !== '' &&
+                       act3Verified &&
+                       document.getElementById('act3-q4').value.trim() !== '';
+      setBadge('badge-act3', act3Done);
+      if (act3Done) completed++;
+
+      // Act 4 check
+      const act4Done = document.getElementById('act4-name').value.trim() !== '' &&
+                       document.getElementById('act4-purpose').value.trim() !== '' &&
+                       document.getElementById('act4-features').value.trim() !== '' &&
+                       document.getElementById('act4-cap').value.trim() !== '' &&
+                       document.getElementById('act4-why').value.trim() !== '';
+      setBadge('badge-act4', act4Done);
+      if (act4Done) completed++;
+    }
+
+    function setBadge(id, isDone) {
+      const el = document.getElementById(id);
+      if (isDone) {
+        el.textContent = 'Completed ✓';
+        el.className = 'text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full';
+      } else {
+        el.textContent = 'In Progress';
+        el.className = 'text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full';
+      }
+    }
+
+    // --- Copy All Workbook Answers (Uses execCommand for iFrame compatibility) ---
+    function copyAllWorkbook() {
+      const summary = [
+        '=== MOBILE APPLICATION DEVELOPMENT: WEEK 1 SESSION 1 WORKBOOK ===',
+        '',
+        '[ACTIVITY 1: ANDROID FEATURE DETECTIVE]',
+        `Selected App: ${document.getElementById('act1-app-select').value || '-'}`,
+        `1. ${document.getElementById('act1-r1-feat').value || '-'} : ${document.getElementById('act1-r1-why').value || '-'}`,
+        `2. ${document.getElementById('act1-r2-feat').value || '-'} : ${document.getElementById('act1-r2-why').value || '-'}`,
+        `3. ${document.getElementById('act1-r3-feat').value || '-'} : ${document.getElementById('act1-r3-why').value || '-'}`,
+        `Discussion Notes: ${document.getElementById('act1-notes').value || '-'}`,
+        '',
+        '[ACTIVITY 2: ANDROID ARCHITECTURE SORTING]',
+        `Challenge Answer: ${document.getElementById('act2-challenge').value || '-'}`,
+        '',
+        '[ACTIVITY 3: INDIVIDUAL CONCEPT RECALL]',
+        `Q1 (4 Devices): ${document.getElementById('act3-q1').value || '-'}`,
+        `Q2 (3 Features): ${document.getElementById('act3-q2').value || '-'}`,
+        `Q3 (Architecture Top-Bottom): 1) ${document.getElementById('act3-q3-1').value || '-'} -> 2) ${document.getElementById('act3-q3-2').value || '-'} -> 3) ${document.getElementById('act3-q3-3').value || '-'} -> 4) ${document.getElementById('act3-q3-4').value || '-'}`,
+        `Q4 (Version vs API): ${document.getElementById('act3-q4').value || '-'}`,
+        `Q5 (Location Feature): ${document.getElementById('act3-q5').value || '-'}`,
+        '',
+        '[ACTIVITY 4: INDEPENDENT CHALLENGE]',
+        `App Name: ${document.getElementById('act4-name').value || '-'}`,
+        `Main Purpose: ${document.getElementById('act4-purpose').value || '-'}`,
+        `Three Features: ${document.getElementById('act4-features').value || '-'}`,
+        `Device Capability: ${document.getElementById('act4-cap').value || '-'}`,
+        `Why Important: ${document.getElementById('act4-why').value || '-'}`
+      ].join('\n');
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('All workbook answers copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy automatically.', false);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFeatures(featurePatterns);
+      document.querySelectorAll('.act2-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          act2Verified = false;
+          updateProgress();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

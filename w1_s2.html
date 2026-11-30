@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Hub: Session 2 — Construct Development Environment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .android-green { color: #3DDC84; }
+        .bg-android-green { background-color: #3DDC84; }
+        .bg-android-navy { background-color: #073042; }
+        .text-android-navy { color: #073042; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Tab Transition */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print Styles for Report Export */
+        @media print {
+            body * { visibility: hidden; }
+            #printable-report, #printable-report * { visibility: visible; }
+            #printable-report {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-android-navy text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-android-green text-android-navy p-2.5 rounded-xl shadow-md">
+                    <i class="fa-brands fa-android text-2xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider bg-white/10 text-android-green px-2 py-0.5 rounded-md">Session 2</span>
+                        <span class="text-xs text-slate-300">Mobile Application Development</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">Construct Development Environment</h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-slate-900/50 border-t border-white/10 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-4">
+                <button onclick="switchTab('part1')" id="btn-part1" class="tab-btn active whitespace-nowrap py-3.5 px-4 text-sm font-semibold border-b-2 border-android-green text-android-green transition flex items-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user"></i> Part 1: Teaching Plan & Demo
+                </button>
+                <button onclick="switchTab('part2')" id="btn-part2" class="tab-btn whitespace-nowrap py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fa-solid fa-diagram-project"></i> Part 2: Code Pattern Bank
+                </button>
+                <button onclick="switchTab('part3')" id="btn-part3" class="tab-btn whitespace-nowrap py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition flex items-center gap-2">
+                    <i class="fa-solid fa-laptop-code"></i> Part 3: Workbook & Activities
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- =================================================================== -->
+        <!-- PART 1: TEACHING PLAN & DEMONSTRATION                               -->
+        <!-- =================================================================== -->
+        <div id="part1" class="tab-content active space-y-8">
+            
+            <!-- A. Learning Outcomes -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">A</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Learning Outcomes</h2>
+                        <p class="text-sm text-slate-500">At the end of this session, students should be able to:</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-lg"></i>
+                        <span class="text-slate-700 font-medium">Identify the role of <strong>Android Studio, SDK, and AVD</strong>.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-lg"></i>
+                        <span class="text-slate-700 font-medium">Verify the <strong>Android development environment</strong>.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-lg"></i>
+                        <span class="text-slate-700 font-medium">Create an <strong>Android Virtual Device (AVD)</strong>.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-lg"></i>
+                        <span class="text-slate-700 font-medium">Run and explore an <strong>Android Emulator</strong>.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- B. Teaching Content (Interactive Flashcards) -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">B</div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-800">Teaching Content (Core Components)</h2>
+                            <p class="text-sm text-slate-500">Review the essential tools and concepts in the Android ecosystem.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Card 1 -->
+                    <div class="group p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:shadow-md transition bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg">IDE</span>
+                            <i class="fa-solid fa-laptop-code text-slate-400 group-hover:text-emerald-500 transition text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Android Studio</h3>
+                        <p class="text-sm text-slate-600">Official Integrated Development Environment (IDE) for Android application development.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="group p-5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-lg">Development Kit</span>
+                            <i class="fa-solid fa-toolbox text-slate-400 group-hover:text-blue-500 transition text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">SDK</h3>
+                        <p class="text-sm text-slate-600"><em>Software Development Kit</em> — A collection of libraries, debugging tools, and APIs used to build apps.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="group p-5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:shadow-md transition bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-lg">Tool Manager</span>
+                            <i class="fa-solid fa-sliders text-slate-400 group-hover:text-indigo-500 transition text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">SDK Manager</h3>
+                        <p class="text-sm text-slate-600">Built-in tool to manage, download, and update Android SDK platforms and developer tools.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="group p-5 rounded-2xl border border-slate-200 hover:border-purple-400 hover:shadow-md transition bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-lg">Device Profile</span>
+                            <i class="fa-solid fa-mobile-screen-button text-slate-400 group-hover:text-purple-500 transition text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">AVD</h3>
+                        <p class="text-sm text-slate-600"><em>Android Virtual Device</em> — Configuration profile that defines hardware and software specs of a virtual device.</p>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="group p-5 rounded-2xl border border-slate-200 hover:border-amber-400 hover:shadow-md transition bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg">Simulation</span>
+                            <i class="fa-solid fa-display text-slate-400 group-hover:text-amber-500 transition text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Emulator</h3>
+                        <p class="text-sm text-slate-600">Software that simulates a physical Android device on your computer for testing applications.</p>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="group p-5 rounded-2xl border border-slate-200 hover:border-rose-400 hover:shadow-md transition bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-lg">Build System</span>
+                            <i class="fa-solid fa-gears text-slate-400 group-hover:text-rose-500 transition text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Gradle</h3>
+                        <p class="text-sm text-slate-600">Automated build system used by Android projects to compile code and manage dependencies.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- C. Lecturer Demonstration: Step-by-Step Interactive Walkthrough -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">C</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Lecturer Demonstration: Android Studio Setup</h2>
+                        <p class="text-sm text-slate-500">Follow the 4 interactive steps below to understand the setup workflow.</p>
+                    </div>
+                </div>
+
+                <!-- Step Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+                    <button onclick="showDemoStep(1)" id="demo-btn-1" class="demo-step-btn active p-3 rounded-xl border-2 border-android-navy bg-android-navy text-white text-left transition">
+                        <span class="text-xs uppercase font-bold text-android-green block">Step 1</span>
+                        <span class="text-sm font-semibold">Verify Android Studio</span>
+                    </button>
+                    <button onclick="showDemoStep(2)" id="demo-btn-2" class="demo-step-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-left transition">
+                        <span class="text-xs uppercase font-bold text-slate-400 block">Step 2</span>
+                        <span class="text-sm font-semibold">Verify SDK</span>
+                    </button>
+                    <button onclick="showDemoStep(3)" id="demo-btn-3" class="demo-step-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-left transition">
+                        <span class="text-xs uppercase font-bold text-slate-400 block">Step 3</span>
+                        <span class="text-sm font-semibold">Create AVD</span>
+                    </button>
+                    <button onclick="showDemoStep(4)" id="demo-btn-4" class="demo-step-btn p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-left transition">
+                        <span class="text-xs uppercase font-bold text-slate-400 block">Step 4</span>
+                        <span class="text-sm font-semibold">Launch Emulator</span>
+                    </button>
+                </div>
+
+                <!-- Step Content Box -->
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6">
+                    <!-- Step 1 Content -->
+                    <div id="demo-content-1" class="demo-content grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">Step 1 — Verify Android Studio</span>
+                            <h3 class="text-xl font-bold text-slate-800">Identify the Welcome Screen</h3>
+                            <p class="text-sm text-slate-600">Students should open Android Studio and verify that the main interface elements are displayed properly:</p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-android-navy text-white text-xs flex items-center justify-center font-bold">1</span> Open <strong>Android Studio</strong>.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-android-navy text-white text-xs flex items-center justify-center font-bold">2</span> Identify the <strong>Welcome to Android Studio</strong> screen.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-android-navy text-white text-xs flex items-center justify-center font-bold">3</span> Locate <strong>New Project</strong> (+).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-android-navy text-white text-xs flex items-center justify-center font-bold">4</span> Identify <strong>Open</strong> and <strong>More Actions</strong> (if available) to access SDK/Device Manager.</li>
+                            </ul>
+                        </div>
+                        <!-- Visual Mockup of Welcome Screen -->
+                        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+                            <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                                <span class="flex items-center gap-1.5"><i class="fa-brands fa-android text-emerald-500"></i> Welcome to Android Studio</span>
+                                <div class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span></div>
+                            </div>
+                            <div class="grid grid-cols-3 min-h-[220px]">
+                                <div class="bg-slate-50 border-r border-slate-200 p-3 space-y-2 text-xs">
+                                    <div class="font-bold text-slate-700 mb-3">Android Studio</div>
+                                    <div class="bg-blue-600 text-white px-2.5 py-1.5 rounded font-medium">Projects</div>
+                                    <div class="text-slate-600 px-2.5 py-1">Customize</div>
+                                    <div class="text-slate-600 px-2.5 py-1">Plugins</div>
+                                    <div class="text-slate-600 px-2.5 py-1">Learn</div>
+                                </div>
+                                <div class="col-span-2 p-6 flex flex-col items-center justify-center text-center">
+                                    <h4 class="font-bold text-slate-800 text-base mb-1">Welcome to Android Studio</h4>
+                                    <p class="text-[11px] text-slate-400 mb-5">Create a new project to start from scratch.</p>
+                                    <div class="flex gap-4 mb-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm mb-1"><i class="fa-solid fa-plus"></i></div>
+                                            <span class="text-[11px] font-medium text-slate-700">New Project</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-1"><i class="fa-regular fa-folder-open"></i></div>
+                                            <span class="text-[11px] font-medium text-slate-700">Open</span>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-1"><i class="fa-solid fa-code-branch"></i></div>
+                                            <span class="text-[11px] font-medium text-slate-700">Get from VCS</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-blue-600 font-medium cursor-pointer hover:underline">More Actions <i class="fa-solid fa-chevron-down text-[10px]"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 Content -->
+                    <div id="demo-content-2" class="demo-content hidden grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">Step 2 — Verify SDK</span>
+                            <h3 class="text-xl font-bold text-slate-800">Check SDK Platforms & Tools</h3>
+                            <p class="text-sm text-slate-600">Ensure all required SDK components are installed before starting a project:</p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">1</span> Open <strong>SDK Manager</strong> (via <em>More Actions</em> or <em>Settings</em>).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span> Check the installed <strong>SDK Platform</strong> (e.g., Android 14 / API 34).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">3</span> Check relevant <strong>SDK Tools</strong> (<em>Android Emulator</em> & <em>Platform-Tools</em>).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">4</span> Verify the <strong>SDK Location</strong> and identify whether any required components are missing.</li>
+                            </ul>
+                            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
+                                <i class="fa-solid fa-circle-info mr-1"></i> <strong>Note:</strong> The menu location and available SDK tools may vary between Android Studio versions.
+                            </div>
+                        </div>
+                        <!-- Visual Mockup of SDK Manager -->
+                        <div class="bg-slate-900 text-slate-200 rounded-xl shadow-md border border-slate-700 p-4 text-xs font-mono">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-2 mb-3">
+                                <span class="font-sans font-bold text-white">Android SDK Manager</span>
+                                <span class="text-emerald-400 text-[11px]"><i class="fa-solid fa-check-circle"></i> Verified</span>
+                            </div>
+                            <div class="mb-3 bg-slate-800 p-2 rounded border border-slate-700">
+                                <span class="text-slate-400 block text-[10px]">Android SDK Location:</span>
+                                <span class="text-blue-300">/Users/student/Library/Android/sdk</span>
+                            </div>
+                            <div class="flex gap-4 border-b border-slate-700 pb-1.5 mb-2 font-sans font-semibold">
+                                <span class="text-slate-400">SDK Platforms</span>
+                                <span class="text-blue-400 border-b-2 border-blue-400 pb-1">SDK Tools</span>
+                                <span class="text-slate-400">SDK Update Sites</span>
+                            </div>
+                            <div class="space-y-2 font-sans">
+                                <div class="flex justify-between items-center bg-slate-800/60 p-2 rounded">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-square-check text-blue-400"></i> Android Emulator</span>
+                                    <span class="text-emerald-400 text-[11px]">Installed</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-800/60 p-2 rounded">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-square-check text-blue-400"></i> Android SDK Platform-Tools</span>
+                                    <span class="text-emerald-400 text-[11px]">Installed</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-800/60 p-2 rounded">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-square-check text-blue-400"></i> Android SDK Build-Tools</span>
+                                    <span class="text-emerald-400 text-[11px]">Installed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 Content -->
+                    <div id="demo-content-3" class="demo-content hidden grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-full">Step 3 — Create AVD</span>
+                            <h3 class="text-xl font-bold text-slate-800">Create Android Virtual Device (AVD)</h3>
+                            <p class="text-sm text-slate-600">Use <strong>Device Manager</strong> to configure your virtual Android phone:</p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-bold">1</span> Open <strong>Device Manager</strong> (phone icon with Android logo).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-bold">2</span> Click <strong>+</strong> and select <strong>Create Virtual Device</strong>.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-bold">3</span> Select a device profile (e.g., <strong>Pixel 7 Pro</strong> or <strong>Pixel 2 XL</strong>).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-bold">4</span> Select a <strong>System Image</strong> (download the image if required).</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-bold">5</span> Configure the virtual device and click <strong>Finish</strong>.</li>
+                            </ul>
+                        </div>
+                        <!-- Visual Mockup of Device Manager -->
+                        <div class="bg-slate-900 text-slate-200 rounded-xl shadow-md border border-slate-700 p-4 text-xs">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-2 mb-3">
+                                <span class="font-bold text-white text-sm">Device Manager</span>
+                                <span class="bg-blue-600 text-white px-2.5 py-1 rounded font-semibold"><i class="fa-solid fa-plus mr-1"></i> Create Virtual Device</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="p-3 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-mobile-screen text-xl text-emerald-400"></i>
+                                        <div>
+                                            <div class="font-bold text-white">Pixel 7 Pro API 34</div>
+                                            <div class="text-slate-400 text-[11px]">Android 14.0 ("UpsideDownCake") | arm64</div>
+                                        </div>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-play text-[10px]"></i></span>
+                                </div>
+                                <div class="p-3 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-mobile-screen text-xl text-slate-400"></i>
+                                        <div>
+                                            <div class="font-bold text-slate-300">Pixel 2 XL</div>
+                                            <div class="text-slate-500 text-[11px]">Android 12L ("Sv2") | API 32</div>
+                                        </div>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-slate-700 text-slate-400 flex items-center justify-center"><i class="fa-solid fa-play text-[10px]"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 Content -->
+                    <div id="demo-content-4" class="demo-content hidden grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">Step 4 — Launch Emulator</span>
+                            <h3 class="text-xl font-bold text-slate-800">Run & Explore the Emulator</h3>
+                            <p class="text-sm text-slate-600">Once the AVD is created, students should launch it and test basic functions:</p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center font-bold">1</span> Click the <strong>Play (▶)</strong> icon on your AVD to launch the Emulator.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center font-bold">2</span> Wait until the booting process finishes and the device is ready.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center font-bold">3</span> Explore the <strong>Home Screen</strong> and app drawer.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center font-bold">4</span> Open <strong>Settings</strong> to verify the Android version.</li>
+                                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center font-bold">5</span> <strong>Rotate</strong> the device where supported using the emulator toolbar.</li>
+                            </ul>
+                        </div>
+                        <!-- Interactive Mini Emulator Simulator -->
+                        <div class="flex flex-col items-center justify-center bg-slate-200/70 p-4 rounded-xl">
+                            <div id="mini-emulator" class="w-44 h-80 bg-slate-900 rounded-[28px] p-2.5 shadow-xl border-4 border-slate-700 transition-all duration-500 flex flex-col justify-between relative">
+                                <div class="w-12 h-1 bg-slate-700 rounded-full mx-auto mb-1"></div>
+                                <div id="emu-screen" class="flex-grow bg-gradient-to-b from-blue-600 to-indigo-800 rounded-2xl p-3 text-white flex flex-col justify-between overflow-hidden">
+                                    <div class="flex justify-between text-[9px] opacity-80">
+                                        <span>12:30</span>
+                                        <span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span>
+                                    </div>
+                                    <div id="emu-body" class="text-center my-auto">
+                                        <i class="fa-brands fa-android text-3xl text-android-green mb-1"></i>
+                                        <div class="text-xs font-bold">Android OS</div>
+                                        <div class="text-[9px] text-blue-200">Emulator Ready</div>
+                                    </div>
+                                    <div class="flex justify-around bg-white/10 backdrop-blur-sm p-1.5 rounded-xl text-xs">
+                                        <button onclick="emuAction('home')" title="Home" class="hover:text-android-green"><i class="fa-solid fa-house"></i></button>
+                                        <button onclick="emuAction('settings')" title="Settings" class="hover:text-android-green"><i class="fa-solid fa-gear"></i></button>
+                                        <button onclick="emuAction('rotate')" title="Rotate" class="hover:text-android-green"><i class="fa-solid fa-rotate"></i></button>
+                                    </div>
+                                </div>
+                                <div class="w-8 h-1 bg-slate-600 rounded-full mx-auto mt-1.5"></div>
+                            </div>
+                            <span class="text-[11px] text-slate-500 mt-2">Click the icons on the mini emulator screen to test!</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- PART 2: CODE PATTERN BANK                                           -->
+        <!-- =================================================================== -->
+        <div id="part2" class="tab-content space-y-8">
+            
+            <!-- Pattern 1: Development Environment Sequence -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">1</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Pattern 1 — Development Environment Sequence</h2>
+                        <p class="text-sm text-slate-500">Standard workflow from setup to running your first Android application.</p>
+                    </div>
+                </div>
+
+                <!-- Visual Pipeline -->
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-2 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div class="w-full lg:w-auto flex-1 bg-white p-4 rounded-xl border-2 border-android-navy text-center shadow-sm">
+                        <span class="text-[10px] font-bold uppercase text-emerald-600 block">Step 1</span>
+                        <span class="font-bold text-slate-800 text-sm">Android Studio</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-down lg:fa-arrow-right text-slate-400 my-1 lg:my-0"></i>
+                    
+                    <div class="w-full lg:w-auto flex-1 bg-white p-4 rounded-xl border-2 border-blue-500 text-center shadow-sm">
+                        <span class="text-[10px] font-bold uppercase text-blue-600 block">Step 2</span>
+                        <span class="font-bold text-slate-800 text-sm">SDK Configuration</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-down lg:fa-arrow-right text-slate-400 my-1 lg:my-0"></i>
+
+                    <div class="w-full lg:w-auto flex-1 bg-white p-4 rounded-xl border-2 border-purple-500 text-center shadow-sm">
+                        <span class="text-[10px] font-bold uppercase text-purple-600 block">Step 3</span>
+                        <span class="font-bold text-slate-800 text-sm">Create AVD</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-down lg:fa-arrow-right text-slate-400 my-1 lg:my-0"></i>
+
+                    <div class="w-full lg:w-auto flex-1 bg-white p-4 rounded-xl border-2 border-amber-500 text-center shadow-sm">
+                        <span class="text-[10px] font-bold uppercase text-amber-600 block">Step 4</span>
+                        <span class="font-bold text-slate-800 text-sm">Start Emulator</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-down lg:fa-arrow-right text-slate-400 my-1 lg:my-0"></i>
+
+                    <div class="w-full lg:w-auto flex-1 bg-white p-4 rounded-xl border-2 border-indigo-500 text-center shadow-sm">
+                        <span class="text-[10px] font-bold uppercase text-indigo-600 block">Step 5</span>
+                        <span class="font-bold text-slate-800 text-sm">Create Android Project</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-down lg:fa-arrow-right text-slate-400 my-1 lg:my-0"></i>
+
+                    <div class="w-full lg:w-auto flex-1 bg-android-navy p-4 rounded-xl text-center shadow-md">
+                        <span class="text-[10px] font-bold uppercase text-android-green block">Step 6</span>
+                        <span class="font-bold text-white text-sm">Run Application</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pattern 2: Tool Identification -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">2</div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-800">Pattern 2 — Tool Identification</h2>
+                            <p class="text-sm text-slate-500">Quick reference guide for the purpose of each tool in Android Studio.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                        <input type="text" id="tool-search" onkeyup="filterTools()" placeholder="Search tool (e.g., Gradle)..." class="w-full pl-9 pr-4 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse" id="tools-table">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-bold">Tool</th>
+                                <th class="py-3.5 px-4 font-bold">Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">Android Studio</td>
+                                <td class="py-3.5 px-4 text-slate-600">Develop Android applications</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">SDK</td>
+                                <td class="py-3.5 px-4 text-slate-600">Provides development components and APIs</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">SDK Manager</td>
+                                <td class="py-3.5 px-4 text-slate-600">Manage SDK components</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">Device Manager</td>
+                                <td class="py-3.5 px-4 text-slate-600">Create and manage virtual devices</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">AVD</td>
+                                <td class="py-3.5 px-4 text-slate-600">Configuration of a virtual Android device</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">Emulator</td>
+                                <td class="py-3.5 px-4 text-slate-600">Run and simulate an Android device</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3.5 px-4 font-bold text-android-navy">Gradle</td>
+                                <td class="py-3.5 px-4 text-slate-600">Build and manage project configuration/dependencies</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pattern 3: Basic Troubleshooting -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg">3</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Pattern 3 — Basic Troubleshooting</h2>
+                        <p class="text-sm text-slate-500">When the Emulator cannot start, follow: <span class="font-bold text-rose-600">Observe → Identify → Check → Fix → Retest</span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Read the error message</h4>
+                            <p class="text-xs text-slate-600 mt-1">Inspect any error logs or pop-up dialogs displayed by Android Studio.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Identify the problem area</h4>
+                            <p class="text-xs text-slate-600 mt-1">Determine if the issue relates to disk space, hardware virtualization (HAXM/AEHD), or system image.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Check the configuration</h4>
+                            <p class="text-xs text-slate-600 mt-1">Verify RAM allocation, graphics rendering, or SDK paths in Device Manager.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Attempt one correction</h4>
+                            <p class="text-xs text-slate-600 mt-1">Make one targeted adjustment at a time (e.g., <em>Cold Boot Now</em> or <em>Wipe Data</em>).</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">5</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Restart or rerun</h4>
+                            <p class="text-xs text-slate-600 mt-1">Relaunch the emulator to test whether the fix resolves the issue.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">6</span>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Record the result</h4>
+                            <p class="text-xs text-slate-600 mt-1">Document the root cause and solution for future reference.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- PART 3: CODE RECALL WORKBOOK & ACTIVITIES                           -->
+        <!-- =================================================================== -->
+        <div id="part3" class="tab-content space-y-8">
+            
+            <!-- Activity 1 & Activity 2 Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Activity 1: Development Environment Audit -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">Individual Activity | 15 Minutes</span>
+                            <span id="act1-badge" class="text-xs font-semibold text-slate-400">0/6 Verified</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-800 mb-1">Activity 1: Development Environment Audit</h2>
+                        <p class="text-xs text-slate-500 mb-4">Task: Verify your development environment and check off each item below.</p>
+
+                        <div class="space-y-2.5" id="act1-list">
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <span class="text-sm font-medium text-slate-700">1. Android Studio installed</span>
+                                <input type="checkbox" onchange="updateProgress()" class="audit-cb w-5 h-5 accent-emerald-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <span class="text-sm font-medium text-slate-700">2. Android SDK available</span>
+                                <input type="checkbox" onchange="updateProgress()" class="audit-cb w-5 h-5 accent-emerald-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <span class="text-sm font-medium text-slate-700">3. SDK components verified</span>
+                                <input type="checkbox" onchange="updateProgress()" class="audit-cb w-5 h-5 accent-emerald-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <span class="text-sm font-medium text-slate-700">4. Device Manager available</span>
+                                <input type="checkbox" onchange="updateProgress()" class="audit-cb w-5 h-5 accent-emerald-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <span class="text-sm font-medium text-slate-700">5. AVD created</span>
+                                <input type="checkbox" onchange="updateProgress()" class="audit-cb w-5 h-5 accent-emerald-600 rounded">
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <span class="text-sm font-medium text-slate-700">6. Emulator launched</span>
+                                <input type="checkbox" onchange="updateProgress()" class="audit-cb w-5 h-5 accent-emerald-600 rounded">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-blue-50 border border-blue-100 rounded-xl text-xs text-blue-800 flex items-center gap-2">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Students must attach a screenshot showing the running emulator in Activity 4.</span>
+                    </div>
+                </section>
+
+                <!-- Activity 2: Emulator Exploration -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-full">Pair Activity | 15 Minutes</span>
+                            <span id="act2-badge" class="text-xs font-semibold text-slate-400">0/6 Completed</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-800 mb-1">Activity 2: Emulator Exploration</h2>
+                        <p class="text-xs text-slate-500 mb-4">Each student must perform the following tasks on the emulator:</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                <input type="checkbox" onchange="updateProgress()" class="explore-cb w-4 h-4 accent-purple-600 rounded">
+                                <span>Launch Emulator</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                <input type="checkbox" onchange="updateProgress()" class="explore-cb w-4 h-4 accent-purple-600 rounded">
+                                <span>Identify the Android version</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                <input type="checkbox" onchange="updateProgress()" class="explore-cb w-4 h-4 accent-purple-600 rounded">
+                                <span>Open Settings</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                <input type="checkbox" onchange="updateProgress()" class="explore-cb w-4 h-4 accent-purple-600 rounded">
+                                <span>Identify device settings</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                <input type="checkbox" onchange="updateProgress()" class="explore-cb w-4 h-4 accent-purple-600 rounded">
+                                <span>Rotate the device</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                                <input type="checkbox" onchange="updateProgress()" class="explore-cb w-4 h-4 accent-purple-600 rounded">
+                                <span>Return to Home screen</span>
+                            </label>
+                        </div>
+
+                        <!-- Discussion Accordion -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"><i class="fa-solid fa-comments text-purple-600 mr-1"></i> Discussion Questions</h3>
+                            <ul class="space-y-2 text-xs text-slate-600 list-disc pl-4">
+                                <li>Is an Emulator the same as a physical mobile phone?</li>
+                                <li>Why do developers use Emulators?</li>
+                                <li>What are the limitations of Emulators?</li>
+                            </ul>
+                            <button onclick="toggleDiscussionHints()" class="mt-3 text-xs font-semibold text-purple-600 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-lightbulb"></i> <span id="hint-btn-text">View Discussion Guide</span>
+                            </button>
+                            <div id="discussion-hints" class="hidden mt-3 pt-3 border-t border-slate-200 text-xs text-slate-600 space-y-1.5">
+                                <p><strong>1. Comparison:</strong> Not completely the same. An Emulator mimics software and hardware virtually, but lacks physical components like an actual battery or physical camera.</p>
+                                <p><strong>2. Purpose:</strong> Saves cost (no need to buy multiple physical devices), makes it easy to test different screen sizes & Android versions, and speeds up debugging.</p>
+                                <p><strong>3. Limitations:</strong> Consumes high host RAM/CPU, graphics performance can be slower, and cannot easily replicate real-world hardware sensors (live GPS movement, NFC, Bluetooth, real camera).</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Activity 3: Setup Recall (Interactive Quiz & Answers) -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">Individual Activity | 10 Minutes</span>
+                        <h2 class="text-xl font-bold text-slate-800 mt-2">Activity 3: Setup Recall</h2>
+                    </div>
+                    <button onclick="checkRecallAnswers()" class="bg-android-navy hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm self-start sm:self-auto">
+                        <i class="fa-solid fa-check-double mr-1.5 text-android-green"></i> Show Answer Key
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-800 mb-2">Question 1: What is the purpose of Android Studio?</label>
+                        <textarea id="q1-input" rows="2" placeholder="Type your answer here..." class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-android-navy bg-white"></textarea>
+                        <div id="q1-ans" class="hidden mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900">
+                            <strong>Suggested Answer:</strong> Android Studio is the official Integrated Development Environment (IDE) used to write code, design interfaces, test, and build Android applications.
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-800 mb-2">Question 2: What is the difference between SDK and AVD?</label>
+                        <textarea id="q2-input" rows="2" placeholder="Type your answer here..." class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-android-navy bg-white"></textarea>
+                        <div id="q2-ans" class="hidden mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900">
+                            <strong>Suggested Answer:</strong> <strong>SDK</strong> (Software Development Kit) provides development tools, libraries, and APIs to build apps, whereas <strong>AVD</strong> (Android Virtual Device) is the configuration profile of a virtual device used by the Emulator to run those apps.
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-800 mb-2">Question 3: What is the function of an Emulator?</label>
+                        <textarea id="q3-input" rows="2" placeholder="Type your answer here..." class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-android-navy bg-white"></textarea>
+                        <div id="q3-ans" class="hidden mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900">
+                            <strong>Suggested Answer:</strong> An Emulator simulates an Android device on a computer so developers can run, test, and debug applications without needing a physical phone.
+                        </div>
+                    </div>
+
+                    <!-- Q4: Interactive Sequence Ordering -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <label class="block text-sm font-bold text-slate-800">Question 4: Arrange the following in the correct sequence (Click in order 1 to 4):</label>
+                            <button onclick="resetSequence()" class="text-xs text-rose-600 hover:underline font-medium self-start">Reset Order</button>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-3" id="seq-options">
+                            <button onclick="selectSeqItem(this, 'Start Emulator')" class="seq-btn px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:border-blue-500 transition shadow-sm">Start Emulator</button>
+                            <button onclick="selectSeqItem(this, 'Verify SDK')" class="seq-btn px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:border-blue-500 transition shadow-sm">Verify SDK</button>
+                            <button onclick="selectSeqItem(this, 'Create AVD')" class="seq-btn px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:border-blue-500 transition shadow-sm">Create AVD</button>
+                            <button onclick="selectSeqItem(this, 'Open Android Studio')" class="seq-btn px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:border-blue-500 transition shadow-sm">Open Android Studio</button>
+                        </div>
+
+                        <div id="seq-result-box" class="min-h-[44px] p-2.5 bg-white border border-dashed border-slate-300 rounded-xl flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                            Click the buttons above in the correct sequence (1 to 4)...
+                        </div>
+                        <div id="q4-feedback" class="hidden mt-2 text-xs font-semibold"></div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-800 mb-2">Question 5: Your Emulator cannot start. Write THREE (3) steps you would take to troubleshoot the problem.</label>
+                        <textarea id="q5-input" rows="3" placeholder="1. ...&#10;2. ...&#10;3. ..." class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-android-navy bg-white"></textarea>
+                        <div id="q5-ans" class="hidden mt-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900">
+                            <strong>Suggested Answer (Any 3 steps from Pattern 3):</strong><br>
+                            1. Read the error message displayed.<br>
+                            2. Identify the problem area and check the AVD/SDK configuration.<br>
+                            3. Attempt one correction (e.g., <em>Cold Boot</em> or <em>Wipe Data</em>) and restart/rerun the emulator.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity 4: Independent Challenge (Printable Report Generator) -->
+            <section id="printable-report" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full no-print">Individual Activity | 10 Minutes</span>
+                        <h2 class="text-xl font-bold text-slate-800 mt-2">Activity 4: Independent Challenge — Android Development Environment Report</h2>
+                        <p class="text-sm text-slate-500">Complete the report below and attach a screenshot of your running Emulator for submission.</p>
+                    </div>
+                    <button onclick="window.print()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm flex items-center gap-2 self-start sm:self-auto">
+                        <i class="fa-solid fa-print"></i> Print / Save as PDF
+                    </button>
+                </div>
+
+                <!-- Student Info Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Student Name</label>
+                        <input type="text" placeholder="Enter your full name" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Matric No. / Class</label>
+                        <input type="text" placeholder="e.g., 18DDT23F1001" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                    </div>
+                </div>
+
+                <!-- Report Table -->
+                <div class="overflow-hidden rounded-xl border border-slate-200 mb-6">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-android-navy text-white text-xs uppercase">
+                                <th class="py-3 px-4 w-1/3">Item</th>
+                                <th class="py-3 px-4">Student Answer</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">Android Studio version</td>
+                                <td class="py-2 px-4"><input type="text" placeholder="e.g., Android Studio Ladybug | 2024.2.1" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">SDK installed</td>
+                                <td class="py-2 px-4"><input type="text" placeholder="e.g., Android 14.0 (API Level 34)" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">AVD device name</td>
+                                <td class="py-2 px-4"><input type="text" placeholder="e.g., Pixel 7 Pro API 34" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">Android version of Emulator</td>
+                                <td class="py-2 px-4"><input type="text" placeholder="e.g., Android 14" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">Emulator successfully launched?</td>
+                                <td class="py-2 px-4">
+                                    <select class="w-full sm:w-48 px-3 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 bg-white">
+                                        <option value="">-- Select Status --</option>
+                                        <option value="Yes">Yes, Successfully Launched</option>
+                                        <option value="No">No (In Progress)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Screenshot Evidence Upload -->
+                <div class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50">
+                    <h4 class="text-sm font-bold text-slate-700 mb-1">Screenshot Evidence</h4>
+                    <p class="text-xs text-slate-500 mb-4">Upload a screenshot showing your running Android Emulator.</p>
+                    
+                    <label class="no-print inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer shadow-sm transition">
+                        <i class="fa-solid fa-upload text-blue-600"></i> Choose Image File
+                        <input type="file" accept="image/*" onchange="previewScreenshot(event)" class="hidden">
+                    </label>
+
+                    <div id="screenshot-preview-container" class="hidden mt-4">
+                        <img id="screenshot-preview" src="" alt="Emulator Screenshot Evidence" class="max-h-72 mx-auto rounded-xl shadow-md border border-slate-200">
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <div>Interactive Learning Hub &bull; <strong>Session 2: Construct Development Environment</strong></div>
+            <div>Mobile Application Development Courseware</div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Tab Navigation Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-android-green', 'text-android-green', 'font-semibold');
+                btn.classList.add('border-transparent', 'text-slate-300', 'font-medium');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('border-transparent', 'text-slate-300', 'font-medium');
+            activeBtn.classList.add('border-android-green', 'text-android-green', 'font-semibold');
+        }
+
+        // 2. Part 1: Demo Step Walkthrough
+        function showDemoStep(step) {
+            document.querySelectorAll('.demo-step-btn').forEach((btn, idx) => {
+                const label = btn.querySelector('span:first-child');
+                if (idx + 1 === step) {
+                    btn.classList.remove('border-slate-200', 'text-slate-700');
+                    btn.classList.add('border-android-navy', 'bg-android-navy', 'text-white');
+                    label.classList.remove('text-slate-400');
+                    label.classList.add('text-android-green');
+                } else {
+                    btn.classList.add('border-slate-200', 'text-slate-700');
+                    btn.classList.remove('border-android-navy', 'bg-android-navy', 'text-white');
+                    label.classList.add('text-slate-400');
+                    label.classList.remove('text-android-green');
+                }
+            });
+
+            document.querySelectorAll('.demo-content').forEach((content, idx) => {
+                if (idx + 1 === step) {
+                    content.classList.remove('hidden');
+                    content.classList.add('grid');
+                } else {
+                    content.classList.add('hidden');
+                    content.classList.remove('grid');
+                }
+            });
+        }
+
+        // Mini Emulator Simulator in Step 4
+        let isRotated = false;
+        function emuAction(action) {
+            const emuBody = document.getElementById('emu-body');
+            const emuBox = document.getElementById('mini-emulator');
+
+            if (action === 'home') {
+                emuBody.innerHTML = `
+                    <i class="fa-brands fa-android text-3xl text-android-green mb-1"></i>
+                    <div class="text-xs font-bold">Android OS</div>
+                    <div class="text-[9px] text-blue-200">Home Screen</div>
+                `;
+            } else if (action === 'settings') {
+                emuBody.innerHTML = `
+                    <div class="bg-white/15 rounded-lg p-2 text-left space-y-1">
+                        <div class="text-[10px] font-bold border-b border-white/20 pb-0.5"><i class="fa-solid fa-gear mr-1"></i> Settings</div>
+                        <div class="text-[9px]">Model: Pixel 7 Pro</div>
+                        <div class="text-[9px] text-android-green font-semibold">Android Version: 14</div>
+                    </div>
+                `;
+            } else if (action === 'rotate') {
+                isRotated = !isRotated;
+                if (isRotated) {
+                    emuBox.classList.remove('w-44', 'h-80');
+                    emuBox.classList.add('w-72', 'h-44');
+                } else {
+                    emuBox.classList.remove('w-72', 'h-44');
+                    emuBox.classList.add('w-44', 'h-80');
+                }
+            }
+        }
+
+        // 3. Part 2: Tool Search Filter
+        function filterTools() {
+            const input = document.getElementById('tool-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#tools-table tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(input) ? '' : 'none';
+            });
+        }
+
+        // 4. Part 3: Checklist Counters
+        function updateProgress() {
+            const auditCbs = document.querySelectorAll('.audit-cb');
+            const exploreCbs = document.querySelectorAll('.explore-cb');
+            
+            const auditChecked = Array.from(auditCbs).filter(cb => cb.checked).length;
+            const exploreChecked = Array.from(exploreCbs).filter(cb => cb.checked).length;
+
+            document.getElementById('act1-badge').innerText = `${auditChecked}/${auditCbs.length} Verified`;
+            document.getElementById('act2-badge').innerText = `${exploreChecked}/${exploreCbs.length} Completed`;
+        }
+
+        // Toggle Discussion Hints
+        function toggleDiscussionHints() {
+            const hints = document.getElementById('discussion-hints');
+            const btnText = document.getElementById('hint-btn-text');
+            if (hints.classList.contains('hidden')) {
+                hints.classList.remove('hidden');
+                btnText.innerText = 'Hide Discussion Guide';
+            } else {
+                hints.classList.add('hidden');
+                btnText.innerText = 'View Discussion Guide';
+            }
+        }
+
+        // Question 4 Interactive Sequence Ordering
+        let userSequence = [];
+        const correctSequence = ['Open Android Studio', 'Verify SDK', 'Create AVD', 'Start Emulator'];
+
+        function selectSeqItem(btn, label) {
+            if (userSequence.includes(label)) return;
+            userSequence.push(label);
+            btn.classList.add('opacity-40', 'cursor-not-allowed');
+            btn.disabled = true;
+
+            renderSequenceBox();
+        }
+
+        function renderSequenceBox() {
+            const box = document.getElementById('seq-result-box');
+            const feedback = document.getElementById('q4-feedback');
+            
+            if (userSequence.length === 0) {
+                box.innerHTML = 'Click the buttons above in the correct sequence (1 to 4)...';
+                feedback.classList.add('hidden');
+                return;
+            }
+
+            box.innerHTML = userSequence.map((item, index) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-android-navy text-white rounded-lg font-medium">
+                    <span class="w-4 h-4 rounded-full bg-android-green text-android-navy text-[10px] font-bold flex items-center justify-center">${index + 1}</span>
+                    ${item}
+                </span>
+                ${index < userSequence.length - 1 ? '<i class="fa-solid fa-arrow-right text-slate-400"></i>' : ''}
+            `).join('');
+
+            if (userSequence.length === 4) {
+                feedback.classList.remove('hidden');
+                const isCorrect = JSON.stringify(userSequence) === JSON.stringify(correctSequence);
+                if (isCorrect) {
+                    feedback.className = 'mt-2 text-xs font-bold text-emerald-600';
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Well done! Your sequence is correct.';
+                } else {
+                    feedback.className = 'mt-2 text-xs font-bold text-rose-600';
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect order. Correct sequence: Open Android Studio → Verify SDK → Create AVD → Start Emulator.';
+                }
+            }
+        }
+
+        function resetSequence() {
+            userSequence = [];
+            document.querySelectorAll('.seq-btn').forEach(btn => {
+                btn.classList.remove('opacity-40', 'cursor-not-allowed');
+                btn.disabled = false;
+            });
+            renderSequenceBox();
+        }
+
+        // Show Answer Key for Activity 3
+        function checkRecallAnswers() {
+            ['q1-ans', 'q2-ans', 'q3-ans', 'q5-ans'].forEach(id => {
+                document.getElementById(id).classList.remove('hidden');
+            });
+        }
+
+        // Activity 4 Screenshot Preview
+        function previewScreenshot(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('screenshot-preview');
+                    img.src = e.target.result;
+                    document.getElementById('screenshot-preview-container').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>

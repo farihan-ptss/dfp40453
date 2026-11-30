@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2 — Session 3: Android Project & Structure Learning Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Hide scrollbar on horizontal tab bar while preserving smooth scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Top Header -->
+    <header class="bg-[#073042] text-white sticky top-0 z-40 shadow-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-0">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#3DDC84]/15 border border-[#3DDC84]/40 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-[#3DDC84]"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#3DDC84]">
+                            <span>Week 2</span>
+                            <span class="text-white/30">•</span>
+                            <span>Session 3</span>
+                            <span class="text-white/30">•</span>
+                            <span>120 Mins</span>
+                        </div>
+                        <h1 class="text-base sm:text-xl font-bold tracking-tight text-white leading-snug">
+                            Create Android Project &amp; Explore Project Structure
+                        </h1>
+                    </div>
+                </div>
+
+                <button onclick="resetHub()" class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white text-xs font-semibold border border-white/15 transition cursor-pointer shrink-0" title="Reset all inputs, timers, and activities">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#3DDC84]"></i>
+                    <span>Refresh Hub</span>
+                </button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex overflow-x-auto no-scrollbar border-t border-white/10 -mx-4 px-4 sm:mx-0 sm:px-0 gap-1 sm:gap-2 pt-1" role="tablist">
+                <button id="btn-tab-plan" onclick="switchTab('tab-plan')" class="tab-btn active flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#3DDC84] text-[#3DDC84] whitespace-nowrap transition cursor-pointer">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Part 1: Teaching Plan</span>
+                </button>
+                <button id="btn-tab-setup" onclick="switchTab('tab-setup')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition cursor-pointer">
+                    <i data-lucide="folder-tree" class="w-4 h-4"></i>
+                    <span>Setup &amp; Structure</span>
+                </button>
+                <button id="btn-tab-code" onclick="switchTab('tab-code')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition cursor-pointer">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                    <span>Part 2: Code Pattern Bank</span>
+                </button>
+                <button id="btn-tab-lab" onclick="switchTab('tab-lab')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition cursor-pointer">
+                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                    <span>Part 3: Workbook &amp; Lab</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: PART 1 — TEACHING PLAN (OUTCOMES & CONTENT)              -->
+        <!-- =============================================================== -->
+        <section id="tab-plan" class="tab-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- A. Learning Outcomes -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                            <span>Part 1 • Section A</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Learning Outcomes</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-5">At the end of this 2-hour (120 minutes) session, students should be able to:</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="w-6 h-6 rounded-lg bg-[#073042] text-[#3DDC84] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span class="text-sm text-slate-800 font-medium">Create a new Android project using Android Studio.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="w-6 h-6 rounded-lg bg-[#073042] text-[#3DDC84] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span class="text-sm text-slate-800 font-medium">Identify important files and folders in an Android project.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="w-6 h-6 rounded-lg bg-[#073042] text-[#3DDC84] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span class="text-sm text-slate-800 font-medium">Explain the function of <code class="text-blue-700 font-mono text-xs bg-blue-50 px-1 py-0.5 rounded">MainActivity.java</code>, XML layout, <code class="text-amber-700 font-mono text-xs bg-amber-50 px-1 py-0.5 rounded">AndroidManifest.xml</code> and Gradle.</span>
+                            </li>
+                            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="w-6 h-6 rounded-lg bg-[#073042] text-[#3DDC84] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <span class="text-sm text-slate-800 font-medium">Identify the relationship between Java files and XML resources.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>Course Track: <strong>Java &amp; XML Views</strong></span>
+                        <button onclick="switchTab('tab-setup')" class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                            <span>Next: Project Setup</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B. Teaching Content -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>Part 1 • Section B</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Teaching Content Overview</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-5">Core concepts and components covered during the lecture and lab walkthrough.</p>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3 px-4 font-semibold">Topic</th>
+                                    <th class="py-3 px-4 font-semibold">Teaching Content</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm">
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-semibold text-slate-900">Create Project</td>
+                                    <td class="py-3 px-4 text-slate-600">New Android Project (Views-based template)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-semibold text-slate-900">Project Configuration</td>
+                                    <td class="py-3 px-4 text-slate-600">Project name, package, language, minimum SDK</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-mono text-xs font-semibold text-blue-700">MainActivity.java</td>
+                                    <td class="py-3 px-4 text-slate-600">Activity code</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-semibold text-slate-900">XML Layout</td>
+                                    <td class="py-3 px-4 text-slate-600">UI design file</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-mono text-xs font-semibold text-amber-700">AndroidManifest.xml</td>
+                                    <td class="py-3 px-4 text-slate-600">App components and application configuration</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-semibold text-slate-900">Gradle</td>
+                                    <td class="py-3 px-4 text-slate-600">Build configuration</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="py-3 px-4 font-semibold text-slate-900">Resource folders</td>
+                                    <td class="py-3 px-4 text-slate-600">
+                                        <span class="inline-flex flex-wrap gap-1.5">
+                                            <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-xs font-mono">layout</code>
+                                            <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-xs font-mono">drawable</code>
+                                            <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-xs font-mono">values</code>
+                                            <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-xs font-mono">mipmap</code>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: LECTURER DEMONSTRATION — SETUP, STRUCTURE & JAVA-XML     -->
+        <!-- =============================================================== -->
+        <section id="tab-setup" class="tab-panel hidden space-y-6">
+
+            <!-- C. Create a New Android Project -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                    <span>Part 1 • Section C</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Lecturer Demonstration — Create a New Android Project</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- 3 Steps -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#073042] text-[#3DDC84] font-bold text-xs">Step 1</span>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Create Project</h3>
+                            </div>
+                            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Open <strong>Android Studio</strong> and select <strong>New Project</strong>.</li>
+                                <li>Select an appropriate Views-based template, e.g. <strong>Empty Views Activity</strong>.</li>
+                                <li>Click <strong>Next</strong>.</li>
+                            </ul>
+                            <p class="mt-2.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                                <strong>Note:</strong> Choose a template that creates an <strong>XML Views-based interface</strong> rather than Jetpack Compose so it matches this course's Java and XML approach.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#073042] text-[#3DDC84] font-bold text-xs">Step 2</span>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Configure Project</h3>
+                            </div>
+                            <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white mt-2">
+                                <table class="w-full text-left text-xs sm:text-sm">
+                                    <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                        <tr>
+                                            <th class="py-2 px-3">Setting</th>
+                                            <th class="py-2 px-3">Example / Lab Configuration</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="py-2 px-3 font-medium text-slate-900">Name</td>
+                                            <td class="py-2 px-3 font-mono text-xs text-blue-700">MyFirstAndroidApp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 px-3 font-medium text-slate-900">Package name</td>
+                                            <td class="py-2 px-3 font-mono text-xs text-blue-700">com.example.myfirstandroidapp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 px-3 font-medium text-slate-900">Language</td>
+                                            <td class="py-2 px-3 font-semibold text-emerald-700">Java</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 px-3 font-medium text-slate-900">Minimum SDK</td>
+                                            <td class="py-2 px-3 text-slate-700">API 24 ("Nougat"; Android 7.0) — ~95.4% devices</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#073042] text-[#3DDC84] font-bold text-xs">Step 3</span>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Click Finish</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700">
+                                Wait for Android Studio to <strong>create the project</strong>, <strong>generate the files</strong>, <strong>complete Gradle sync</strong>, and display the workspace.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Android Studio Dialog Mockup (Matching Screenshot in copy_2.docx) -->
+                    <div class="lg:col-span-6 bg-[#2B2D30] text-slate-200 rounded-2xl border border-slate-700 shadow-lg p-5 font-sans">
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                            <span class="text-xs font-semibold text-slate-300">New Project — Empty Views Activity</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">Android Studio Wizard</span>
+                        </div>
+
+                        <div class="space-y-3.5 text-xs sm:text-sm">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:items-center">
+                                <label class="text-slate-400">Name</label>
+                                <div class="sm:col-span-2 bg-[#1E1F22] border border-slate-600 rounded px-3 py-1.5 font-mono text-xs text-white">MyFirstAndroidApp</div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:items-center">
+                                <label class="text-slate-400">Package name</label>
+                                <div class="sm:col-span-2 bg-[#1E1F22] border border-slate-600 rounded px-3 py-1.5 font-mono text-xs text-white">com.example.myfirstandroidapp</div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:items-center">
+                                <label class="text-slate-400">Save location</label>
+                                <div class="sm:col-span-2 bg-[#1E1F22] border border-slate-600 rounded px-3 py-1.5 font-mono text-xs text-slate-300 truncate">C:\workspace\AS\MyFirstAndroidApp</div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:items-center">
+                                <label class="text-slate-400">Language</label>
+                                <div class="sm:col-span-2 bg-[#1E1F22] border-2 border-blue-500 rounded px-3 py-1.5 font-semibold text-xs text-white flex items-center justify-between">
+                                    <span>Java</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:items-start">
+                                <label class="text-slate-400 sm:pt-1.5">Minimum SDK</label>
+                                <div class="sm:col-span-2 space-y-1.5">
+                                    <div class="bg-[#1E1F22] border border-slate-600 rounded px-3 py-1.5 text-xs text-white flex items-center justify-between">
+                                        <span>API 24 ("Nougat"; Android 7.0)</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-blue-500 text-white inline-flex items-center justify-center text-[10px] font-bold">i</span>
+                                        <span>Your app will run on approximately <strong class="text-white">95.4%</strong> of devices.</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:items-center">
+                                <label class="text-slate-400">Build configuration</label>
+                                <div class="sm:col-span-2 bg-[#1E1F22] border border-slate-600 rounded px-3 py-1.5 text-xs text-slate-300 flex items-center justify-between">
+                                    <span>Kotlin DSL (build.gradle.kts)</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. Interactive Project Structure Explorer -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                    <span>Part 1 • Section E</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Lecturer Demonstration — Project Structure Explorer</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5">Click any file or folder in the Android view tree on the left to inspect its function.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Interactive Tree -->
+                    <div class="lg:col-span-5 bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-xs sm:text-sm border border-slate-800 space-y-1">
+                        <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-800 text-slate-400 text-xs">
+                            <i data-lucide="folder-git-2" class="w-4 h-4 text-[#3DDC84]"></i>
+                            <span>Android Project View (app)</span>
+                        </div>
+
+                        <button onclick="inspectNode('manifest')" id="node-manifest" class="struct-node w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 bg-white/10 text-[#3DDC84] font-semibold transition cursor-pointer">
+                            <i data-lucide="file-cog" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>manifests / AndroidManifest.xml</span>
+                        </button>
+
+                        <button onclick="inspectNode('java')" id="node-java" class="struct-node w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 hover:bg-white/5 text-slate-300 transition cursor-pointer">
+                            <i data-lucide="file-code-2" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                            <span>kotlin+java / MainActivity.java</span>
+                        </button>
+
+                        <div class="pt-1 pl-2 text-slate-400 text-xs flex items-center gap-1.5">
+                            <i data-lucide="folder" class="w-3.5 h-3.5"></i>
+                            <span>res/</span>
+                        </div>
+
+                        <button onclick="inspectNode('drawable')" id="node-drawable" class="struct-node w-full text-left pl-6 pr-3 py-2 rounded-lg flex items-center gap-2 hover:bg-white/5 text-slate-300 transition cursor-pointer">
+                            <i data-lucide="image" class="w-4 h-4 text-pink-400 shrink-0"></i>
+                            <span>res/drawable</span>
+                        </button>
+
+                        <button onclick="inspectNode('layout')" id="node-layout" class="struct-node w-full text-left pl-6 pr-3 py-2 rounded-lg flex items-center gap-2 hover:bg-white/5 text-slate-300 transition cursor-pointer">
+                            <i data-lucide="layout-template" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>res/layout/activity_main.xml</span>
+                        </button>
+
+                        <button onclick="inspectNode('mipmap')" id="node-mipmap" class="struct-node w-full text-left pl-6 pr-3 py-2 rounded-lg flex items-center gap-2 hover:bg-white/5 text-slate-300 transition cursor-pointer">
+                            <i data-lucide="app-window" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                            <span>res/mipmap</span>
+                        </button>
+
+                        <button onclick="inspectNode('values')" id="node-values" class="struct-node w-full text-left pl-6 pr-3 py-2 rounded-lg flex items-center gap-2 hover:bg-white/5 text-slate-300 transition cursor-pointer">
+                            <i data-lucide="palette" class="w-4 h-4 text-purple-400 shrink-0"></i>
+                            <span>res/values</span>
+                        </button>
+
+                        <button onclick="inspectNode('gradle')" id="node-gradle" class="struct-node w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 hover:bg-white/5 text-slate-300 transition cursor-pointer">
+                            <i data-lucide="wrench" class="w-4 h-4 text-orange-400 shrink-0"></i>
+                            <span>Gradle Scripts</span>
+                        </button>
+                    </div>
+
+                    <!-- Inspector Detail + Full Reference Table -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div id="inspector-card" class="p-5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Selected File / Folder</span>
+                                <span id="insp-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-white border border-emerald-200 text-emerald-900">Configuration</span>
+                            </div>
+                            <h3 id="insp-title" class="text-base sm:text-lg font-bold font-mono text-slate-900 mb-1.5">AndroidManifest.xml</h3>
+                            <p id="insp-desc" class="text-sm text-slate-700">Declares application components and configuration.</p>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                    <tr>
+                                        <th class="py-2.5 px-4">File / Folder</th>
+                                        <th class="py-2.5 px-4">Function</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-blue-700">MainActivity.java</td><td class="py-2 px-4 text-slate-700">Contains Java code for the Activity.</td></tr>
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-emerald-700">res/layout/activity_main.xml</td><td class="py-2 px-4 text-slate-700">Contains the UI layout in XML.</td></tr>
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-amber-700">AndroidManifest.xml</td><td class="py-2 px-4 text-slate-700">Declares application components and configuration.</td></tr>
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-slate-800">res/drawable</td><td class="py-2 px-4 text-slate-700">Drawable resources such as images and shapes.</td></tr>
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-slate-800">res/mipmap</td><td class="py-2 px-4 text-slate-700">App launcher icon resources.</td></tr>
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-slate-800">res/values</td><td class="py-2 px-4 text-slate-700">Resources such as strings, colors and styles.</td></tr>
+                                    <tr><td class="py-2 px-4 font-mono text-xs font-semibold text-slate-800">Gradle Scripts</td><td class="py-2 px-4 text-slate-700">Build configuration and dependencies.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- F. Relationship Between Java and XML -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="git-merge" class="w-3.5 h-3.5"></i>
+                    <span>Part 1 • Section F</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Relationship Between Java and XML</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch mb-5">
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-emerald-700">1. User Interface</span>
+                            <h3 class="font-mono font-bold text-slate-900 text-base mt-1">activity_main.xml</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-2">UI design — <code class="font-mono text-xs bg-white px-1 rounded">TextView</code>, <code class="font-mono text-xs bg-white px-1 rounded">Button</code>, <code class="font-mono text-xs bg-white px-1 rounded">EditText</code>, layouts.</p>
+                        </div>
+                        <div class="mt-3 text-xs font-semibold text-emerald-800">Defines the interface</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-blue-700">2. Logic &amp; Behaviour</span>
+                            <h3 class="font-mono font-bold text-slate-900 text-base mt-1">MainActivity.java</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-2">Application logic — interaction and behaviour using resource IDs.</p>
+                        </div>
+                        <div class="mt-3 text-xs font-semibold text-blue-800">Controls application behaviour</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 text-white flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-[#3DDC84]">3. Combined Result</span>
+                            <h3 class="font-bold text-white text-base mt-1">Android Application</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-2">UI displayed on screen and application behaviour executed together.</p>
+                        </div>
+                        <div class="mt-3 text-xs font-mono text-[#3DDC84]">setContentView(R.layout.activity_main);</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: PART 2 — CODE PATTERN BANK (SESSION 3)                   -->
+        <!-- =============================================================== -->
+        <section id="tab-code" class="tab-panel hidden space-y-6">
+
+            <!-- Pattern 1 & Pattern 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Pattern 1 -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold uppercase mb-2">Pattern 1</span>
+                    <h2 class="text-lg font-bold text-slate-900 mb-3">Android Project Structure</h2>
+
+                    <pre class="bg-slate-900 text-slate-200 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed">MyFirstAndroidApp
+│
+├── manifests
+│   └── AndroidManifest.xml
+│
+├── java
+│   └── MainActivity.java
+│
+├── res
+│   ├── drawable
+│   ├── layout
+│   │   └── activity_main.xml
+│   ├── mipmap
+│   └── values
+│
+└── Gradle Scripts</pre>
+                    <p class="mt-3 text-xs text-slate-500">
+                        The displayed project structure may differ according to the Android Studio version and selected template. This is a simplified teaching illustration.
+                    </p>
+                </div>
+
+                <!-- Pattern 2 -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold uppercase">Pattern 2</span>
+                        <button onclick="copyJavaCode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span id="copy-btn-text">Copy Code</span>
+                        </button>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900 mb-3">MainActivity.java</h2>
+
+                    <pre id="java-pattern-code" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm overflow-x-auto leading-relaxed">package com.example.myapplication;
+
+import android.os.Bundle;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}</pre>
+
+                    <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                <tr>
+                                    <th class="py-2 px-3">Code</th>
+                                    <th class="py-2 px-3">Function</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="py-2 px-3 font-mono text-xs text-blue-700">public class MainActivity</td><td class="py-2 px-3 text-slate-700">Declares the Activity class.</td></tr>
+                                <tr><td class="py-2 px-3 font-mono text-xs text-blue-700">extends AppCompatActivity</td><td class="py-2 px-3 text-slate-700">Uses the AppCompatActivity class.</td></tr>
+                                <tr><td class="py-2 px-3 font-mono text-xs text-blue-700">onCreate()</td><td class="py-2 px-3 text-slate-700">Callback when the Activity is being created.</td></tr>
+                                <tr><td class="py-2 px-3 font-mono text-xs text-blue-700">super.onCreate(savedInstanceState)</td><td class="py-2 px-3 text-slate-700">Calls the parent implementation.</td></tr>
+                                <tr><td class="py-2 px-3 font-mono text-xs text-emerald-700 font-semibold">setContentView()</td><td class="py-2 px-3 text-slate-700">Sets the UI layout for the Activity.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pattern 3 & Pattern 4 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Pattern 3 -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold uppercase mb-2">Pattern 3</span>
+                        <h2 class="text-lg font-bold text-slate-900 mb-3">Connecting Activity to XML</h2>
+                        <div class="bg-slate-900 text-[#3DDC84] font-mono text-xs sm:text-sm p-4 rounded-xl mb-3">
+                            setContentView(R.layout.activity_main);
+                        </div>
+                        <p class="text-sm text-slate-700">
+                            <strong>What does this code do?</strong><br>
+                            It loads the <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">activity_main.xml</code> layout resource for the Activity.
+                        </p>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        <strong>Important:</strong> The exact superclass, imports and template-generated code may differ. Students should use the code generated by their own project.
+                    </div>
+                </div>
+
+                <!-- Pattern 4 + Interactive Resource Translator -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 text-xs font-bold uppercase mb-2">Pattern 4</span>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Resource Naming &amp; Live Translator</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                        Pattern to remember: <strong>XML filename (without extension) &rarr; <code class="font-mono text-purple-700">R.layout.filename</code></strong>
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div>
+                            <label for="xml-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Type an XML Layout Filename:</label>
+                            <input type="text" id="xml-name-input" value="activity_login.xml" oninput="translateResourceName()" class="w-full px-3 py-2 text-xs sm:text-sm font-mono bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <span class="block text-xs font-semibold text-slate-700 mb-1">Java Resource Reference:</span>
+                            <div id="java-ref-output" class="px-3 py-2 text-xs sm:text-sm font-mono bg-slate-900 text-[#3DDC84] rounded-lg">R.layout.activity_login</div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                <tr>
+                                    <th class="py-2 px-3">XML File</th>
+                                    <th class="py-2 px-3">Java Reference</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 font-mono text-xs">
+                                <tr><td class="py-2 px-3 text-slate-800">activity_main.xml</td><td class="py-2 px-3 text-purple-700 font-semibold">R.layout.activity_main</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-800">activity_login.xml</td><td class="py-2 px-3 text-purple-700 font-semibold">R.layout.activity_login</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-800">activity_profile.xml</td><td class="py-2 px-3 text-purple-700 font-semibold">R.layout.activity_profile</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: PART 3 — CODE RECALL WORKBOOK & ACTIVITIES               -->
+        <!-- =============================================================== -->
+        <section id="tab-lab" class="tab-panel hidden space-y-6">
+
+            <!-- Activity 1: Project File Scavenger Hunt -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold uppercase mb-1">Activity 1 • 15 Minutes</span>
+                        <h2 class="text-lg font-bold text-slate-900">Project File Scavenger Hunt</h2>
+                    </div>
+                    <button onclick="autoFillScavengerHint()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Verify &amp; Show Answers</span>
+                    </button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mb-4">Open your project in Android Studio, explore the Project window, locate each item, record its name, and explain its purpose.</p>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="py-3 px-4 font-semibold w-1/4">Task</th>
+                                <th class="py-3 px-4 font-semibold w-1/3">File / Folder</th>
+                                <th class="py-3 px-4 font-semibold">Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scavenger-tbody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+                <div id="scavenger-feedback" class="hidden"></div>
+            </div>
+
+            <!-- Activity 2: Project Structure Reconstruction -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-purple-50 text-purple-700 text-xs font-bold uppercase mb-1">Activity 2 • 15 Minutes</span>
+                        <h2 class="text-lg font-bold text-slate-900">Project Structure Reconstruction</h2>
+                        <p class="text-xs sm:text-sm text-slate-600">No referring to the Project window for the first 5 minutes. Reconstruct the simplified structure from memory.</p>
+                    </div>
+
+                    <!-- 5-Minute Blind Recall Timer -->
+                    <div class="flex items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-xl self-start">
+                        <i data-lucide="timer" class="w-4 h-4 text-[#3DDC84]"></i>
+                        <span id="recall-timer" class="font-mono font-bold text-sm">05:00</span>
+                        <button onclick="toggleTimer()" id="timer-btn" class="ml-2 px-2.5 py-1 rounded-lg bg-[#3DDC84] text-slate-950 font-bold text-xs cursor-pointer">Start</button>
+                        <button onclick="resetTimer()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">Reset</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 font-mono text-sm space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="font-bold text-slate-900">MyFirstAndroidApp/</div>
+                        <div class="pl-4 flex items-center gap-2">
+                            <span class="text-slate-500">├── manifests/</span>
+                            <select id="recon-1" class="recon-select flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- Select item --</option>
+                                <option value="AndroidManifest.xml">AndroidManifest.xml</option>
+                                <option value="MainActivity.java">MainActivity.java</option>
+                                <option value="activity_main.xml">activity_main.xml</option>
+                                <option value="drawable">drawable</option>
+                                <option value="values">values</option>
+                                <option value="Gradle Scripts">Gradle Scripts</option>
+                            </select>
+                        </div>
+                        <div class="pl-4 flex items-center gap-2">
+                            <span class="text-slate-500">├── java/</span>
+                            <select id="recon-2" class="recon-select flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- Select item --</option>
+                                <option value="AndroidManifest.xml">AndroidManifest.xml</option>
+                                <option value="MainActivity.java">MainActivity.java</option>
+                                <option value="activity_main.xml">activity_main.xml</option>
+                                <option value="drawable">drawable</option>
+                                <option value="values">values</option>
+                                <option value="Gradle Scripts">Gradle Scripts</option>
+                            </select>
+                        </div>
+                        <div class="pl-4 text-slate-500">├── res/</div>
+                        <div class="pl-10 flex items-center gap-2">
+                            <span class="text-slate-500">├──</span>
+                            <select id="recon-3" class="recon-select flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- Select folder --</option>
+                                <option value="AndroidManifest.xml">AndroidManifest.xml</option>
+                                <option value="MainActivity.java">MainActivity.java</option>
+                                <option value="activity_main.xml">activity_main.xml</option>
+                                <option value="drawable">drawable</option>
+                                <option value="values">values</option>
+                                <option value="Gradle Scripts">Gradle Scripts</option>
+                            </select>
+                        </div>
+                        <div class="pl-10 flex items-center gap-2">
+                            <span class="text-slate-500">├── layout/</span>
+                            <select id="recon-4" class="recon-select flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- Select file --</option>
+                                <option value="AndroidManifest.xml">AndroidManifest.xml</option>
+                                <option value="MainActivity.java">MainActivity.java</option>
+                                <option value="activity_main.xml">activity_main.xml</option>
+                                <option value="drawable">drawable</option>
+                                <option value="values">values</option>
+                                <option value="Gradle Scripts">Gradle Scripts</option>
+                            </select>
+                        </div>
+                        <div class="pl-10 flex items-center gap-2">
+                            <span class="text-slate-500">└──</span>
+                            <select id="recon-5" class="recon-select flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- Select folder --</option>
+                                <option value="AndroidManifest.xml">AndroidManifest.xml</option>
+                                <option value="MainActivity.java">MainActivity.java</option>
+                                <option value="activity_main.xml">activity_main.xml</option>
+                                <option value="drawable">drawable</option>
+                                <option value="values">values</option>
+                                <option value="Gradle Scripts">Gradle Scripts</option>
+                            </select>
+                        </div>
+                        <div class="pl-4 flex items-center gap-2">
+                            <span class="text-slate-500">└──</span>
+                            <select id="recon-6" class="recon-select flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-purple-500">
+                                <option value="">-- Select build scripts --</option>
+                                <option value="AndroidManifest.xml">AndroidManifest.xml</option>
+                                <option value="MainActivity.java">MainActivity.java</option>
+                                <option value="activity_main.xml">activity_main.xml</option>
+                                <option value="drawable">drawable</option>
+                                <option value="values">values</option>
+                                <option value="Gradle Scripts">Gradle Scripts</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap gap-2">
+                            <button onclick="checkReconstruction()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold cursor-pointer">Check Structure</button>
+                            <button onclick="toggleReferenceTree()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">Toggle Reference Tree</button>
+                        </div>
+                        <div id="recon-feedback" class="hidden"></div>
+                    </div>
+
+                    <div id="recon-reference" class="hidden lg:col-span-5 bg-slate-900 text-[#3DDC84] p-4 rounded-xl font-mono text-xs leading-relaxed">
+                        <div class="text-white font-bold mb-2">Reference Project Structure:</div>
+<pre>MyFirstAndroidApp
+├── manifests
+│   └── AndroidManifest.xml
+├── java
+│   └── MainActivity.java
+├── res
+│   ├── drawable
+│   ├── layout
+│   │   └── activity_main.xml
+│   ├── mipmap
+│   └── values
+└── Gradle Scripts</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3: Code Recall Workbook -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold uppercase mb-1">Activity 3 • 10 Minutes</span>
+                        <h2 class="text-lg font-bold text-slate-900">Code Recall Workbook</h2>
+                    </div>
+                    <button onclick="revealWorkbookAnswers()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span>Check &amp; Reveal Model Answers</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Q1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">Question 1: What is the function of <code class="text-blue-700 font-mono text-xs">MainActivity.java</code>?</label>
+                        <textarea id="wb-q1" rows="2" placeholder="Type your answer..." class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <p id="wb-ans-1" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> It contains the Java application logic that controls the Activity's interaction and behaviour.</p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">Question 2: Which file contains the UI design?</label>
+                        <input type="text" id="wb-q2" placeholder="e.g. filename.xml" class="w-full p-2.5 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <p id="wb-ans-2" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> <code class="font-mono">activity_main.xml</code> (located inside <code class="font-mono">res/layout/</code>).</p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">Question 3: What is the purpose of <code class="text-amber-700 font-mono text-xs">AndroidManifest.xml</code>?</label>
+                        <textarea id="wb-q3" rows="2" placeholder="Type your answer..." class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <p id="wb-ans-3" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> It declares application components (such as Activities) and core application configuration.</p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">Question 4: Complete the code statement:</label>
+                        <div class="flex items-center gap-1 bg-slate-900 text-white px-3 py-2 rounded-lg font-mono text-xs sm:text-sm overflow-x-auto">
+                            <span>setContentView(R.layout.</span>
+                            <input type="text" id="wb-q4" placeholder="____________" class="bg-slate-800 text-[#3DDC84] border-b border-[#3DDC84] px-1.5 py-0.5 w-32 focus:outline-none">
+                            <span>);</span>
+                        </div>
+                        <p id="wb-ans-4" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> <code class="font-mono font-bold">activity_main</code></p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">Question 5: If the XML filename is <code class="font-mono text-xs bg-slate-200 px-1 rounded">activity_login.xml</code>, write the Java resource reference:</label>
+                        <input type="text" id="wb-q5" placeholder="R.layout...." class="w-full p-2.5 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <p id="wb-ans-5" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> <code class="font-mono font-bold">R.layout.activity_login</code></p>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-900">Question 6: What is the difference between Java and XML in this project?</label>
+                        <textarea id="wb-q6" rows="2" placeholder="Compare their roles..." class="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <p id="wb-ans-6" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> XML defines the user interface layout (visual design), whereas Java controls the application logic and behaviour.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 4: Independent Challenge -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold uppercase mb-1">Activity 4 • 10 Minutes</span>
+                <h2 class="text-lg font-bold text-slate-900 mb-1">Independent Challenge — Modify My First Project</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mb-5">Identify the layout and Java files, change the visible screen text in <code class="font-mono text-xs bg-slate-100 px-1 rounded">activity_main.xml</code>, run the app, and verify the update.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Checklist -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lab-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-800">Identified Java file (<code class="font-mono text-xs text-blue-700">MainActivity.java</code>)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lab-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-800">Identified XML file (<code class="font-mono text-xs text-emerald-700">activity_main.xml</code>)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lab-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-800">Changed visible text</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lab-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-800">Ran the application</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lab-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-800">Screenshot submitted</span>
+                        </label>
+                    </div>
+
+                    <!-- Live XML TextView Simulator -->
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold uppercase text-slate-500">activity_main.xml</span>
+                            <div class="bg-slate-900 text-slate-200 p-3 rounded-xl font-mono text-xs space-y-1">
+                                <div class="text-blue-400">&lt;TextView</div>
+                                <div class="pl-3 text-slate-400">android:layout_width="wrap_content"</div>
+                                <div class="pl-3 text-slate-400">android:layout_height="wrap_content"</div>
+                                <div class="pl-3 text-emerald-400">android:text="<input type="text" id="sim-xml-text" value="Hello World!" oninput="updatePhonePreview()" class="bg-slate-800 text-[#3DDC84] border-b border-[#3DDC84] px-1 w-28 focus:outline-none">" /&gt;</div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Phone Emulator -->
+                        <div class="mx-auto w-44 h-72 bg-slate-900 rounded-[1.75rem] p-2.5 shadow-md border-2 border-slate-700 flex flex-col">
+                            <div class="w-12 h-1 bg-slate-700 rounded-full mx-auto mb-2"></div>
+                            <div class="bg-[#073042] text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-t-xl">MyFirstAndroidApp</div>
+                            <div class="flex-1 bg-white rounded-b-xl flex items-center justify-center p-3 text-center">
+                                <span id="sim-phone-output" class="text-xs font-semibold text-slate-800 break-words">Hello World!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+        @2026 - Pn Farihan Elyana binti Zahari, JTMK PTSS
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons safely
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            renderScavengerTable();
+        });
+
+        // ---------------------------------------------------------------------
+        // Tab Switching
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-[#3DDC84]', 'text-[#3DDC84]');
+                btn.classList.add('border-transparent', 'text-slate-300');
+            });
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-slate-300');
+                activeBtn.classList.add('border-[#3DDC84]', 'text-[#3DDC84]');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // Tab 2: Interactive Project Structure Inspector
+        // ---------------------------------------------------------------------
+        const nodeDetails = {
+            manifest: {
+                title: 'AndroidManifest.xml',
+                badge: 'Configuration',
+                desc: 'Declares application components and configuration.'
+            },
+            java: {
+                title: 'MainActivity.java',
+                badge: 'Java Logic',
+                desc: 'Contains Java code for the Activity.'
+            },
+            drawable: {
+                title: 'res/drawable',
+                badge: 'Resources',
+                desc: 'Drawable resources such as images and shapes.'
+            },
+            layout: {
+                title: 'res/layout/activity_main.xml',
+                badge: 'XML UI',
+                desc: 'Contains the UI layout in XML.'
+            },
+            mipmap: {
+                title: 'res/mipmap',
+                badge: 'Launcher Icons',
+                desc: 'App launcher icon resources.'
+            },
+            values: {
+                title: 'res/values',
+                badge: 'Values',
+                desc: 'Resources such as strings, colors and styles.'
+            },
+            gradle: {
+                title: 'Gradle Scripts',
+                badge: 'Build System',
+                desc: 'Build configuration and dependencies.'
+            }
+        };
+
+        function inspectNode(key) {
+            const info = nodeDetails[key];
+            if (!info) return;
+
+            document.getElementById('insp-title').textContent = info.title;
+            document.getElementById('insp-badge').textContent = info.badge;
+            document.getElementById('insp-desc').textContent = info.desc;
+
+            document.querySelectorAll('.struct-node').forEach(el => {
+                el.classList.remove('bg-white/10', 'text-[#3DDC84]', 'font-semibold');
+                el.classList.add('text-slate-300');
+            });
+            const activeNode = document.getElementById(`node-${key}`);
+            if (activeNode) {
+                activeNode.classList.remove('text-slate-300');
+                activeNode.classList.add('bg-white/10', 'text-[#3DDC84]', 'font-semibold');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // Tab 3: Code Copy & Resource Translator
+        // ---------------------------------------------------------------------
+        function copyJavaCode() {
+            const codeEl = document.getElementById('java-pattern-code');
+            const btnText = document.getElementById('copy-btn-text');
+            if (!codeEl) return;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = codeEl.textContent;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            if (btnText) {
+                btnText.textContent = 'Copied!';
+                setTimeout(() => {
+                    btnText.textContent = 'Copy Code';
+                }, 1800);
+            }
+        }
+
+        function translateResourceName() {
+            const input = document.getElementById('xml-name-input').value.trim();
+            const cleanName = input.replace(/\.xml$/i, '') || 'activity_main';
+            document.getElementById('java-ref-output').textContent = `R.layout.${cleanName}`;
+        }
+
+        // ---------------------------------------------------------------------
+        // Tab 4: Activity 1 — Project File Scavenger Hunt
+        // ---------------------------------------------------------------------
+        const scavengerItems = [
+            {
+                task: 'Find Java file',
+                expectedFile: 'MainActivity.java',
+                hintPurpose: 'Contains Java code for the Activity.'
+            },
+            {
+                task: 'Find XML layout',
+                expectedFile: 'res/layout/activity_main.xml',
+                hintPurpose: 'Contains the UI layout in XML.'
+            },
+            {
+                task: 'Find Manifest',
+                expectedFile: 'AndroidManifest.xml',
+                hintPurpose: 'Declares application components and configuration.'
+            },
+            {
+                task: 'Find drawable folder',
+                expectedFile: 'res/drawable',
+                hintPurpose: 'Drawable resources such as images and shapes.'
+            },
+            {
+                task: 'Find values folder',
+                expectedFile: 'res/values',
+                hintPurpose: 'Resources such as strings, colors and styles.'
+            },
+            {
+                task: 'Find Gradle scripts',
+                expectedFile: 'Gradle Scripts',
+                hintPurpose: 'Build configuration and dependencies.'
+            }
+        ];
+
+        function renderScavengerTable() {
+            const tbody = document.getElementById('scavenger-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = scavengerItems.map((item, idx) => `
+                <tr>
+                    <td class="py-3 px-4 font-semibold text-slate-800">${item.task}</td>
+                    <td class="py-3 px-4">
+                        <input type="text" id="scav-file-${idx}" placeholder="Enter file/folder name..." class="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </td>
+                    <td class="py-3 px-4">
+                        <input type="text" id="scav-purpose-${idx}" placeholder="Explain its purpose..." class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function autoFillScavengerHint() {
+            let filledCount = 0;
+            scavengerItems.forEach((item, idx) => {
+                const fileInput = document.getElementById(`scav-file-${idx}`);
+                const purpInput = document.getElementById(`scav-purpose-${idx}`);
+                if (fileInput.value.trim() !== '') filledCount++;
+                if (!fileInput.value.trim()) fileInput.value = item.expectedFile;
+                if (!purpInput.value.trim()) purpInput.value = item.hintPurpose;
+            });
+            const fb = document.getElementById('scavenger-feedback');
+            fb.classList.remove('hidden');
+            fb.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm bg-blue-50 text-blue-900 border border-blue-200';
+            fb.innerHTML = `<strong>Scavenger Hunt Verified:</strong> You had ${filledCount}/6 file names entered. All reference names and purposes are now populated for your review.`;
+        }
+
+        // ---------------------------------------------------------------------
+        // Tab 4: Activity 2 — Structure Reconstruction & Timer
+        // ---------------------------------------------------------------------
+        let timerSeconds = 300;
+        let timerInterval = null;
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            const display = document.getElementById('recall-timer');
+            if (display) display.textContent = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                if (btn) btn.textContent = 'Resume';
+            } else {
+                if (btn) btn.textContent = 'Pause';
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        if (btn) btn.textContent = 'Done';
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSeconds = 300;
+            updateTimerDisplay();
+            const btn = document.getElementById('timer-btn');
+            if (btn) btn.textContent = 'Start';
+        }
+
+        function checkReconstruction() {
+            const expected = {
+                'recon-1': 'AndroidManifest.xml',
+                'recon-2': 'MainActivity.java',
+                'recon-3': 'drawable',
+                'recon-4': 'activity_main.xml',
+                'recon-5': 'values',
+                'recon-6': 'Gradle Scripts'
+            };
+            let score = 0;
+            Object.entries(expected).forEach(([id, ans]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                if (el.value === ans) {
+                    score++;
+                    el.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    el.classList.add('border-rose-500', 'bg-rose-50');
+                }
+            });
+
+            const fb = document.getElementById('recon-feedback');
+            fb.classList.remove('hidden');
+            fb.className = score === 6
+                ? 'mt-3 p-3 rounded-xl text-xs bg-emerald-50 text-emerald-900 border border-emerald-200'
+                : 'mt-3 p-3 rounded-xl text-xs bg-amber-50 text-amber-900 border border-amber-200';
+            fb.innerHTML = `<strong>Score: ${score}/6</strong> — ${score === 6 ? 'Perfect structure recall!' : 'Review the highlighted slots and try again.'}`;
+        }
+
+        function toggleReferenceTree() {
+            const ref = document.getElementById('recon-reference');
+            if (ref) ref.classList.toggle('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // Tab 4: Activity 3 & 4 — Workbook & Phone Preview
+        // ---------------------------------------------------------------------
+        function revealWorkbookAnswers() {
+            for (let i = 1; i <= 6; i++) {
+                const ans = document.getElementById(`wb-ans-${i}`);
+                if (ans) ans.classList.remove('hidden');
+            }
+        }
+
+        function updatePhonePreview() {
+            const val = document.getElementById('sim-xml-text').value;
+            document.getElementById('sim-phone-output').textContent = val || ' ';
+        }
+
+        function resetHub() {
+            // Reset Activity 1 Scavenger Hunt
+            renderScavengerTable();
+            const scavFb = document.getElementById('scavenger-feedback');
+            if (scavFb) scavFb.classList.add('hidden');
+
+            // Reset Activity 2 Structure Reconstruction & Timer
+            resetTimer();
+            document.querySelectorAll('.recon-select').forEach(sel => {
+                sel.value = '';
+                sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            });
+            const reconFb = document.getElementById('recon-feedback');
+            if (reconFb) reconFb.classList.add('hidden');
+            const reconRef = document.getElementById('recon-reference');
+            if (reconRef) reconRef.classList.add('hidden');
+
+            // Reset Activity 3 Code Recall Workbook
+            for (let i = 1; i <= 6; i++) {
+                const inp = document.getElementById(`wb-q${i}`);
+                const ans = document.getElementById(`wb-ans-${i}`);
+                if (inp) inp.value = '';
+                if (ans) ans.classList.add('hidden');
+            }
+
+            // Reset Activity 4 Checklist & Simulator
+            document.querySelectorAll('.lab-check').forEach(cb => cb.checked = false);
+            const simInput = document.getElementById('sim-xml-text');
+            if (simInput) {
+                simInput.value = 'Hello World!';
+                updatePhonePreview();
+            }
+
+            // Reset Resource Name Translator
+            const xmlInput = document.getElementById('xml-name-input');
+            if (xmlInput) {
+                xmlInput.value = 'activity_login.xml';
+                translateResourceName();
+            }
+
+            // Return to Part 1 tab
+            switchTab('tab-plan');
+        }
+    </script>
+</body>
+</html>
