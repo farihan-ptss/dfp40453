@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFP40453 - Mobile Application Development Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Patrick Hand, Architects Daughter & JetBrains Mono untuk Tema Sketch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Patrick Hand', 'cursive', 'sans-serif'],
+                        heading: ['Architects Daughter', 'cursive', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        sketch: {
+                            paper: '#FDFBF7',
+                            ink: '#1E293B',
+                            accent: '#3DDC84',
+                            yellow: '#FEF08A',
+                            blue: '#BAE6FD',
+                            pink: '#FBCFE8',
+                            orange: '#FED7AA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar Belakang Kertas Buku Nota Grid (Sketchbook Paper) */
+        body {
+            background-color: #FDFBF7;
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #1E293B;
+        }
+
+        /* Sempadan Gaya Lakaran Tangan (Hand-Drawn Borders) */
+        .sketch-box {
+            border: 2.5px solid #1E293B;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            box-shadow: 4px 4px 0px #1E293B;
+            background-color: #FFFFFF;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .sketch-box-alt {
+            border: 2.5px solid #1E293B;
+            border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+            box-shadow: 4px 4px 0px #1E293B;
+            background-color: #FFFFFF;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .sketch-card:hover {
+            transform: translate(-2px, -3px) rotate(-0.5deg);
+            box-shadow: 7px 7px 0px #1E293B;
+        }
+
+        .sketch-btn {
+            border: 2px solid #1E293B;
+            border-radius: 12px 24px 14px 20px / 20px 14px 24px 12px;
+            box-shadow: 3px 3px 0px #1E293B;
+            transition: all 0.15s ease;
+        }
+
+        .sketch-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #1E293B;
+        }
+
+        .sketch-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1E293B;
+        }
+
+        .sketch-input {
+            border: 2px solid #1E293B;
+            border-radius: 14px 8px 16px 10px / 10px 16px 8px 14px;
+            background-color: #FDFBF7;
+        }
+
+        .sketch-badge {
+            border: 1.8px solid #1E293B;
+            border-radius: 18px 6px 14px 8px / 8px 14px 6px 18px;
+        }
+
+        /* Kesan Penyerlah (Highlighter) */
+        .highlighter-yellow {
+            background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.6) 5.8%, rgba(254, 240, 138, 0.9) 93%, rgba(254, 240, 138, 0.7) 96%, rgba(254, 240, 138, 0) 98%);
+            padding: 0 6px;
+        }
+
+        /* Gaya Cetakan Khusus untuk Modal Dokumen PDF */
+        @media print {
+            body {
+                background: white !important;
+                background-image: none !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #printable-pdf-area, #printable-pdf-area * {
+                visibility: visible;
+            }
+            #printable-pdf-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                box-shadow: none !important;
+                border: 2px solid #1E293B !important;
+                border-radius: 0 !important;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col text-base sm:text-lg">
+
+    <!-- Navigasi Utama (Header Gaya Sketchbook) -->
+    <header class="bg-[#FFFDF9] sticky top-0 z-30 border-b-[3px] border-slate-800 shadow-[0_3px_0_#1E293B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-4 gap-4">
+                <!-- Logo & Tajuk Kursus -->
+                <div class="flex items-center gap-3.5 w-full sm:w-auto">
+                    <div class="w-12 h-12 sketch-btn bg-sketch-accent flex items-center justify-center text-slate-900 shrink-0 -rotate-2">
+                        <i class="fa-brands fa-android text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 text-xs font-mono font-bold bg-sketch-yellow text-slate-900 sketch-badge">
+                                DFP40453
+                            </span>
+                            <span class="text-sm text-slate-600 hidden md:inline font-medium">Jabatan Teknologi Maklumat & Komunikasi</span>
+                        </div>
+                        <h1 class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mt-0.5">
+                            Mobile Application Development
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Statistik Pantas & Butang Course Outline -->
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                    <div class="bg-sketch-paper px-3.5 py-1.5 sketch-badge flex items-center gap-3">
+                        <div class="text-sm leading-tight">
+                            <p class="text-slate-600 text-xs">Kemajuan Sesi</p>
+                            <p class="font-bold text-slate-900"><span id="completed-count">0</span> / 20 Sesi</p>
+                        </div>
+                        <div class="w-20 h-3.5 bg-white border-2 border-slate-800 rounded-full overflow-hidden p-0.5">
+                            <div id="progress-bar" class="h-full bg-sketch-accent rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="openPdfModal()" class="px-4 py-2 bg-sketch-yellow hover:bg-amber-300 text-slate-900 font-bold text-sm sm:text-base sketch-btn flex items-center gap-2 cursor-pointer shrink-0">
+                        <i class="fa-solid fa-file-pdf text-rose-600"></i>
+                        <span>Course Outline</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Bahagian Hero & Sinopsis Kursus -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Kad Sinopsis -->
+            <div class="lg:col-span-2 sketch-box p-6 sm:p-7 flex flex-col justify-between relative">
+                <!-- Pin Kertas Hiasan -->
+                <div class="absolute -top-3 left-6 bg-sketch-pink px-3 py-0.5 text-xs font-bold sketch-badge -rotate-2">
+                    <i class="fa-solid fa-thumbtack mr-1"></i> Nota Kursus
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 mt-1">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 sketch-badge bg-sketch-blue text-slate-900 flex items-center justify-center">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </span>
+                            <h2 class="font-heading text-xl font-bold text-slate-900">Course Synopsis</h2>
+                        </div>
+                        <span class="text-xs font-mono font-bold px-3 py-1 bg-sketch-paper text-slate-800 sketch-badge">
+                            Android SDK (Java / Kotlin)
+                        </span>
+                    </div>
+                    
+                    <p class="text-slate-800 leading-relaxed text-base sm:text-lg text-justify">
+                        Application development for the Android platform. Android is a software stack for mobile devices that includes an operating system, middleware and key applications. The Android SDK provides the tools and APIs necessary to begin developing applications on the Android platform using the <span class="highlighter-yellow font-bold">Java</span> or <span class="highlighter-yellow font-bold">Kotlin</span> programming languages. Students will learn how to create Android applications using <span class="underline decoration-wavy decoration-slate-800 font-bold">Android Studio</span> modules and deploy the developed apps appropriately. Topics will include Android Development Environment, user interfaces, audio, graphics, data persistence, local and remote storage and apps deployment.
+                    </p>
+                </div>
+
+                <!-- Tag Topik Utama -->
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-slate-300">
+                    <p class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-3">Fokus Topik Utama Silibus:</p>
+                    <div class="flex flex-wrap gap-2">
+                    <p class="text-slate-700 text-base leading-relaxed mb-5">
+                        Klik pada fail di bawah untuk membuka paparan dokumen rasmi struktur kursus dan mencetak salinan PDF.
+                    </p>
+                </div>
+
+                <div class="space-y-3.5 relative z-10">
+                    <!-- Kad Fail PDF Interaktif -->
+                    <div onclick="openPdfModal()" class="group bg-sketch-yellow/70 hover:bg-sketch-yellow sketch-btn p-3.5 cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 sketch-badge bg-white text-rose-600 flex items-center justify-center shrink-0 group-hover:rotate-3 transition-transform">
+                                <i class="fa-solid fa-file-pdf text-xl"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-mono text-sm font-bold text-slate-900 truncate">
+                                    co_dfp40453.pdf
+                                </p>
+                                <p class="text-xs text-slate-700 mt-0.5 font-medium">Klik untuk paparan & cetakan PDF</p>
+                            </div>
+                            <div class="w-8 h-8 sketch-badge bg-white flex items-center justify-center text-slate-900 group-hover:bg-sketch-accent transition-colors">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot Pautan ke Website Lama -->
+                    <a href="https://madamfarihan.my.canva.site/dfp40453" target="_blank" rel="noopener noreferrer" class="block group bg-sketch-blue/60 hover:bg-sketch-blue sketch-btn p-3.5 cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 sketch-badge bg-white text-sky-700 flex items-center justify-center shrink-0 group-hover:-rotate-3 transition-transform">
+                                <i class="fa-solid fa-globe text-xl"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="font-heading text-sm font-bold text-slate-900 truncate">
+                                        Arkib Website Lama
+                                    </p>
+                                    <span class="px-1.5 py-0.2 text-[10px] font-mono font-bold bg-white text-slate-800 border border-slate-800 rounded">CANVA</span>
+                                </div>
+                                <p class="font-mono text-[11px] text-slate-700 mt-0.5 truncate">madamfarihan.my.canva.site/dfp40453</p>
+                            </div>
+                            <div class="w-8 h-8 sketch-badge bg-white flex items-center justify-center text-slate-900 group-hover:bg-sketch-yellow transition-colors">
+                                <i class="fa-solid fa-external-link-alt text-xs"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bahagian Senarai 20 Sesi Pembelajaran -->
+        <section class="space-y-6">
+            <!-- Bar Kawalan & Penapis -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sketch-box p-4 sm:p-5 bg-white">
+                <div>
+                    <h2 class="font-heading text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-slate-800"></i>
+                        <span>20 Slot Sesi Pembelajaran</span>
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                        Tajuk sesi dikosongkan dan akan dikemaskini kemudian. Klik mana-mana slot untuk mengisi tajuk & catatan.
+                    </p>
+                </div>
+
+                <!-- Kawalan Carian & Penapis -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm"></i>
+                        <input type="text" id="search-input" onkeyup="filterSessions()" placeholder="Cari nombor sesi..." 
+                            class="w-full sm:w-56 pl-9 pr-4 py-2 text-base sketch-input focus:outline-none focus:bg-white transition">
+                    </div>
+
+                    <select id="status-filter" onchange="filterSessions()" 
+                        class="px-3.5 py-2 text-base sketch-input focus:outline-none focus:bg-white text-slate-800 font-bold cursor-pointer">
+                        <option value="all">Semua Sesi (20)</option>
+                        <option value="upcoming">Akan Dikemaskini</option>
+                        <option value="completed">Telah Selesai</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid 20 Sesi Pembelajaran -->
+            <div id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Kad sesi akan dijana secara dinamik oleh JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#FFFDF9] border-t-[3px] border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-700">
+            <p>&copy; 2026 Hub Pembelajaran Interaktif - <strong class="text-slate-900 underline decoration-wavy">Pn Farihan Elyana binti Zahari, JTMK PTSS</strong></p>
+            <p class="flex items-center gap-2 font-bold">
+                <span class="w-3 h-3 rounded-full bg-sketch-accent border-2 border-slate-800 inline-block"></span>
+                <span>DFP40453 Mobile Application Development</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: POP-UP DOKUMEN PDF COURSE OUTLINE (co_dfp40453.pdf)          -->
+    <!-- ===================================================================== -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="sketch-box bg-sketch-paper w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Bar Alat PDF Viewer (Header Modal) -->
+            <div class="bg-slate-800 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between shrink-0 no-print border-b-2 border-slate-900">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 sketch-badge bg-rose-500 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-mono text-sm font-bold text-white">co_dfp40453.pdf</h3>
+                        <p class="text-xs text-slate-300">Course Outline • DFP40453 Mobile Application Development</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Butang Cetak -->
+                    <button onclick="printPdfDocument()" class="px-4 py-1.5 bg-sketch-accent hover:bg-emerald-400 text-slate-900 font-bold text-sm sm:text-base sketch-btn flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Cetak Dokumen</span>
+                    </button>
+
+                    <!-- Butang Tutup -->
+                    <button onclick="closePdfModal()" class="w-9 h-9 sketch-btn bg-rose-400 hover:bg-rose-500 text-slate-900 flex items-center justify-center cursor-pointer" title="Tutup">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ruang Paparan Halaman PDF (Boleh Dicetak) -->
+            <div class="p-4 sm:p-8 overflow-y-auto flex-grow bg-slate-200/60">
+                <div id="printable-pdf-area" class="bg-white max-w-3xl mx-auto p-6 sm:p-10 border-2 border-slate-800 shadow-[6px_6px_0_#1E293B] text-slate-900 space-y-6 font-sans">
+                    
+                    <!-- Kepala Surat Rasmi Dokumen -->
+                    <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <p class="text-xs font-mono font-bold uppercase tracking-widest text-slate-600">Jabatan Teknologi Maklumat & Komunikasi</p>
+                            <h1 class="font-heading text-xl sm:text-2xl font-bold text-slate-900 mt-1">COURSE OUTLINE (SILIBUS KURSUS)</h1>
+                        </div>
+                        <div class="bg-sketch-yellow px-3.5 py-2 border-2 border-slate-800 text-right">
+                            <p class="text-xs text-slate-700 font-bold">Kod Kursus</p>
+                            <p class="font-mono font-bold text-base text-slate-900">DFP40453</p>
+                        </div>
+                    </div>
+
+                    <!-- Jadual Maklumat Asas Kursus -->
+                    <table class="w-full text-base border-collapse border-2 border-slate-800">
+                        <tbody>
+                            <tr>
+                                <td class="border-2 border-slate-800 bg-slate-100 font-bold p-2.5 w-1/3">Nama Kursus</td>
+                                <td class="border-2 border-slate-800 p-2.5 font-bold">MOBILE APPLICATION DEVELOPMENT</td>
+                            </tr>
+                            <tr>
+                                <td class="border-2 border-slate-800 bg-slate-100 font-bold p-2.5">Kod Kursus</td>
+                                <td class="border-2 border-slate-800 p-2.5 font-mono">DFP40453</td>
+                            </tr>
+                            <tr>
+                                <td class="border-2 border-slate-800 bg-slate-100 font-bold p-2.5">Nilai Kredit</td>
+                                <td class="border-2 border-slate-800 p-2.5">3 Kredit</td>
+                            </tr>
+                            <tr>
+                                <td class="border-2 border-slate-800 bg-slate-100 font-bold p-2.5">Platform & Perisian</td>
+                                <td class="border-2 border-slate-800 p-2.5">Android SDK, Android Studio, Java / Kotlin</td>
+                            </tr>
+                            <tr>
+                                <td class="border-2 border-slate-800 bg-slate-100 font-bold p-2.5">Jumlah Sesi</td>
+                                <td class="border-2 border-slate-800 p-2.5">20 Sesi Pembelajaran (Kuliah & Amali)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Sinopsis dalam PDF -->
+                    <div>
+                        <h4 class="font-heading text-base font-bold uppercase tracking-wider text-slate-900 bg-sketch-blue/50 px-3 py-1.5 border-2 border-slate-800 mb-2.5">
+                            1. Sinopsis Kursus (Course Synopsis)
+                        </h4>
+                        <p class="text-base text-slate-800 leading-relaxed text-justify">
+                            Application development for the Android platform. Android is a software stack for mobile devices that includes an operating system, middleware and key applications. The Android SDK provides the tools and APIs necessary to begin developing applications on the Android platform using the Java or Kotlin programming languages. Students will learn how to create Android applications using Android Studio modules and deploy the developed apps appropriately. Topics will include Android Development Environment, user interfaces, audio, graphics, data persistence, local and remote storage and apps deployment.
+                        </p>
+                    </div>
+
+                    <!-- Hasil Pembelajaran Kursus (CLO) -->
+                    <div>
+                        <h4 class="font-heading text-base font-bold uppercase tracking-wider text-slate-900 bg-sketch-blue/50 px-3 py-1.5 border-2 border-slate-800 mb-2.5">
+                            2. Hasil Pembelajaran Kursus (CLO)
+                        </h4>
+                        <ul class="list-disc pl-5 text-base text-slate-800 space-y-1.5">
+                            <li><strong>CLO1:</strong> Menerangkan seni bina platform Android dan persekitaran pembangunan aplikasi mudah alih menggunakan Android SDK.</li>
+                            <li><strong>CLO2:</strong> Membangunkan aplikasi mudah alih interaktif yang merangkumi antara muka pengguna (UI), audio, grafik, dan storan data tempatan/jarak jauh.</li>
+                            <li><strong>CLO3:</strong> Menguji dan melancarkan (deploy) aplikasi Android yang lengkap mengikut piawaian pembangunan aplikasi mudah alih.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ringkasan Topik Silibus -->
+                    <div>
+                        <h4 class="font-heading text-base font-bold uppercase tracking-wider text-slate-900 bg-sketch-blue/50 px-3 py-1.5 border-2 border-slate-800 mb-2.5">
+                            3. Kandungan Topik Utama (20 Sesi)
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base">
+                            <div class="p-2.5 border-2 border-slate-800 bg-slate-50">
+                                <span class="font-bold">Topik 1:</span> Android Development Environment & Architecture
+                            </div>
+                            <div class="p-2.5 border-2 border-slate-800 bg-slate-50">
+                                <span class="font-bold">Topik 2:</span> User Interfaces (Layouts, Widgets & Events)
+                            </div>
+                            <div class="p-2.5 border-2 border-slate-800 bg-slate-50">
+                                <span class="font-bold">Topik 3:</span> Audio & Graphics Programming
+                            </div>
+                            <div class="p-2.5 border-2 border-slate-800 bg-slate-50">
+                                <span class="font-bold">Topik 4:</span> Data Persistence (SharedPreferences & SQLite)
+                            </div>
+                            <div class="p-2.5 border-2 border-slate-800 bg-slate-50">
+                                <span class="font-bold">Topik 5:</span> Local & Remote Storage (REST API / Cloud)
+                            </div>
+                            <div class="p-2.5 border-2 border-slate-800 bg-slate-50">
+                                <span class="font-bold">Topik 6:</span> Testing, Signing & Apps Deployment
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Dokumen PDF -->
+                    <div class="pt-4 border-t-2 border-dashed border-slate-400 flex justify-between items-center text-xs font-mono text-slate-600">
+                        <span>Nama Fail: co_dfp40453.pdf</span>
+                        <span>Dijana melalui Hub Pembelajaran DFP40453</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: KEMASKINI SLOT SESI PEMBELAJARAN (INTERAKTIF)               -->
+    <!-- ===================================================================== -->
+    <div id="session-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="sketch-box bg-white w-full max-w-lg overflow-hidden">
+            <div class="bg-sketch-yellow px-6 py-4 flex items-center justify-between border-b-2 border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-session-badge" class="px-2.5 py-1 text-xs font-mono font-bold bg-slate-900 text-white sketch-badge">
+                        SESI 01
+                    </span>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Kemaskini Slot Sesi</h3>
+                </div>
+                <button onclick="closeSessionModal()" class="w-8 h-8 sketch-btn bg-white text-slate-900 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <input type="hidden" id="edit-session-id">
+
+                <div>
+                    <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">Tajuk Sesi (Biarkan kosong jika belum ditetapkan)</label>
+                    <input type="text" id="edit-session-title" class="w-full px-3.5 py-2 text-base sketch-input focus:outline-none focus:bg-white" placeholder="Akan dikemaskini kemudian...">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kategori Modul</label>
+                    <select id="edit-session-category" class="w-full px-3.5 py-2 text-base sketch-input focus:outline-none focus:bg-white cursor-pointer">
+                        <option value="Akan Dikemaskini">Belum Ditetapkan (Akan Dikemaskini)</option>
+                        <option value="Android Environment">Android Development Environment</option>
+                        <option value="User Interfaces">User Interfaces (UI/UX)</option>
+                        <option value="Audio & Graphics">Audio & Graphics</option>
+                        <option value="Data Persistence">Data Persistence</option>
+                        <option value="Local & Remote Storage">Local & Remote Storage</option>
+                        <option value="Apps Deployment">Apps Deployment</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-1.5">Catatan / Pautan Bahan</label>
+                    <textarea id="edit-session-notes" rows="3" class="w-full px-3.5 py-2 text-base sketch-input focus:outline-none focus:bg-white" placeholder="Nota atau pautan slaid akan dikemaskini kemudian..."></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="edit-session-completed" class="w-5 h-5 rounded border-2 border-slate-800 text-slate-900 focus:ring-0">
+                        <span class="text-base font-bold text-slate-800">Tandakan sesi ini telah selesai</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="bg-sketch-paper px-6 py-3.5 border-t-2 border-slate-800 flex justify-end gap-3">
+                <button onclick="closeSessionModal()" class="px-4 py-1.5 text-base font-bold bg-white text-slate-800 sketch-btn cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="saveSessionChanges()" class="px-5 py-1.5 text-base font-bold bg-sketch-accent text-slate-900 sketch-btn cursor-pointer">
+                    Simpan Slot
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-sketch-yellow text-slate-900 px-4 py-3 sketch-box flex items-center gap-3 text-base font-bold pointer-events-none">
+        <i class="fa-solid fa-check-circle text-emerald-700 text-lg"></i>
+        <span id="toast-message">Kemaskini berjaya disimpan!</span>
+    </div>
+
+    <!-- JavaScript Logik Interaktif -->
+    <script>
+        // Bina array 20 sesi TANPA tajuk awal (tajuk akan dikemaskini kemudian)
+        let sessions = Array.from({ length: 20 }, (_, index) => {
+            const num = index + 1;
+            const formattedNum = num < 10 ? `0${num}` : `${num}`;
+            return {
+                id: num,
+                code: `SESI ${formattedNum}`,
+                title: "", // Dikosongkan seperti diminta
+                category: "Akan Dikemaskini",
+                notes: "Tajuk dan kandungan sesi ini akan dikemaskini kemudian.",
+                status: "upcoming" // 'upcoming' atau 'completed'
+            };
+        });
+
+        // Warna lencana gaya pastel sketchbook
+        function getCategoryBadgeStyle(category) {
+            const styles = {
+                "Android Environment": "bg-emerald-200 text-slate-900",
+                "User Interfaces": "bg-sky-200 text-slate-900",
+                "Audio & Graphics": "bg-purple-200 text-slate-900",
+                "Data Persistence": "bg-amber-200 text-slate-900",
+                "Local & Remote Storage": "bg-cyan-200 text-slate-900",
+                "Apps Deployment": "bg-rose-200 text-slate-900",
+                "Akan Dikemaskini": "bg-slate-100 text-slate-700"
+            };
+            return styles[category] || "bg-slate-100 text-slate-700";
+        }
+
+        // Papar Grid 20 Sesi
+        function renderSessions() {
+            const grid = document.getElementById('sessions-grid');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+
+            grid.innerHTML = '';
+
+            const filtered = sessions.filter(session => {
+                const matchesSearch = session.title.toLowerCase().includes(searchQuery) || 
+                                      session.code.toLowerCase().includes(searchQuery) ||
+                                      session.category.toLowerCase().includes(searchQuery) ||
+                                      `slot ${session.id}`.includes(searchQuery);
+                const matchesStatus = statusFilter === 'all' || session.status === statusFilter;
+                return matchesSearch && matchesStatus;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full sketch-box p-10 text-center bg-white">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-400 mb-3"></i>
+                        <p class="text-slate-700 font-bold text-lg">Tiada slot sesi sepadan dengan carian anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((session, idx) => {
+                const isCompleted = session.status === 'completed';
+                const badgeClass = getCategoryBadgeStyle(session.category);
+                // Selang-seli bentuk sempadan lakaran tangan supaya nampak organik
+                const boxStyle = idx % 2 === 0 ? 'sketch-box' : 'sketch-box-alt';
+
+                const card = document.createElement('div');
+                card.className = `${boxStyle} sketch-card p-5 ${isCompleted ? 'bg-emerald-50/70' : 'bg-white'} flex flex-col justify-between cursor-pointer relative group`;
+                card.onclick = () => openSessionModal(session.id);
+
+                // Paparan kawasan tajuk (jika kosong, tunjuk kotak garisan putus-putus lakaran)
+                const titleDisplay = session.title.trim() !== "" 
+                    ? `<h3 class="font-heading font-bold text-slate-900 text-lg leading-snug mb-2">${session.title}</h3>`
+                    : `<div class="my-2 py-2.5 px-3 border-2 border-dashed border-slate-400 rounded-lg bg-sketch-paper/80 text-center">
+                           <p class="font-mono text-xs font-bold text-slate-500 uppercase tracking-wide">
+                               [ Tajuk Akan Dikemaskini ]
+                           </p>
+                       </div>`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Bar Atas Kad: Nombor Sesi & Status -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 sketch-badge ${isCompleted ? 'bg-sketch-accent text-slate-900' : 'bg-slate-900 text-white'}">
+                                ${session.code}
+                            </span>
+
+                            ${isCompleted 
+                                ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-slate-900 bg-sketch-accent/60 px-2.5 py-0.5 sketch-badge">
+                                    <i class="fa-solid fa-check"></i> Selesai
+                                   </span>`
+                                : `<span class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 bg-sketch-yellow px-2.5 py-0.5 sketch-badge">
+                                    <i class="fa-regular fa-clock"></i> Akan Dikemaskini
+                                   </span>`
+                            }
+                        </div>
+
+                        <!-- Kategori -->
+                        <div class="mb-2">
+                            <span class="inline-block text-xs font-bold px-2.5 py-0.5 sketch-badge ${badgeClass}">
+                                ${session.category}
+                            </span>
+                        </div>
+
+                        <!-- Ruang Tajuk Sesi -->
+                        ${titleDisplay}
+
+                        <!-- Catatan Ringkas -->
+                        <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed mt-2">
+                            ${session.notes}
+                        </p>
+                    </div>
+
+                    <!-- Bahagian Bawah Kad -->
+                    <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-300 flex items-center justify-between text-sm">
+                        <span class="font-mono text-xs text-slate-500 font-bold">Slot #${session.id}</span>
+                        <span class="text-slate-900 font-bold group-hover:underline flex items-center gap-1.5">
+                            <span>Isi / Kemaskini</span>
+                            <i class="fa-solid fa-pencil text-xs"></i>
+                        </span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            updateProgressStats();
+        }
+
+        // Kemaskini Bar Kemajuan (Progress Bar)
+        function updateProgressStats() {
+            const completedCount = sessions.filter(s => s.status === 'completed').length;
+            const percentage = Math.round((completedCount / sessions.length) * 100);
+
+            document.getElementById('completed-count').textContent = completedCount;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        // Fungsi Penapis
+        function filterSessions() {
+            renderSessions();
+        }
+
+        // ==========================================
+        // KAWALAN MODAL PDF (co_dfp40453.pdf)
+        // ==========================================
+        function openPdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function printPdfDocument() {
+            window.print();
+        }
+
+        // ==========================================
+        // KAWALAN MODAL KEMASKINI SESI
+        // ==========================================
+        function openSessionModal(sessionId) {
+            const session = sessions.find(s => s.id === sessionId);
+            if (!session) return;
+
+            document.getElementById('edit-session-id').value = session.id;
+            document.getElementById('modal-session-badge').textContent = session.code;
+            document.getElementById('edit-session-title').value = session.title;
+            document.getElementById('edit-session-category').value = session.category;
+            document.getElementById('edit-session-notes').value = session.notes;
+            document.getElementById('edit-session-completed').checked = session.status === 'completed';
+
+            document.getElementById('session-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSessionModal() {
+            document.getElementById('session-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function saveSessionChanges() {
+            const id = parseInt(document.getElementById('edit-session-id').value);
+            const title = document.getElementById('edit-session-title').value.trim();
+            const category = document.getElementById('edit-session-category').value;
+            const notes = document.getElementById('edit-session-notes').value.trim();
+            const isCompleted = document.getElementById('edit-session-completed').checked;
+
+            const sessionIndex = sessions.findIndex(s => s.id === id);
+            if (sessionIndex !== -1) {
+                sessions[sessionIndex].title = title; // Kekal kosong jika pengguna tidak mengisi tajuk
+                sessions[sessionIndex].category = category;
+                sessions[sessionIndex].notes = notes || "Tajuk dan kandungan sesi ini akan dikemaskini kemudian.";
+                sessions[sessionIndex].status = isCompleted ? 'completed' : 'upcoming';
+            }
+
+            closeSessionModal();
+            renderSessions();
+            showToast(`${sessions[sessionIndex].code} berjaya dikemaskini!`);
+        }
+
+        // Notifikasi Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Tutup modal apabila klik di luar kotak kandungan atau tekan kekunci ESC
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePdfModal();
+                closeSessionModal();
+            }
+        });
+
+        document.getElementById('pdf-modal').addEventListener('click', function(e) {
+            if (e.target === this) closePdfModal();
+        });
+
+        document.getElementById('session-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeSessionModal();
+        });
+
+        // Muat turun paparan awal
+        window.onload = function() {
+            renderSessions();
+        };
+    </script>
+</body>
+</html>
