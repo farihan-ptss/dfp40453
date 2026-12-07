@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFP40453 — Session 6: Develop, Run & Modify an Android Application</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            android: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .code-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.15);
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-emerald-100 text-emerald-800">DFP40453</span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">Session 6 • 120 Mins</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">
+              Develop, Run and Modify an Android Application
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <button onclick="resetAllActivities()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Hub
+          </button>
+          <button onclick="copyAllWorkbookAnswers()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Copy All Answers
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100" aria-label="Session Sections">
+        <button id="btn-tab-part1" onclick="switchTab('part1')" class="tab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>Part 1: Teaching Plan & Demo</span>
+        </button>
+        <button id="btn-tab-part2" onclick="switchTab('part2')" class="tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>Part 2: Code Pattern Bank (P10–P16)</span>
+        </button>
+        <button id="btn-tab-part3" onclick="switchTab('part3')" class="tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>Part 3: Workbook & Activities</span>
+        </button>
+        <button id="btn-tab-exit" onclick="switchTab('exit')" class="tab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <span>Exit Ticket</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== PART 1: TEACHING PLAN & DEMONSTRATION ==================== -->
+    <section id="section-part1" class="space-y-6">
+      <!-- Section Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Part 1 — Teaching Plan</span>
+            <h2 class="text-xl font-bold text-slate-900">Session Overview, Concepts & Lecturer Demonstration</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-auto">
+            Duration: 2 Hours (120 Minutes)
+          </span>
+        </div>
+
+        <!-- A. Learning Outcomes & B. Teaching Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+          <!-- A. Learning Outcomes -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">A</span>
+              Learning Outcomes
+            </h3>
+            <p class="text-xs text-slate-500 mb-3">At the end of this session, students should be able to (click to check off):</p>
+            <ul class="space-y-2.5" id="lo-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <!-- B. Teaching Content -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-emerald-500 text-slate-950 text-xs flex items-center justify-center font-bold">B</span>
+                Teaching Content Matrix
+              </h3>
+              <span class="text-xs text-slate-400">7 Core Topics</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
+                    <th class="py-3 px-4">Topic</th>
+                    <th class="py-3 px-4">Teaching Content</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">Android Studio</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">Project, Code Editor, Design and Split</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">XML Views</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">TextView, EditText and Button</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">View ID</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">android:id</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">Java View Reference</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">findViewById()</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">Button Event</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">setOnClickListener()</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">Application Execution</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">Build, Run and Emulator</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">Debugging</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">Build Output and Logcat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D, E, G: Interactive Lecturer Demonstration & Live Android Emulator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Sections D, E & G — Live Demonstration</span>
+            <h2 class="text-xl font-bold text-slate-900">Student Welcome App — XML, Java & Interactive Emulator</h2>
+          </div>
+          <span class="text-xs font-medium text-slate-500">Test the app directly on the virtual Android phone</span>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Code Tabs (XML + Java) -->
+          <div class="xl:col-span-7 space-y-4">
+            <!-- D. XML Interface -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 overflow-hidden shadow-md">
+              <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold">D</span>
+                  <span class="font-mono text-xs font-semibold text-slate-200">res/layout/activity_main.xml</span>
+                </div>
+                <button onclick="copySnippet('xml-demo-code', 'activity_main.xml copied!')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium transition">
+                  Copy XML
+                </button>
+              </div>
+              <pre id="xml-demo-code" class="p-4 text-xs font-mono leading-relaxed overflow-x-auto code-scroll text-emerald-300">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT WELCOME"
+        android:textSize="24sp" /&gt;
+
+    &lt;EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter your name" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnDisplay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DISPLAY" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your name will appear here"
+        android:textSize="18sp" /&gt;
+
+&lt;/LinearLayout&gt;</pre>
+            </div>
+
+            <!-- E. Java Code -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 overflow-hidden shadow-md">
+              <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">E</span>
+                  <span class="font-mono text-xs font-semibold text-slate-200">MainActivity.java (inside onCreate)</span>
+                </div>
+                <button onclick="copySnippet('java-demo-code', 'MainActivity.java snippet copied!')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium transition">
+                  Copy Java
+                </button>
+              </div>
+              <pre id="java-demo-code" class="p-4 text-xs font-mono leading-relaxed overflow-x-auto code-scroll text-sky-300">// Required Imports:
+import android.widget.EditText;
+import android.widget.Button;
+import android.widget.TextView;
+
+// Inside onCreate() after setContentView() & Edge-to-Edge listener:
+EditText etName;
+Button btnDisplay;
+TextView tvResult;
+
+etName = findViewById(R.id.etName);
+btnDisplay = findViewById(R.id.btnDisplay);
+tvResult = findViewById(R.id.tvResult);
+
+btnDisplay.setOnClickListener(v -&gt; {
+    String name = etName.getText().toString();
+    tvResult.setText("Welcome " + name);
+});</pre>
+              <div class="px-4 py-2.5 bg-amber-950/60 border-t border-amber-800/60 text-xs text-amber-200">
+                <strong>Important Note:</strong> Place this code inside <code class="font-mono text-amber-300">onCreate()</code> after <code class="font-mono text-amber-300">setContentView()</code> and the Edge-to-Edge listener—never outside the class or method.
+              </div>
+            </div>
+          </div>
+
+          <!-- G. Interactive Android Emulator Simulator -->
+          <div class="xl:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[320px] rounded-[2.5rem] bg-slate-900 p-3.5 shadow-2xl border-4 border-slate-800">
+              <!-- Phone Notch / Status Bar -->
+              <div class="bg-slate-800 rounded-t-[1.8rem] px-5 pt-2.5 pb-2 flex items-center justify-between text-[11px] text-slate-300 font-mono">
+                <span>11:40</span>
+                <div class="w-16 h-3.5 bg-slate-950 rounded-full"></div>
+                <span>5G 100%</span>
+              </div>
+
+              <!-- App ActionBar -->
+              <div class="bg-indigo-600 text-white px-4 py-3 text-sm font-semibold shadow">
+                StudentWelcomeApp
+              </div>
+
+              <!-- Screen Body (Matches activity_main.xml padding="20dp") -->
+              <div class="bg-white p-5 min-h-[360px] flex flex-col gap-4 rounded-b-[1.8rem]">
+                <div class="text-slate-900 font-normal text-xl tracking-tight">
+                  STUDENT WELCOME
+                </div>
+
+                <div>
+                  <input
+                    id="emu-etName"
+                    type="text"
+                    value="Ahmad"
+                    placeholder="Enter your name"
+                    class="w-full border-b-2 border-slate-300 focus:border-indigo-600 outline-none py-1.5 text-sm text-slate-800 transition"
+                  />
+                  <span class="text-[10px] font-mono text-slate-400">id: @+id/etName</span>
+                </div>
+
+                <div>
+                  <button
+                    onclick="runEmulatorClick()"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-xs tracking-wider uppercase py-2.5 rounded-lg shadow transition">
+                    DISPLAY
+                  </button>
+                  <span class="text-[10px] font-mono text-slate-400">id: @+id/btnDisplay</span>
+                </div>
+
+                <div class="pt-1">
+                  <p id="emu-tvResult" class="text-base text-slate-800 font-medium">
+                    Your name will appear here
+                  </p>
+                  <span class="text-[10px] font-mono text-slate-400">id: @+id/tvResult</span>
+                </div>
+
+                <!-- Live Logcat Trace inside Emulator Box -->
+                <div class="mt-auto pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Live Execution Trace</span>
+                    <button onclick="resetEmulator()" class="text-[10px] text-indigo-600 hover:underline font-semibold">Reset</button>
+                  </div>
+                  <div id="emu-trace" class="bg-slate-900 text-emerald-400 font-mono text-[11px] p-2.5 rounded-xl leading-snug">
+                    Ready. Type a name (e.g., Ahmad) and click DISPLAY.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3 text-center">
+              <strong>Section G:</strong> Interactive Expected Output Simulator
+            </p>
+          </div>
+        </div>
+
+        <!-- F. Lecturer Explanation — Java Statements -->
+        <div class="pt-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">F</span>
+            Lecturer Explanation — Java Statements Reference
+          </h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase text-slate-700">
+                  <th class="py-3 px-4">Java Statement</th>
+                  <th class="py-3 px-4">Function / Explanation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm bg-white">
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-semibold text-indigo-700">EditText etName;</td>
+                  <td class="py-2.5 px-4 text-slate-700">Declares an <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">EditText</code> variable in Java.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-semibold text-indigo-700">findViewById(R.id.etName)</td>
+                  <td class="py-2.5 px-4 text-slate-700">Connects the Java variable to the XML <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">EditText</code> component via its ID.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-semibold text-indigo-700">getText()</td>
+                  <td class="py-2.5 px-4 text-slate-700">Gets the editable text value entered by the user.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-semibold text-indigo-700">toString()</td>
+                  <td class="py-2.5 px-4 text-slate-700">Converts the retrieved Editable value into a standard Java <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">String</code>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-semibold text-indigo-700">setOnClickListener()</td>
+                  <td class="py-2.5 px-4 text-slate-700">Detects and listens for a Button click event.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-mono text-xs font-semibold text-indigo-700">setText()</td>
+                  <td class="py-2.5 px-4 text-slate-700">Changes and updates the text displayed inside a <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">TextView</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: CODE PATTERN BANK ==================== -->
+    <section id="section-part2" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="pb-4 border-b border-slate-100">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Part 2 — Code Pattern Bank (Session 6)</span>
+          <h2 class="text-xl font-bold text-slate-900">Reusable Android Java Interaction Patterns (P10 – P16)</h2>
+          <p class="text-sm text-slate-500 mt-1">Click "Copy" on any pattern to reuse it directly in Android Studio.</p>
+        </div>
+
+        <!-- Patterns P10 - P14 Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <!-- Pattern P10 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Pattern P10</span>
+                <button onclick="copySnippet('p10-code', 'Pattern P10 copied!')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Copy Code</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Declare View Variables</h3>
+            </div>
+            <pre id="p10-code" class="bg-slate-900 text-emerald-300 font-mono text-xs p-3.5 rounded-xl overflow-x-auto">EditText etName;
+Button btnDisplay;
+TextView tvResult;</pre>
+          </div>
+
+          <!-- Pattern P11 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Pattern P11</span>
+                <button onclick="copySnippet('p11-code', 'Pattern P11 copied!')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Copy Code</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Connect Java to XML</h3>
+            </div>
+            <pre id="p11-code" class="bg-slate-900 text-sky-300 font-mono text-xs p-3.5 rounded-xl overflow-x-auto">etName = findViewById(R.id.etName);
+btnDisplay = findViewById(R.id.btnDisplay);
+tvResult = findViewById(R.id.tvResult);</pre>
+          </div>
+
+          <!-- Pattern P12 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Pattern P12</span>
+                <button onclick="copySnippet('p12-code', 'Pattern P12 copied!')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Copy Code</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Get User Input</h3>
+            </div>
+            <pre id="p12-code" class="bg-slate-900 text-amber-300 font-mono text-xs p-3.5 rounded-xl overflow-x-auto">String name = etName.getText().toString();</pre>
+          </div>
+
+          <!-- Pattern P13 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Pattern P13</span>
+                <button onclick="copySnippet('p13-code', 'Pattern P13 copied!')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Copy Code</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Button Click Event</h3>
+            </div>
+            <pre id="p13-code" class="bg-slate-900 text-purple-300 font-mono text-xs p-3.5 rounded-xl overflow-x-auto">btnDisplay.setOnClickListener(v -&gt; {
+    // Statements
+});</pre>
+          </div>
+
+          <!-- Pattern P14 -->
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Pattern P14</span>
+                <h3 class="font-bold text-slate-900 text-sm">Display Text</h3>
+              </div>
+              <button onclick="copySnippet('p14-code', 'Pattern P14 copied!')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Copy Code</button>
+            </div>
+            <pre id="p14-code" class="bg-slate-900 text-emerald-300 font-mono text-xs p-3.5 rounded-xl overflow-x-auto">tvResult.setText("Welcome " + name);</pre>
+          </div>
+        </div>
+
+        <!-- Pattern P15 — Complete Interaction Sequence -->
+        <div class="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-700 text-white text-xs font-bold">Pattern P15</span>
+            <h3 class="font-bold text-slate-900 text-base">Complete Interaction Sequence</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
+              <span class="text-[11px] font-bold text-indigo-600 uppercase">Step 1</span>
+              <div class="font-mono text-sm font-bold text-slate-900 mt-1">XML EditText</div>
+              <p class="text-xs text-slate-600 mt-1">User enters data into input field.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
+              <span class="text-[11px] font-bold text-indigo-600 uppercase">Step 2</span>
+              <div class="font-mono text-sm font-bold text-slate-900 mt-1">Java getText()</div>
+              <p class="text-xs text-slate-600 mt-1">Retrieve data and convert via <code class="font-mono">toString()</code>.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
+              <span class="text-[11px] font-bold text-indigo-600 uppercase">Step 3</span>
+              <div class="font-mono text-sm font-bold text-slate-900 mt-1">Button Click</div>
+              <p class="text-xs text-slate-600 mt-1">Execute event inside <code class="font-mono">setOnClickListener()</code>.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
+              <span class="text-[11px] font-bold text-indigo-600 uppercase">Step 4</span>
+              <div class="font-mono text-sm font-bold text-slate-900 mt-1">TextView setText()</div>
+              <p class="text-xs text-slate-600 mt-1">Display formatted result on screen.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern P16 — Debugging Checklist -->
+        <div class="mt-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Pattern P16</span>
+            <h3 class="font-bold text-slate-900 text-base">Debugging Checklist</h3>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white text-xs font-bold uppercase">
+                  <th class="py-3 px-4">Problem</th>
+                  <th class="py-3 px-4">What to Check</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm bg-white">
+                <tr class="hover:bg-rose-50/40">
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">Cannot resolve symbol</td>
+                  <td class="py-2.5 px-4 text-slate-700">Check variable declaration, spelling, and missing <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">import</code> statements.</td>
+                </tr>
+                <tr class="hover:bg-rose-50/40">
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">Cannot find ID</td>
+                  <td class="py-2.5 px-4 text-slate-700">Check XML <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">android:id="@+id/..."</code> and Java <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">R.id....</code> match exactly.</td>
+                </tr>
+                <tr class="hover:bg-rose-50/40">
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">Application crashes</td>
+                  <td class="py-2.5 px-4 text-slate-700">Check <strong>Logcat</strong> for the red exception stack trace and runtime error.</td>
+                </tr>
+                <tr class="hover:bg-rose-50/40">
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">Button does not respond</td>
+                  <td class="py-2.5 px-4 text-slate-700">Check <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">setOnClickListener()</code> is attached to the correct Button variable.</td>
+                </tr>
+                <tr class="hover:bg-rose-50/40">
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">Text does not display</td>
+                  <td class="py-2.5 px-4 text-slate-700">Check <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">setText()</code> is called on the target <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">TextView</code>.</td>
+                </tr>
+                <tr class="hover:bg-rose-50/40">
+                  <td class="py-2.5 px-4 font-semibold text-rose-700">Build failed</td>
+                  <td class="py-2.5 px-4 text-slate-700">Check <strong>Build Output</strong> window for syntax or XML tag errors.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: CODE RECALL WORKBOOK & ACTIVITIES ==================== -->
+    <section id="section-part3" class="hidden space-y-6">
+      <!-- Activity 1: Java and XML Matching -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Activity 1 • Individual • 10 Minutes</span>
+            <h2 class="text-lg font-bold text-slate-900">Java and XML Matching</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Match each XML ID with the complete Java statement format: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">findViewById(R.id.__________);</code></p>
+          </div>
+          <button onclick="checkActivity1()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition self-start sm:self-auto">
+            Check Activity 1
+          </button>
+        </div>
+
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
+                <th class="py-3 px-4 w-1/3">XML ID</th>
+                <th class="py-3 px-4">Java Statement</th>
+                <th class="py-3 px-4 w-28 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr>
+                <td class="py-3 px-4 font-mono font-bold text-indigo-700">etName</td>
+                <td class="py-3 px-4">
+                  <input id="act1-etName" type="text" placeholder="findViewById(R.id.__________);" class="w-full font-mono text-xs px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none" />
+                </td>
+                <td id="act1-status-etName" class="py-3 px-4 text-center text-xs font-semibold text-slate-400">—</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-bold text-indigo-700">btnDisplay</td>
+                <td class="py-3 px-4">
+                  <input id="act1-btnDisplay" type="text" placeholder="findViewById(R.id.__________);" class="w-full font-mono text-xs px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none" />
+                </td>
+                <td id="act1-status-btnDisplay" class="py-3 px-4 text-center text-xs font-semibold text-slate-400">—</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-bold text-indigo-700">tvResult</td>
+                <td class="py-3 px-4">
+                  <input id="act1-tvResult" type="text" placeholder="findViewById(R.id.__________);" class="w-full font-mono text-xs px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none" />
+                </td>
+                <td id="act1-status-tvResult" class="py-3 px-4 text-center text-xs font-semibold text-slate-400">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="act1-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium"></div>
+      </div>
+
+      <!-- Activity 2: Complete the Missing Code -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Activity 2 • Individual • 15 Minutes</span>
+            <h2 class="text-lg font-bold text-slate-900">Complete the Missing Code</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Fill in the 7 blanks to connect the Views and display the student's name.</p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button onclick="fillActivity2Solution()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              Show Answer
+            </button>
+            <button onclick="checkActivity2()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+              Check Activity 2
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-slate-950 text-slate-100 p-5 rounded-2xl font-mono text-xs sm:text-sm leading-loose overflow-x-auto">
+          <div>EditText etName;</div>
+          <div>Button btnDisplay;</div>
+          <div class="mb-3">TextView tvResult;</div>
+
+          <div>
+            etName = findViewById(R.id.<input id="act2-1" type="text" placeholder="?" class="w-28 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-emerald-300 outline-none" />);
+          </div>
+          <div>
+            btnDisplay = findViewById(R.id.<input id="act2-2" type="text" placeholder="?" class="w-28 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-emerald-300 outline-none" />);
+          </div>
+          <div class="mb-3">
+            tvResult = findViewById(R.id.<input id="act2-3" type="text" placeholder="?" class="w-28 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-emerald-300 outline-none" />);
+          </div>
+
+          <div>
+            btnDisplay.<input id="act2-4" type="text" placeholder="?" class="w-44 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-amber-300 outline-none" />(v -&gt; {
+          </div>
+          <div class="pl-6">
+            String name = etName.<input id="act2-5" type="text" placeholder="?" class="w-24 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-sky-300 outline-none" />().<input id="act2-6" type="text" placeholder="?" class="w-24 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-sky-300 outline-none" />();
+          </div>
+          <div class="pl-6">
+            tvResult.<input id="act2-7" type="text" placeholder="?" class="w-24 bg-slate-800 border border-slate-600 focus:border-emerald-400 rounded px-2 py-0.5 text-purple-300 outline-none" />("Welcome " + name);
+          </div>
+          <div>});</div>
+        </div>
+        <div id="act2-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium"></div>
+      </div>
+
+      <!-- Activity 3: Debugging Activity -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Activity 3 • Individual • 15 Minutes</span>
+            <h2 class="text-lg font-bold text-slate-900">Debugging Activity</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Identify the syntax/runtime error and write the corrected Java statement for each problem.</p>
+          </div>
+          <button onclick="toggleAct3ModelAnswers()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition self-start sm:self-auto">
+            Toggle Model Answers
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Problem 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Problem 1: Wrong ID</span>
+              <pre class="bg-slate-900 text-slate-200 font-mono text-[11px] p-3 rounded-xl overflow-x-auto">// XML:
+&lt;EditText
+    android:id="@+id/etName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/&gt;
+
+// Java:
+etName = findViewById(R.id.txtName);</pre>
+              <label class="block text-xs font-semibold text-slate-700">Your Identification & Fix:</label>
+              <textarea id="act3-p1" rows="3" placeholder="Explain error & write corrected line..." class="w-full text-xs font-mono p-2.5 rounded-xl border border-slate-300 focus:border-rose-500 outline-none bg-white"></textarea>
+            </div>
+            <div id="act3-ans-1" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Model Answer:</strong> ID mismatch (<code class="font-mono">txtName</code> does not exist in XML).<br/>
+              <strong>Fix:</strong> <code class="font-mono font-semibold">etName = findViewById(R.id.etName);</code>
+            </div>
+          </div>
+
+          <!-- Problem 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Problem 2: Missing toString()</span>
+              <pre class="bg-slate-900 text-slate-200 font-mono text-[11px] p-3 rounded-xl overflow-x-auto">// Java:
+String name = etName.getText();</pre>
+              <label class="block text-xs font-semibold text-slate-700">Your Identification & Fix:</label>
+              <textarea id="act3-p2" rows="3" placeholder="Identify problem & write corrected statement..." class="w-full text-xs font-mono p-2.5 rounded-xl border border-slate-300 focus:border-rose-500 outline-none bg-white"></textarea>
+            </div>
+            <div id="act3-ans-2" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Model Answer:</strong> <code class="font-mono">getText()</code> returns an <code class="font-mono">Editable</code>, not a <code class="font-mono">String</code>.<br/>
+              <strong>Fix:</strong> <code class="font-mono font-semibold">String name = etName.getText().toString();</code>
+            </div>
+          </div>
+
+          <!-- Problem 3 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Problem 3: Incorrect Event Method</span>
+              <pre class="bg-slate-900 text-slate-200 font-mono text-[11px] p-3 rounded-xl overflow-x-auto">// Java:
+btnDisplay.setOnClick(v -&gt; {
+    tvResult.setText("Hello");
+});</pre>
+              <label class="block text-xs font-semibold text-slate-700">Your Identification & Fix:</label>
+              <textarea id="act3-p3" rows="3" placeholder="Identify the correct Button event method..." class="w-full text-xs font-mono p-2.5 rounded-xl border border-slate-300 focus:border-rose-500 outline-none bg-white"></textarea>
+            </div>
+            <div id="act3-ans-3" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Model Answer:</strong> <code class="font-mono">setOnClick()</code> is invalid in Android.<br/>
+              <strong>Fix:</strong> Use <code class="font-mono font-semibold">btnDisplay.setOnClickListener(v -&gt; { ... });</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 4: Independent Challenge -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="pb-4 border-b border-slate-100">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Activity 4 • Individual • 20 Minutes</span>
+          <h2 class="text-lg font-bold text-slate-900">Independent Challenge: My Student Greeting Application</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Build, run, and demonstrate this application using the Android Emulator.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+          <!-- Requirements & Component Specs -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-2">Application Task Requirements</h3>
+              <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                <li>Displays the title <strong class="font-mono text-indigo-900">MY STUDENT GREETING</strong>.</li>
+                <li>Allows the user to enter their name.</li>
+                <li>Contains a <strong class="font-mono text-indigo-900">DISPLAY</strong> button.</li>
+                <li>Displays <strong class="font-mono text-indigo-900">Welcome [Name]</strong> after clicking DISPLAY.</li>
+              </ul>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-900 text-white text-xs font-bold uppercase">
+                    <th class="py-2.5 px-4">Component</th>
+                    <th class="py-2.5 px-4">Required ID</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm bg-white">
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-slate-800">TextView — Title</td>
+                    <td class="py-2.5 px-4 font-mono font-bold text-indigo-700">tvTitle</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-slate-800">EditText — Name</td>
+                    <td class="py-2.5 px-4 font-mono font-bold text-indigo-700">etName</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-slate-800">Button — Display</td>
+                    <td class="py-2.5 px-4 font-mono font-bold text-indigo-700">btnDisplay</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-slate-800">TextView — Result</td>
+                    <td class="py-2.5 px-4 font-mono font-bold text-indigo-700">tvResult</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Student Demonstration Self-Checklist -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 mb-1">Emulator Demonstration Checklist</h3>
+              <p class="text-xs text-slate-500 mb-4">Verify every item before presenting your Emulator to your lecturer:</p>
+              <div class="space-y-3">
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" class="act4-check mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>XML uses exact IDs: <code class="font-mono text-xs">tvTitle</code>, <code class="font-mono text-xs">etName</code>, <code class="font-mono text-xs">btnDisplay</code>, <code class="font-mono text-xs">tvResult</code>.</span>
+                </label>
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" class="act4-check mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>Title text is updated to <strong class="font-mono text-xs">MY STUDENT GREETING</strong>.</span>
+                </label>
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" class="act4-check mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>Java binds all Views using <code class="font-mono text-xs">findViewById()</code> inside <code class="font-mono text-xs">onCreate()</code>.</span>
+                </label>
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" class="act4-check mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>Clicking <strong>DISPLAY</strong> on the Emulator outputs <code class="font-mono text-xs">Welcome [Name]</code> cleanly with zero crashes.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Student Name / Emulator Test Note:</label>
+              <input id="act4-note" type="text" placeholder="e.g., Tested on Pixel 6 API 34 — Output: Welcome Sarah" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-indigo-500 outline-none" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXIT TICKET ==================== -->
+    <section id="section-exit" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Session 6 Wrap-Up</span>
+            <h2 class="text-xl font-bold text-slate-900">Exit Ticket — Reflection & Concept Check</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Answer all 4 questions below before leaving the lab session.</p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button onclick="toggleExitTicketSample()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              Show Sample Answers
+            </button>
+            <button onclick="copyAllWorkbookAnswers()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Copy Submission
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <!-- Q1 -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <label for="exit-q1" class="block text-sm font-bold text-slate-900">
+              1. What is the function of <code class="font-mono text-indigo-700">findViewById()</code>?
+            </label>
+            <textarea id="exit-q1" rows="3" placeholder="Write your answer here..." class="w-full text-xs sm:text-sm p-3 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none"></textarea>
+            <div id="exit-sample-1" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Sample Answer:</strong> <code class="font-mono">findViewById()</code> locates a UI component (View) defined in the XML layout file using its <code class="font-mono">android:id</code> and connects it to a Java variable so it can be controlled programmatically.
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <label for="exit-q2" class="block text-sm font-bold text-slate-900">
+              2. What is the difference between <code class="font-mono text-indigo-700">getText()</code> and <code class="font-mono text-indigo-700">setText()</code>?
+            </label>
+            <textarea id="exit-q2" rows="3" placeholder="Write your answer here..." class="w-full text-xs sm:text-sm p-3 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none"></textarea>
+            <div id="exit-sample-2" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Sample Answer:</strong> <code class="font-mono">getText()</code> retrieves (reads) the text currently entered inside a View such as an <code class="font-mono">EditText</code>, whereas <code class="font-mono">setText()</code> updates (writes/displays) new text onto a View such as a <code class="font-mono">TextView</code>.
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <label for="exit-q3" class="block text-sm font-bold text-slate-900">
+              3. What is the purpose of <code class="font-mono text-indigo-700">setOnClickListener()</code>?
+            </label>
+            <textarea id="exit-q3" rows="3" placeholder="Write your answer here..." class="w-full text-xs sm:text-sm p-3 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none"></textarea>
+            <div id="exit-sample-3" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Sample Answer:</strong> <code class="font-mono">setOnClickListener()</code> registers an event listener on a <code class="font-mono">Button</code> (or View) to detect when the user taps/clicks it and execute a block of Java statements in response.
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <label for="exit-q4" class="block text-sm font-bold text-slate-900">
+              4. What is the difference between a syntax error and a runtime error?
+            </label>
+            <textarea id="exit-q4" rows="3" placeholder="Write your answer here..." class="w-full text-xs sm:text-sm p-3 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none"></textarea>
+            <div id="exit-sample-4" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <strong>Sample Answer:</strong> A <strong>syntax error</strong> violates Java or XML grammar rules (such as a missing semicolon or misspelled method) and prevents the app from compiling in <strong>Build Output</strong>. A <strong>runtime error</strong> occurs while the app is running on the Emulator/device (such as a <code class="font-mono">NullPointerException</code>), causing the app to crash and appear in <strong>Logcat</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>DFP40453 Mobile Application Development • Session 6</span>
+      <span class="font-semibold text-slate-700">@2026 - Pn Farihan Elyana binti Zahari, JTMK PTSS</span>
+    </div>
+  </footer>
+
+  <script>
+    // Learning Outcomes Data (Part 1 - Section A)
+    const learningOutcomes = [
+      "Identify important Android Studio development tools.",
+      "Modify XML interface components.",
+      "Access XML Views using Java.",
+      "Implement a simple Button click event.",
+      "Run and test an application.",
+      "Identify simple syntax and runtime errors."
+    ];
+
+    function renderLearningOutcomes() {
+      const list = document.getElementById('lo-list');
+      if (!list) return;
+      list.innerHTML = learningOutcomes.map((item, idx) => `
+        <li>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-emerald-300 cursor-pointer transition">
+            <input type="checkbox" class="lo-checkbox mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span class="text-xs sm:text-sm text-slate-700 leading-snug"><strong class="text-slate-900">${idx + 1}.</strong> ${item}</span>
+          </label>
+        </li>
+      `).join('');
+    }
+
+    // Tab Switching
+    function switchTab(tabName) {
+      const tabs = ['part1', 'part2', 'part3', 'exit'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`btn-tab-${t}`);
+        if (sec && btn) {
+          if (t === tabName) {
+            sec.classList.remove('hidden');
+            btn.classList.remove('tab-inactive');
+            btn.classList.add('tab-active');
+          } else {
+            sec.classList.add('hidden');
+            btn.classList.remove('tab-active');
+            btn.classList.add('tab-inactive');
+          }
+        }
+      });
+    }
+
+    // Toast Notification
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+      if (!toast || !msg || !icon) return;
+
+      msg.textContent = message;
+      icon.className = isError ? 'w-2.5 h-2.5 rounded-full bg-rose-400' : 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2600);
+    }
+
+    // Copy helper using execCommand fallback
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy text.', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySnippet(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyTextToClipboard(el.innerText, successMsg);
+    }
+
+    // Interactive Emulator Logic (Section G)
+    function runEmulatorClick() {
+      const inputEl = document.getElementById('emu-etName');
+      const resultEl = document.getElementById('emu-tvResult');
+      const traceEl = document.getElementById('emu-trace');
+      if (!inputEl || !resultEl || !traceEl) return;
+
+      const name = inputEl.value;
+      const output = 'Welcome ' + name;
+      resultEl.textContent = output;
+      resultEl.classList.add('text-indigo-700', 'font-bold');
+
+      traceEl.innerHTML = `
+        <div>1. btnDisplay.onClick triggered</div>
+        <div>2. name = "${name.replace(/</g, '&lt;')}"</div>
+        <div>3. tvResult.setText("${output.replace(/</g, '&lt;')}")</div>
+      `;
+      showToast('Button clicked! Output updated on Emulator.');
+    }
+
+    function resetEmulator() {
+      const inputEl = document.getElementById('emu-etName');
+      const resultEl = document.getElementById('emu-tvResult');
+      const traceEl = document.getElementById('emu-trace');
+      if (inputEl) inputEl.value = 'Ahmad';
+      if (resultEl) {
+        resultEl.textContent = 'Your name will appear here';
+        resultEl.classList.remove('text-indigo-700', 'font-bold');
+      }
+      if (traceEl) {
+        traceEl.textContent = 'Ready. Type a name (e.g., Ahmad) and click DISPLAY.';
+      }
+    }
+
+    // Activity 1 Checker
+    function checkActivity1() {
+      const items = [
+        { id: 'etName', expected: 'findViewById(R.id.etName);' },
+        { id: 'btnDisplay', expected: 'findViewById(R.id.btnDisplay);' },
+        { id: 'tvResult', expected: 'findViewById(R.id.tvResult);' }
+      ];
+
+      let correctCount = 0;
+      items.forEach(item => {
+        const input = document.getElementById(`act1-${item.id}`);
+        const status = document.getElementById(`act1-status-${item.id}`);
+        const val = input.value.trim().replace(/\s+/g, '');
+        const expNoSpace = item.expected.replace(/\s+/g, '');
+
+        if (val === expNoSpace) {
+          correctCount++;
+          input.classList.remove('border-rose-400', 'bg-rose-50');
+          input.classList.add('border-emerald-500', 'bg-emerald-50');
+          status.textContent = 'Correct';
+          status.className = 'py-3 px-4 text-center text-xs font-bold text-emerald-600';
+        } else {
+          input.classList.remove('border-emerald-500', 'bg-emerald-50');
+          input.classList.add('border-rose-400', 'bg-rose-50');
+          status.textContent = 'Check Syntax';
+          status.className = 'py-3 px-4 text-center text-xs font-bold text-rose-600';
+        }
+      });
+
+      const feedback = document.getElementById('act1-feedback');
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-amber-50', 'text-amber-800');
+      if (correctCount === 3) {
+        feedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+        feedback.textContent = 'Excellent! All 3 XML IDs are matched accurately with findViewById(R.id....);';
+      } else {
+        feedback.classList.add('bg-amber-50', 'text-amber-800', 'border', 'border-amber-200');
+        feedback.textContent = `You got ${correctCount}/3 correct. Make sure to include R.id.<idName> and end with a semicolon (;).`;
+      }
+    }
+
+    // Activity 2 Checker & Solution
+    function checkActivity2() {
+      const answers = {
+        'act2-1': 'etName',
+        'act2-2': 'btnDisplay',
+        'act2-3': 'tvResult',
+        'act2-4': 'setOnClickListener',
+        'act2-5': 'getText',
+        'act2-6': 'toString',
+        'act2-7': 'setText'
+      };
+
+      let score = 0;
+      Object.keys(answers).forEach(key => {
+        const el = document.getElementById(key);
+        const userVal = el.value.trim();
+        if (userVal === answers[key]) {
+          score++;
+          el.classList.remove('border-rose-500');
+          el.classList.add('border-emerald-400');
+        } else {
+          el.classList.remove('border-emerald-400');
+          el.classList.add('border-rose-500');
+        }
+      });
+
+      const feedback = document.getElementById('act2-feedback');
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-amber-50', 'text-amber-800');
+      if (score === 7) {
+        feedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+        feedback.textContent = '7/7 Correct! You have mastered connecting Views and handling Button clicks in Java.';
+      } else {
+        feedback.classList.add('bg-amber-50', 'text-amber-800', 'border', 'border-amber-200');
+        feedback.textContent = `${score}/7 blanks correct. Check the highlighted fields (case-sensitive in Java!).`;
+      }
+    }
+
+    function fillActivity2Solution() {
+      const answers = {
+        'act2-1': 'etName',
+        'act2-2': 'btnDisplay',
+        'act2-3': 'tvResult',
+        'act2-4': 'setOnClickListener',
+        'act2-5': 'getText',
+        'act2-6': 'toString',
+        'act2-7': 'setText'
+      };
+      Object.keys(answers).forEach(key => {
+        const el = document.getElementById(key);
+        el.value = answers[key];
+        el.classList.remove('border-rose-500');
+        el.classList.add('border-emerald-400');
+      });
+      checkActivity2();
+    }
+
+    // Activity 3 Toggle Model Answers
+    function toggleAct3ModelAnswers() {
+      [1, 2, 3].forEach(num => {
+        const el = document.getElementById(`act3-ans-${num}`);
+        if (el) el.classList.toggle('hidden');
+      });
+    }
+
+    // Exit Ticket Sample Answers Toggle
+    function toggleExitTicketSample() {
+      [1, 2, 3, 4].forEach(num => {
+        const el = document.getElementById(`exit-sample-${num}`);
+        if (el) el.classList.toggle('hidden');
+      });
+    }
+
+    // Copy All Workbook & Exit Ticket Answers
+    function copyAllWorkbookAnswers() {
+      const report = [
+        '=== DFP40453 SESSION 6 — WORKBOOK & EXIT TICKET SUBMISSION ===',
+        '',
+        '[Activity 1: Java & XML Matching]',
+        `1. etName -> ${document.getElementById('act1-etName').value || '(blank)'}`,
+        `2. btnDisplay -> ${document.getElementById('act1-btnDisplay').value || '(blank)'}`,
+        `3. tvResult -> ${document.getElementById('act1-tvResult').value || '(blank)'}`,
+        '',
+        '[Activity 2: Complete the Missing Code]',
+        `Blanks: ${['act2-1','act2-2','act2-3','act2-4','act2-5','act2-6','act2-7'].map(id => document.getElementById(id).value || '?').join(', ')}`,
+        '',
+        '[Activity 3: Debugging Activity]',
+        `Problem 1: ${document.getElementById('act3-p1').value || '(blank)'}`,
+        `Problem 2: ${document.getElementById('act3-p2').value || '(blank)'}`,
+        `Problem 3: ${document.getElementById('act3-p3').value || '(blank)'}`,
+        '',
+        '[Activity 4: Independent Challenge Note]',
+        `Note: ${document.getElementById('act4-note').value || '(not entered)'}`,
+        '',
+        '[Exit Ticket]',
+        `Q1 (findViewById): ${document.getElementById('exit-q1').value || '(blank)'}`,
+        `Q2 (getText vs setText): ${document.getElementById('exit-q2').value || '(blank)'}`,
+        `Q3 (setOnClickListener): ${document.getElementById('exit-q3').value || '(blank)'}`,
+        `Q4 (Syntax vs Runtime Error): ${document.getElementById('exit-q4').value || '(blank)'}`
+      ].join('\n');
+
+      copyTextToClipboard(report, 'All Workbook & Exit Ticket answers copied!');
+    }
+
+    // Reset Hub
+    function resetAllActivities() {
+      document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+        if (el.id !== 'emu-etName') el.value = '';
+        el.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50', 'border-emerald-400', 'border-rose-500');
+      });
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+      ['etName', 'btnDisplay', 'tvResult'].forEach(id => {
+        const st = document.getElementById(`act1-status-${id}`);
+        if (st) {
+          st.textContent = '—';
+          st.className = 'py-3 px-4 text-center text-xs font-semibold text-slate-400';
+        }
+      });
+
+      ['act1-feedback', 'act2-feedback', 'act3-ans-1', 'act3-ans-2', 'act3-ans-3', 'exit-sample-1', 'exit-sample-2', 'exit-sample-3', 'exit-sample-4'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      resetEmulator();
+      switchTab('part1');
+      showToast('Session 6 Learning Hub reset.');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLearningOutcomes();
+    });
+  </script>
+</body>
+</html>

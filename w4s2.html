@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFP40453 — Session 8: FrameLayout, TableLayout, RelativeLayout & GridLayout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .layout-pill.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    /* Custom scrollbar for code blocks */
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium transition-all">
+    <span id="toast-icon" class="text-emerald-400">✔</span>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">
+              DFP40453 Mobile Application Development
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+              Session 8 • 120 Mins
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            FrameLayout, TableLayout, RelativeLayout &amp; GridLayout
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2 self-start md:self-center">
+          <button onclick="resetHub()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Hub
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100" aria-label="Session Sections">
+        <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Part 1: Teaching Plan &amp; Interactive Sandbox
+        </button>
+        <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Part 2: Code Pattern Bank (P24–P29)
+        </button>
+        <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Part 3: Workbook Activities &amp; Exit Ticket
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== PART 1: TEACHING PLAN & DEMONSTRATIONS ==================== -->
+    <section id="section-part1" class="space-y-8">
+      <!-- Top Grid: Learning Outcomes + Teaching Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- A. Learning Outcomes -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">A</span>
+              Learning Outcomes
+            </h2>
+            <span class="text-xs font-medium text-slate-500">Click to check off</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            At the end of this session, students should be able to:
+          </p>
+          <ul class="space-y-2.5" id="lo-list">
+            <li>
+              <label class="flex items-start gap-3 p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-sm text-slate-700 font-medium">Identify the purpose of <code class="code-font text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">FrameLayout</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label class="flex items-start gap-3 p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-sm text-slate-700 font-medium">Construct a simple <code class="code-font text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">TableLayout</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label class="flex items-start gap-3 p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-sm text-slate-700 font-medium">Arrange components using <code class="code-font text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">RelativeLayout</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label class="flex items-start gap-3 p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-sm text-slate-700 font-medium">Construct a simple <code class="code-font text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">GridLayout</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label class="flex items-start gap-3 p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-sm text-slate-700 font-medium">Select a suitable layout based on interface requirements.</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- B. Teaching Content Overview -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">B</span>
+              Teaching Content — Layout Overview
+            </h2>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+                    <th class="py-3 px-4 font-bold border-b border-slate-200">Layout</th>
+                    <th class="py-3 px-4 font-bold border-b border-slate-200">Purpose</th>
+                    <th class="py-3 px-4 font-bold border-b border-slate-200 text-right">Demo</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm">
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-semibold code-font text-indigo-700">FrameLayout</td>
+                    <td class="py-3 px-4 text-slate-700">Displays Views in a frame; Views may overlap.</td>
+                    <td class="py-3 px-4 text-right">
+                      <button onclick="selectDemo('frame')" class="text-xs font-semibold text-indigo-600 hover:underline">Inspect →</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-semibold code-font text-indigo-700">TableLayout</td>
+                    <td class="py-3 px-4 text-slate-700">Organises Views into rows.</td>
+                    <td class="py-3 px-4 text-right">
+                      <button onclick="selectDemo('table')" class="text-xs font-semibold text-indigo-600 hover:underline">Inspect →</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-semibold code-font text-indigo-700">RelativeLayout</td>
+                    <td class="py-3 px-4 text-slate-700">Positions Views relative to the parent or other Views.</td>
+                    <td class="py-3 px-4 text-right">
+                      <button onclick="selectDemo('relative')" class="text-xs font-semibold text-indigo-600 hover:underline">Inspect →</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-semibold code-font text-indigo-700">GridLayout</td>
+                    <td class="py-3 px-4 text-slate-700">Arranges Views in rows and columns.</td>
+                    <td class="py-3 px-4 text-right">
+                      <button onclick="selectDemo('grid')" class="text-xs font-semibold text-indigo-600 hover:underline">Inspect →</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
+            <span class="font-bold text-amber-600 text-base leading-none">💡</span>
+            <p>
+              <strong>Teaching Tip:</strong> Choosing the right layout reduces nested view hierarchies and keeps Android XML clean and responsive across screen sizes.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- D–G. Interactive Lecturer Demonstrations & Live Android Emulator Sandbox -->
+      <div id="demo-sandbox" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Sections D – G • Live Lecturer Demonstrations</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Interactive XML &amp; Android Emulator Preview</h2>
+          </div>
+
+          <!-- Demo Switcher Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectDemo('frame')" id="pill-frame" class="layout-pill active px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold transition">
+              D. FrameLayout
+            </button>
+            <button onclick="selectDemo('table')" id="pill-table" class="layout-pill px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+              E. TableLayout
+            </button>
+            <button onclick="selectDemo('relative')" id="pill-relative" class="layout-pill px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+              F. RelativeLayout
+            </button>
+            <button onclick="selectDemo('grid')" id="pill-grid" class="layout-pill px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+              G. GridLayout
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+          <!-- XML Code Panel -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 id="demo-title" class="text-base font-bold text-slate-900">D. Lecturer Demonstration — FrameLayout</h3>
+                <p id="demo-subtitle" class="text-xs sm:text-sm text-slate-600">Example: Image with text overlay.</p>
+              </div>
+              <button onclick="copyCurrentDemoXml()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                </svg>
+                Copy XML
+              </button>
+            </div>
+
+            <pre class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs sm:text-sm code-font overflow-x-auto leading-relaxed"><code id="demo-code"></code></pre>
+
+            <!-- Explanation Callout + Interactive Controls -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 space-y-3">
+              <p id="demo-explain" class="text-xs sm:text-sm text-indigo-950 leading-relaxed"></p>
+              <div id="demo-controls" class="pt-2 border-t border-indigo-200/70 flex flex-wrap items-center gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Android Emulator Frame -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[320px] bg-slate-900 rounded-[2.2rem] p-3 shadow-2xl border-4 border-slate-800">
+              <!-- Speaker Notch -->
+              <div class="w-20 h-1.5 bg-slate-700 rounded-full mx-auto mb-2.5"></div>
+              <!-- Phone Screen -->
+              <div class="bg-white rounded-[1.5rem] overflow-hidden border border-slate-300 flex flex-col h-[430px]">
+                <!-- Android Status Bar -->
+                <div class="bg-indigo-700 text-white px-4 py-1.5 text-[11px] font-medium flex justify-between items-center">
+                  <span>9:41</span>
+                  <span class="flex items-center gap-1.5">
+                    <span>5G</span>
+                    <span>100%</span>
+                  </span>
+                </div>
+                <!-- App Action Bar -->
+                <div class="bg-indigo-600 text-white px-4 py-2.5 text-sm font-semibold shadow-sm flex items-center justify-between">
+                  <span id="emulator-appbar">FrameLayout Demo</span>
+                  <span class="text-[10px] bg-indigo-500 px-2 py-0.5 rounded">activity_main.xml</span>
+                </div>
+
+                <!-- Dynamic Layout Canvas -->
+                <div id="emulator-canvas" class="flex-grow bg-slate-50 overflow-y-auto relative">
+                  <!-- Rendered dynamically by JS -->
+                </div>
+
+                <!-- Android Navigation Bar -->
+                <div class="bg-slate-100 border-t border-slate-200 py-2 px-8 flex justify-between items-center text-slate-400 text-xs">
+                  <span>◀</span>
+                  <span>●</span>
+                  <span>■</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-2.5 text-center">Interactive Preview • Click elements inside the screen to test</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: CODE PATTERN BANK (P24–P29) ==================== -->
+    <section id="section-part2" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Part 2 • Reference Snippets</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Code Pattern Bank (Session 8: P24 – P29)</h2>
+          </div>
+          <span class="text-xs text-slate-500">Click any Copy button to grab clean XML boilerplate</span>
+        </div>
+
+        <!-- Patterns Grid P24, P25, P26, P28 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Pattern P24 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Pattern P24</span>
+                <button onclick="copySnippet('p24-code')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shadow-sm transition">Copy XML</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">FrameLayout</h3>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code id="p24-code">&lt;FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+&lt;/FrameLayout&gt;</code></pre>
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5">Stacks child Views on top of each other inside a single frame area.</p>
+          </div>
+
+          <!-- Pattern P25 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Pattern P25</span>
+                <button onclick="copySnippet('p25-code')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shadow-sm transition">Copy XML</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">TableLayout</h3>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code id="p25-code">&lt;TableLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"&gt;
+    &lt;TableRow&gt;
+    &lt;/TableRow&gt;
+&lt;/TableLayout&gt;</code></pre>
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5">Groups child Views horizontally inside structured <code class="code-font text-indigo-700">&lt;TableRow&gt;</code> elements.</p>
+          </div>
+
+          <!-- Pattern P26 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Pattern P26</span>
+                <button onclick="copySnippet('p26-code')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shadow-sm transition">Copy XML</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">RelativeLayout</h3>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code id="p26-code">&lt;RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+&lt;/RelativeLayout&gt;</code></pre>
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5">Positions children relative to sibling View IDs or parent container edges.</p>
+          </div>
+
+          <!-- Pattern P28 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">Pattern P28</span>
+                <button onclick="copySnippet('p28-code')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shadow-sm transition">Copy XML</button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">GridLayout</h3>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code id="p28-code">&lt;GridLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="2"&gt;
+&lt;/GridLayout&gt;</code></pre>
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5">Places child Views into a rectangular grid defined by <code class="code-font text-indigo-700">android:columnCount</code>.</p>
+          </div>
+        </div>
+
+        <!-- Reference Tables: P27 & P29 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <!-- Pattern P27 -->
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+              <span class="font-bold text-sm">Pattern P27 — Relative Positioning Attributes</span>
+              <span class="text-xs bg-slate-700 px-2 py-0.5 rounded">RelativeLayout</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="py-2.5 px-4 font-bold">Attribute</th>
+                    <th class="py-2.5 px-4 font-bold">Function</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="py-2.5 px-4 code-font text-indigo-700 font-medium">layout_below</td>
+                    <td class="py-2.5 px-4 text-slate-700">Positions below another View.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 code-font text-indigo-700 font-medium">layout_above</td>
+                    <td class="py-2.5 px-4 text-slate-700">Positions above another View.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 code-font text-indigo-700 font-medium">layout_alignParentTop</td>
+                    <td class="py-2.5 px-4 text-slate-700">Aligns to parent top.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 code-font text-indigo-700 font-medium">layout_alignParentBottom</td>
+                    <td class="py-2.5 px-4 text-slate-700">Aligns to parent bottom.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 code-font text-indigo-700 font-medium">layout_centerInParent</td>
+                    <td class="py-2.5 px-4 text-slate-700">Positions at parent centre.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 code-font text-indigo-700 font-medium">layout_centerHorizontal</td>
+                    <td class="py-2.5 px-4 text-slate-700">Centres horizontally.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pattern P29 -->
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="bg-indigo-700 text-white px-4 py-3 flex items-center justify-between">
+              <span class="font-bold text-sm">Pattern P29 — Layout Selection Guide</span>
+              <span class="text-xs bg-indigo-500 px-2 py-0.5 rounded">Decision Matrix</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="py-2.5 px-4 font-bold">Interface Requirement</th>
+                    <th class="py-2.5 px-4 font-bold">Suitable Layout</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="py-2.5 px-4 text-slate-700">Display overlapping Views</td>
+                    <td class="py-2.5 px-4 code-font font-semibold text-emerald-700">FrameLayout</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 text-slate-700">Form with rows</td>
+                    <td class="py-2.5 px-4 code-font font-semibold text-emerald-700">TableLayout</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 text-slate-700">Position Views relative to another View</td>
+                    <td class="py-2.5 px-4 code-font font-semibold text-emerald-700">RelativeLayout</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 text-slate-700">Menu with rows and columns</td>
+                    <td class="py-2.5 px-4 code-font font-semibold text-emerald-700">GridLayout</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 text-slate-700">Vertical or horizontal sequence</td>
+                    <td class="py-2.5 px-4 code-font font-semibold text-emerald-700">LinearLayout</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: CODE RECALL WORKBOOK & ACTIVITIES ==================== -->
+    <section id="section-part3" class="hidden space-y-8">
+
+      <!-- Activity 1: Layout Matching -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Group Activity • 10 Minutes</span>
+            <h2 class="text-lg font-bold text-slate-900">Activity 1: Layout Matching</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="checkActivity1()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+              Check Answers
+            </button>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">Match each interface requirement to the correct Android layout.</p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Requirement</th>
+                <th class="py-3 px-4 font-bold">Student Answer</th>
+                <th class="py-3 px-4 font-bold text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="act1-tbody" class="divide-y divide-slate-200">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="act1-feedback" class="mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+      </div>
+
+      <!-- Activity 2: XML Reconstruction -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Individual Activity • 15 Minutes</span>
+            <h2 class="text-lg font-bold text-slate-900">Activity 2: XML Reconstruction — 2 × 2 Campus Menu</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="validateActivity2()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+              Verify XML
+            </button>
+            <button onclick="toggleAct2Solution()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition">
+              Show / Hide Model Answer
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2">
+              <p class="font-bold text-slate-900">Task Requirements:</p>
+              <ul class="list-disc list-inside text-slate-700 space-y-1">
+                <li>Use <code class="code-font text-indigo-700">GridLayout</code> as the root container.</li>
+                <li>Set two columns (<code class="code-font text-indigo-700">android:columnCount="2"</code>).</li>
+                <li>Include four <code class="code-font text-indigo-700">&lt;Button&gt;</code> elements with text:
+                  <div class="mt-1.5 flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs">STUDENT PROFILE</span>
+                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs">COURSE</span>
+                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs">RESULT</span>
+                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs">EXIT</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div id="act2-feedback" class="p-3.5 rounded-xl text-xs sm:text-sm hidden"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <label for="act2-editor" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Write Your XML From Memory:</label>
+            <textarea id="act2-editor" rows="11" placeholder='<GridLayout&#10;    xmlns:android="http://schemas.android.com/apk/res/android"&#10;    ... >&#10;&#10;</GridLayout>' class="w-full rounded-xl border border-slate-300 bg-slate-900 text-emerald-300 p-4 text-xs sm:text-sm code-font focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+
+            <div id="act2-solution" class="hidden rounded-xl border border-emerald-300 bg-emerald-50 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-emerald-900 uppercase">Reference Solution</span>
+                <button onclick="copySnippet('act2-ref-code')" class="text-xs font-semibold text-emerald-800 underline">Copy Solution</button>
+              </div>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code id="act2-ref-code">&lt;GridLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="2"
+    android:padding="16dp"&gt;
+
+    &lt;Button
+        android:text="STUDENT PROFILE" /&gt;
+
+    &lt;Button
+        android:text="COURSE" /&gt;
+
+    &lt;Button
+        android:text="RESULT" /&gt;
+
+    &lt;Button
+        android:text="EXIT" /&gt;
+&lt;/GridLayout&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 3: Debugging Activity -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Code Inspection &amp; Fixing</span>
+          <h2 class="text-lg font-bold text-slate-900">Activity 3: Debugging Activity</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Problem 1 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 mb-2">Problem 1: Incorrect FrameLayout</span>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code>&lt;FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+    &lt;TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hello"/&gt;
+&lt;/LinearLayout&gt;</code></pre>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-3">Question: Identify the incorrect closing tag.</p>
+            </div>
+            <div class="space-y-2">
+              <input id="dbg1-input" type="text" placeholder="Type your answer..." class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <button onclick="checkDebug(1)" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Check Answer</button>
+              <div id="dbg1-result" class="text-xs font-medium hidden p-2.5 rounded-lg"></div>
+            </div>
+          </div>
+
+          <!-- Problem 2 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 mb-2">Problem 2: RelativeLayout ID</span>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code>&lt;TextView
+    android:id="@+id/tvTitle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="TITLE"/&gt;
+&lt;EditText
+    android:id="@+id/etName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_below="@id/tvHeading"/&gt;</code></pre>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-3">Question: Why is the positioning reference incorrect?</p>
+            </div>
+            <div class="space-y-2">
+              <input id="dbg2-input" type="text" placeholder="Type your answer..." class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <button onclick="checkDebug(2)" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Check Answer</button>
+              <div id="dbg2-result" class="text-xs font-medium hidden p-2.5 rounded-lg"></div>
+            </div>
+          </div>
+
+          <!-- Problem 3 -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-rose-100 text-rose-800 mb-2">Problem 3: GridLayout</span>
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs code-font overflow-x-auto"><code>&lt;GridLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="two"&gt;</code></pre>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-3">Question: Identify the incorrect attribute value.</p>
+            </div>
+            <div class="space-y-2">
+              <input id="dbg3-input" type="text" placeholder="Type your answer..." class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              <button onclick="checkDebug(3)" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Check Answer</button>
+              <div id="dbg3-result" class="text-xs font-medium hidden p-2.5 rounded-lg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 4: Independent Challenge -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Individual Activity • 20 Minutes</span>
+            <h2 class="text-lg font-bold text-slate-900">Activity 4: Independent Challenge — Campus Quick Menu Interface</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-4">
+            <p class="text-xs sm:text-sm text-slate-600">
+              Develop a Campus Quick Menu screen in Android Studio meeting every criterion below. Check off each item as you complete it:
+            </p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="act4-check w-4 h-4 rounded text-purple-600" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Application title displayed clearly at the top</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="act4-check w-4 h-4 rounded text-purple-600" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Four menu buttons arranged in two columns</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="act4-check w-4 h-4 rounded text-purple-600" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Suitable IDs assigned (e.g., <code class="code-font text-indigo-700">@+id/tvAppTitle</code>, <code class="code-font text-indigo-700">@+id/btnProfile</code>)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="act4-check w-4 h-4 rounded text-purple-600" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">Appropriate spacing (<code class="code-font text-indigo-700">padding</code> / <code class="code-font text-indigo-700">layout_margin</code>)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Layout Selection &amp; Justification</h3>
+            <div>
+              <label for="act4-layout" class="block text-xs font-semibold text-slate-700 mb-1">Selected Root / Menu Layout:</label>
+              <select id="act4-layout" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                <option value="GridLayout">GridLayout (with LinearLayout / RelativeLayout wrapper for Title)</option>
+                <option value="TableLayout">TableLayout (using 2 TableRows with 2 Buttons each)</option>
+                <option value="RelativeLayout">RelativeLayout (using layout_below and layout_toEndOf)</option>
+              </select>
+            </div>
+            <div>
+              <label for="act4-justify" class="block text-xs font-semibold text-slate-700 mb-1">Justify Your Layout Choice:</label>
+              <textarea id="act4-justify" rows="4" placeholder="Explain why your selected layout is the most suitable for a Campus Quick Menu with a title and 4 buttons in 2 columns..." class="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs sm:text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+            </div>
+            <button onclick="saveJustification()" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition">
+              Verify Justification
+            </button>
+            <div id="act4-feedback" class="text-xs font-medium hidden p-3 rounded-lg bg-purple-100 text-purple-900"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exit Ticket -->
+      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-700">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Session Wrap-Up</span>
+            <h2 class="text-lg sm:text-xl font-bold">Exit Ticket</h2>
+          </div>
+          <button onclick="toggleExitTicketAnswers()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+            Reveal / Hide Suggested Answers
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 space-y-2">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-100">
+              1. What is the difference between FrameLayout and GridLayout?
+            </label>
+            <textarea rows="2" class="exit-input w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 text-xs sm:text-sm text-slate-100 focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Write your answer..."></textarea>
+            <p class="exit-ans hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-800 p-2.5 rounded-lg">
+              <strong>Answer:</strong> FrameLayout stacks child Views inside a single frame so they can overlap, whereas GridLayout arranges child Views systematically into rows and columns without overlapping.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 space-y-2">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-100">
+              2. What is the purpose of TableRow?
+            </label>
+            <textarea rows="2" class="exit-input w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 text-xs sm:text-sm text-slate-100 focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Write your answer..."></textarea>
+            <p class="exit-ans hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-800 p-2.5 rounded-lg">
+              <strong>Answer:</strong> TableRow groups child Views horizontally into a single row inside a TableLayout.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 space-y-2">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-100">
+              3. What does <code class="code-font text-amber-300">layout_below</code> do?
+            </label>
+            <textarea rows="2" class="exit-input w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 text-xs sm:text-sm text-slate-100 focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Write your answer..."></textarea>
+            <p class="exit-ans hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-800 p-2.5 rounded-lg">
+              <strong>Answer:</strong> In a RelativeLayout, <code class="code-font">android:layout_below</code> positions a View directly underneath another referenced sibling View ID.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 space-y-2">
+            <label class="block text-xs sm:text-sm font-semibold text-slate-100">
+              4. Which layout is suitable for a menu containing four buttons in two columns?
+            </label>
+            <textarea rows="2" class="exit-input w-full rounded-lg bg-slate-950 border border-slate-700 p-2.5 text-xs sm:text-sm text-slate-100 focus:ring-2 focus:ring-amber-400 focus:outline-none" placeholder="Write your answer..."></textarea>
+            <p class="exit-ans hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-800 p-2.5 rounded-lg">
+              <strong>Answer:</strong> <code class="code-font">GridLayout</code> (configured with <code class="code-font">android:columnCount="2"</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>DFP40453 Mobile Application Development • Session 8 Interactive Hub</span>
+      <span class="font-medium text-slate-700">@2026 - Pn Farihan Elyana binti Zahari, JTMK PTSS</span>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== DATA & STATE ====================
+    let currentDemo = 'frame';
+    let frameShowOverlay = true;
+    let tableStretchCol1 = true;
+
+    const demos = {
+      frame: {
+        title: 'D. Lecturer Demonstration — FrameLayout',
+        subtitle: 'Example: Image with text overlay.',
+        appBar: 'FrameLayout Demo',
+        explain: '<strong>Explain:</strong> FrameLayout allows child Views to occupy the same area. The later child (<code class="code-font">OVERLAY</code>) appears on top of an earlier child (<code class="code-font">BACKGROUND</code>).',
+        xml: `<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="200dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="BACKGROUND"
+        android:gravity="center"
+        android:textSize="24sp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="OVERLAY"
+        android:layout_gravity="center"/>
+</FrameLayout>`,
+      },
+      table: {
+        title: 'E. Lecturer Demonstration — TableLayout',
+        subtitle: 'Example: Student Login Form.',
+        appBar: 'Student Login',
+        explain: '<strong>Explain:</strong> TableLayout organises child Views into structured <code class="code-font">&lt;TableRow&gt;</code> rows. Setting <code class="code-font">android:stretchColumns="1"</code> expands the second column (index 1) to fill available width.',
+        xml: `<TableLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:stretchColumns="1">
+
+    <TableRow>
+        <TextView
+            android:text="Username"/>
+        <EditText
+            android:id="@+id/etUsername"
+            android:hint="Enter username"/>
+    </TableRow>
+
+    <TableRow>
+        <TextView
+            android:text="Password"/>
+        <EditText
+            android:id="@+id/etPassword"
+            android:hint="Enter password"/>
+    </TableRow>
+
+    <TableRow>
+        <Button
+            android:id="@+id/btnLogin"
+            android:text="LOGIN"/>
+        <Button
+            android:id="@+id/btnCancel"
+            android:text="CANCEL"/>
+    </TableRow>
+</TableLayout>`,
+      },
+      relative: {
+        title: 'F. Lecturer Demonstration — RelativeLayout',
+        subtitle: 'Example: Positioning Views relative to the parent and sibling IDs.',
+        appBar: 'Student Profile',
+        explain: '<strong>Explain:</strong> <code class="code-font">tvTitle</code> uses <code class="code-font">android:layout_centerHorizontal="true"</code>, <code class="code-font">etName</code> is positioned below <code class="code-font">@id/tvTitle</code>, and <code class="code-font">btnSave</code> is positioned below <code class="code-font">@id/etName</code>.',
+        xml: `<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="STUDENT PROFILE"
+        android:layout_centerHorizontal="true"/>
+
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter name"
+        android:layout_below="@id/tvTitle"/>
+
+    <Button
+        android:id="@+id/btnSave"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SAVE"
+        android:layout_below="@id/etName"/>
+</RelativeLayout>`,
+      },
+      grid: {
+        title: 'G. Lecturer Demonstration — GridLayout',
+        subtitle: 'Example: Four Menu Buttons arranged in 2 columns.',
+        appBar: 'Campus Menu',
+        explain: '<strong>Explain:</strong> GridLayout automatically flows child Views into rows and columns based on <code class="code-font">android:columnCount="2"</code>.',
+        xml: `<GridLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="2"
+    android:padding="10dp">
+
+    <Button
+        android:text="PROFILE"/>
+    <Button
+        android:text="RESULT"/>
+    <Button
+        android:text="COURSE"/>
+    <Button
+        android:text="EXIT"/>
+</GridLayout>`,
+      },
+    };
+
+    const activity1Items = [
+      { req: 'Display an image with text overlay', ans: 'FrameLayout' },
+      { req: 'Login form arranged in rows', ans: 'TableLayout' },
+      { req: 'Button positioned below a title', ans: 'RelativeLayout' },
+      { req: 'Menu containing 4 buttons in 2 columns', ans: 'GridLayout' },
+      { req: 'Vertical sequence of information', ans: 'LinearLayout' },
+    ];
+
+    const layoutOptions = [
+      'FrameLayout',
+      'TableLayout',
+      'RelativeLayout',
+      'GridLayout',
+      'LinearLayout',
+    ];
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      ['part1', 'part2', 'part3'].forEach((id) => {
+        const sec = document.getElementById(`section-${id}`);
+        const btn = document.getElementById(`tab-${id}`);
+        if (id === tabId) {
+          sec.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // ==================== DEMO SANDBOX ====================
+    function selectDemo(key) {
+      currentDemo = key;
+      // Switch to part1 if called from table
+      switchTab('part1');
+
+      ['frame', 'table', 'relative', 'grid'].forEach((k) => {
+        const pill = document.getElementById(`pill-${k}`);
+        if (k === key) {
+          pill.classList.add('active');
+          pill.classList.remove('text-slate-700');
+        } else {
+          pill.classList.remove('active');
+          pill.classList.add('text-slate-700');
+        }
+      });
+
+      const data = demos[key];
+      document.getElementById('demo-title').textContent = data.title;
+      document.getElementById('demo-subtitle').textContent = data.subtitle;
+      document.getElementById('demo-code').textContent = data.xml;
+      document.getElementById('demo-explain').innerHTML = data.explain;
+      document.getElementById('emulator-appbar').textContent = data.appBar;
+
+      renderDemoControlsAndScreen(key);
+    }
+
+    function renderDemoControlsAndScreen(key) {
+      const controls = document.getElementById('demo-controls');
+      const canvas = document.getElementById('emulator-canvas');
+
+      if (key === 'frame') {
+        controls.innerHTML = `
+          <button onclick="toggleFrameOverlay()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
+            ${frameShowOverlay ? 'Hide OVERLAY Child' : 'Show OVERLAY Child'}
+          </button>
+          <span class="text-xs text-indigo-800">Toggle the 2nd child View to observe z-order stacking.</span>
+        `;
+
+        canvas.innerHTML = `
+          <div class="w-full h-[200px] bg-gradient-to-br from-indigo-200 via-sky-200 to-teal-200 relative flex items-center justify-center border-b border-slate-300">
+            <div class="w-full h-full flex items-center justify-center text-slate-600/60 font-extrabold text-2xl tracking-widest select-none">
+              BACKGROUND
+            </div>
+            ${
+              frameShowOverlay
+                ? `<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="bg-slate-900/85 text-white px-3.5 py-1.5 rounded-lg text-sm font-bold shadow-lg tracking-wide">
+                      OVERLAY
+                    </span>
+                   </div>`
+                : ''
+            }
+          </div>
+          <div class="p-4 text-xs text-slate-500 text-center">
+            Both TextViews occupy the same 200dp FrameLayout container.
+          </div>
+        `;
+      } else if (key === 'table') {
+        controls.innerHTML = `
+          <button onclick="toggleTableStretch()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
+            stretchColumns="1": ${tableStretchCol1 ? 'ON' : 'OFF'}
+          </button>
+          <span class="text-xs text-indigo-800">Test interactive login inputs inside the Emulator!</span>
+        `;
+
+        canvas.innerHTML = `
+          <div class="p-3">
+            <table class="w-full border-separate border-spacing-y-2 text-xs">
+              <tr>
+                <td class="pr-2 font-semibold text-slate-700 whitespace-nowrap">Username</td>
+                <td class="${tableStretchCol1 ? 'w-full' : ''}">
+                  <input id="sim-user" type="text" placeholder="Enter username" class="w-full border-b-2 border-indigo-400 bg-white px-2 py-1.5 text-slate-800 focus:outline-none" />
+                </td>
+              </tr>
+              <tr>
+                <td class="pr-2 font-semibold text-slate-700 whitespace-nowrap">Password</td>
+                <td class="${tableStretchCol1 ? 'w-full' : ''}">
+                  <input id="sim-pass" type="password" placeholder="Enter password" class="w-full border-b-2 border-indigo-400 bg-white px-2 py-1.5 text-slate-800 focus:outline-none" />
+                </td>
+              </tr>
+              <tr>
+                <td class="pr-2 pt-2">
+                  <button onclick="simulateLogin()" class="w-full bg-indigo-600 text-white font-bold py-2 px-3 rounded shadow text-[11px]">LOGIN</button>
+                </td>
+                <td class="pt-2">
+                  <button onclick="clearSimulateLogin()" class="bg-slate-300 text-slate-800 font-bold py-2 px-3 rounded shadow text-[11px]">CANCEL</button>
+                </td>
+              </tr>
+            </table>
+            <div id="sim-table-msg" class="mt-3 text-xs text-center font-medium text-indigo-700"></div>
+          </div>
+        `;
+      } else if (key === 'relative') {
+        controls.innerHTML = `
+          <span class="text-xs text-indigo-800 font-medium">Enter a student name and tap <strong>SAVE</strong> in the preview.</span>
+        `;
+
+        canvas.innerHTML = `
+          <div class="p-5 flex flex-col h-full">
+            <div class="text-center font-bold text-slate-800 text-sm tracking-wide mb-3">
+              STUDENT PROFILE
+            </div>
+            <input id="sim-rel-name" type="text" placeholder="Enter name" class="w-full border-b-2 border-slate-400 focus:border-indigo-600 bg-transparent px-1 py-1.5 text-xs text-slate-900 focus:outline-none mb-3" />
+            <div>
+              <button onclick="simulateRelativeSave()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 rounded shadow">
+                SAVE
+              </button>
+            </div>
+            <div id="sim-rel-msg" class="mt-4 text-xs text-emerald-700 font-semibold"></div>
+          </div>
+        `;
+      } else if (key === 'grid') {
+        controls.innerHTML = `
+          <span class="text-xs text-indigo-800 font-medium">Tap any of the 4 GridLayout menu buttons to test click feedback.</span>
+        `;
+
+        canvas.innerHTML = `
+          <div class="p-3">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="simulateGridTap('PROFILE')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-2 rounded shadow">PROFILE</button>
+              <button onclick="simulateGridTap('RESULT')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-2 rounded shadow">RESULT</button>
+              <button onclick="simulateGridTap('COURSE')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-2 rounded shadow">COURSE</button>
+              <button onclick="simulateGridTap('EXIT')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-3 px-2 rounded shadow">EXIT</button>
+            </div>
+            <div id="sim-grid-msg" class="mt-4 text-center text-xs font-semibold text-slate-700"></div>
+          </div>
+        `;
+      }
+    }
+
+    function toggleFrameOverlay() {
+      frameShowOverlay = !frameShowOverlay;
+      renderDemoControlsAndScreen('frame');
+    }
+
+    function toggleTableStretch() {
+      tableStretchCol1 = !tableStretchCol1;
+      renderDemoControlsAndScreen('table');
+    }
+
+    function simulateLogin() {
+      const user = document.getElementById('sim-user')?.value.trim() || 'Student';
+      const msg = document.getElementById('sim-table-msg');
+      if (msg) msg.textContent = `Toast: Welcome, ${user}!`;
+    }
+
+    function clearSimulateLogin() {
+      if (document.getElementById('sim-user')) document.getElementById('sim-user').value = '';
+      if (document.getElementById('sim-pass')) document.getElementById('sim-pass').value = '';
+      const msg = document.getElementById('sim-table-msg');
+      if (msg) msg.textContent = 'Form cleared.';
+    }
+
+    function simulateRelativeSave() {
+      const name = document.getElementById('sim-rel-name')?.value.trim();
+      const msg = document.getElementById('sim-rel-msg');
+      if (msg) {
+        msg.textContent = name ? `Saved profile for: ${name}` : 'Please enter a name first.';
+      }
+    }
+
+    function simulateGridTap(label) {
+      const msg = document.getElementById('sim-grid-msg');
+      if (msg) msg.textContent = `Clicked button: ${label}`;
+    }
+
+    // ==================== WORKBOOK ACTIVITIES ====================
+    function renderActivity1() {
+      const tbody = document.getElementById('act1-tbody');
+      tbody.innerHTML = activity1Items
+        .map(
+          (item, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 text-slate-800 font-medium">${item.req}</td>
+            <td class="py-3 px-4">
+              <select id="act1-sel-${idx}" class="w-full sm:w-56 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm code-font focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="">-- Select Layout --</option>
+                ${layoutOptions.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+              </select>
+            </td>
+            <td id="act1-status-${idx}" class="py-3 px-4 text-center text-xs font-bold text-slate-400">—</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function checkActivity1() {
+      let score = 0;
+      activity1Items.forEach((item, idx) => {
+        const val = document.getElementById(`act1-sel-${idx}`).value;
+        const cell = document.getElementById(`act1-status-${idx}`);
+        if (val === item.ans) {
+          score++;
+          cell.innerHTML = '<span class="text-emerald-600">✔ Correct</span>';
+        } else {
+          cell.innerHTML = `<span class="text-rose-600">✘ (${item.ans})</span>`;
+        }
+      });
+
+      const fb = document.getElementById('act1-feedback');
+      fb.classList.remove('hidden');
+      fb.className = `mt-3 text-xs sm:text-sm font-semibold p-3 rounded-xl ${
+        score === activity1Items.length
+          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+          : 'bg-amber-50 text-amber-800 border border-amber-200'
+      }`;
+      fb.textContent = `Score: ${score} / ${activity1Items.length} matched correctly.`;
+    }
+
+    function validateActivity2() {
+      const code = document.getElementById('act2-editor').value;
+      const fb = document.getElementById('act2-feedback');
+      fb.classList.remove('hidden');
+
+      const checks = [
+        { pass: /<GridLayout[\s\S]*<\/GridLayout>/i.test(code), label: 'Root <GridLayout>...</GridLayout> tag' },
+        { pass: /android:columnCount\s*=\s*"2"/i.test(code), label: 'android:columnCount="2"' },
+        { pass: /STUDENT PROFILE/i.test(code), label: 'Button: STUDENT PROFILE' },
+        { pass: /COURSE/i.test(code), label: 'Button: COURSE' },
+        { pass: /RESULT/i.test(code), label: 'Button: RESULT' },
+        { pass: /EXIT/i.test(code), label: 'Button: EXIT' },
+      ];
+
+      const passedCount = checks.filter((c) => c.pass).length;
+      fb.className = `p-3.5 rounded-xl text-xs sm:text-sm border ${
+        passedCount === checks.length
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : 'bg-amber-50 border-amber-200 text-amber-900'
+      }`;
+
+      fb.innerHTML = `
+        <p class="font-bold mb-1.5">XML Check (${passedCount}/${checks.length} criteria met):</p>
+        <ul class="space-y-1">
+          ${checks
+            .map(
+              (c) =>
+                `<li>${c.pass ? '✅' : '❌'} <span class="${c.pass ? 'text-emerald-800' : 'text-rose-700 font-medium'}">${c.label}</span></li>`
+            )
+            .join('')}
+        </ul>
+      `;
+    }
+
+    function toggleAct2Solution() {
+      document.getElementById('act2-solution').classList.toggle('hidden');
+    }
+
+    function checkDebug(problemNum) {
+      const input = document.getElementById(`dbg${problemNum}-input`).value.trim().toLowerCase();
+      const res = document.getElementById(`dbg${problemNum}-result`);
+      res.classList.remove('hidden');
+
+      if (problemNum === 1) {
+        const ok = input.includes('linearlayout') || input.includes('framelayout');
+        res.className = `text-xs font-medium p-2.5 rounded-lg ${
+          ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'
+        }`;
+        res.innerHTML =
+          '<strong>Answer:</strong> The closing tag is <code class="code-font">&lt;/LinearLayout&gt;</code> instead of <code class="code-font">&lt;/FrameLayout&gt;</code>.';
+      } else if (problemNum === 2) {
+        const ok = input.includes('tvtitle') || input.includes('tvheading') || input.includes('exist') || input.includes('id');
+        res.className = `text-xs font-medium p-2.5 rounded-lg ${
+          ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'
+        }`;
+        res.innerHTML =
+          '<strong>Answer:</strong> <code class="code-font">@id/tvHeading</code> does not exist. It should reference <code class="code-font">@id/tvTitle</code>.';
+      } else if (problemNum === 3) {
+        const ok = input.includes('two') || input.includes('2') || input.includes('integer');
+        res.className = `text-xs font-medium p-2.5 rounded-lg ${
+          ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'
+        }`;
+        res.innerHTML =
+          '<strong>Answer:</strong> <code class="code-font">"two"</code> is invalid; <code class="code-font">android:columnCount</code> requires an integer value (<code class="code-font">"2"</code>).';
+      }
+    }
+
+    function saveJustification() {
+      const layout = document.getElementById('act4-layout').value;
+      const text = document.getElementById('act4-justify').value.trim();
+      const fb = document.getElementById('act4-feedback');
+      fb.classList.remove('hidden');
+
+      if (text.length < 10) {
+        fb.textContent = 'Please provide a brief explanation justifying why ' + layout + ' fits the 2-column Campus Quick Menu.';
+      } else {
+        fb.innerHTML = `<strong>Recorded (${layout}):</strong> Great justification! Ensure your XML uses clear IDs (<code class="code-font">@+id/...</code>) and balanced padding/margins.`;
+      }
+    }
+
+    function toggleExitTicketAnswers() {
+      document.querySelectorAll('.exit-ans').forEach((el) => el.classList.toggle('hidden'));
+    }
+
+    // ==================== UTILITIES ====================
+    function copyTextToClipboard(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('XML copied to clipboard!');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyCurrentDemoXml() {
+      copyTextToClipboard(demos[currentDemo].xml);
+    }
+
+    function copySnippet(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) copyTextToClipboard(el.textContent);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function resetHub() {
+      document.querySelectorAll('.lo-checkbox, .act4-check').forEach((cb) => (cb.checked = false));
+      renderActivity1();
+      document.getElementById('act1-feedback').classList.add('hidden');
+      document.getElementById('act2-editor').value = '';
+      document.getElementById('act2-feedback').classList.add('hidden');
+      document.getElementById('act2-solution').classList.add('hidden');
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`dbg${n}-input`).value = '';
+        document.getElementById(`dbg${n}-result`).classList.add('hidden');
+      });
+      document.getElementById('act4-justify').value = '';
+      document.getElementById('act4-feedback').classList.add('hidden');
+      document.querySelectorAll('.exit-input').forEach((inp) => (inp.value = ''));
+      document.querySelectorAll('.exit-ans').forEach((ans) => ans.classList.add('hidden'));
+
+      frameShowOverlay = true;
+      tableStretchCol1 = true;
+      selectDemo('frame');
+      switchTab('part1');
+      showToast('Learning Hub has been reset.');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderActivity1();
+      selectDemo('frame');
+    });
+  </script>
+</body>
+</html>

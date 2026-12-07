@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFP40453 — Session 10: Practical Work 1 Learning Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .tab-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.15);
+        }
+        /* Custom scrollbar for code editors & emulator */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+                        S10
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                DFP40453 Mobile Application Development
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                Individual Assessment • 120 Mins • 20 Marks
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+                            SESSION 10 — Practical Work 1: Student Profile Registration Interface
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 self-start md:self-auto">
+                    <button onclick="resetHub()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 border border-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Reset Hub
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-slate-100" aria-label="Session Sections">
+                <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                    1. Teaching Plan & Rubric
+                </button>
+                <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                    2. Interface Spec & XML Sandbox
+                </button>
+                <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                    3. Code Pattern Bank (P01–P16)
+                </button>
+                <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                    4. Recall Workbook & Activities (1–4)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toast-msg">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PART 1 — TEACHING PLAN & RUBRIC                    -->
+        <!-- ========================================================= -->
+        <section id="section-part1" class="space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            Part 1 — Teaching Plan
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                            Practical Work 1: Student Profile Registration Interface
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Duration: <strong class="text-white">2 hours (120 minutes)</strong> • Assessment Mode: <strong class="text-white">Individual Assessment</strong>. Focuses purely on XML layout engineering, UI components, and View ID conventions without Java event listeners or database logic.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 shrink-0">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-center">
+                            <div class="text-2xl font-extrabold text-emerald-300">120</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Minutes</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-center">
+                            <div class="text-2xl font-extrabold text-amber-300">20</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Total Marks</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 text-center">
+                            <div class="text-2xl font-extrabold text-sky-300">7</div>
+                            <div class="text-xs text-slate-300 mt-0.5">UI Views</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- A. Learning Outcomes & B. Assessment Scope -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- A. Learning Outcomes -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">A. Learning Outcomes</h3>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">6 Outcomes</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">At the end of this assessment, students should be able to:</p>
+                        <div class="space-y-2.5" id="lo-list">
+                            <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-emerald-50/50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm text-slate-700 font-medium">Analyse a given interface requirement.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-emerald-50/50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm text-slate-700 font-medium">Select a suitable XML layout.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-emerald-50/50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm text-slate-700 font-medium">Construct an Android user interface using XML.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-emerald-50/50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm text-slate-700 font-medium">Use <code class="text-emerald-700 font-semibold">TextView</code>, <code class="text-emerald-700 font-semibold">EditText</code> and <code class="text-emerald-700 font-semibold">Button</code>.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-emerald-50/50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm text-slate-700 font-medium">Assign suitable View IDs.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-emerald-50/50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-checkbox mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm text-slate-700 font-medium">Run and verify an Android application.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        <strong>Assessment Limitation:</strong> Students are <u>not required</u> to implement Button event handling, database, validation, or data storage. The assessment focuses strictly on XML interface construction.
+                    </div>
+                </div>
+
+                <!-- B. Assessment Scope -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">B. Assessment Scope</h3>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+                                    <th class="py-3 px-4 font-bold border-b border-slate-200 w-1/3">Area</th>
+                                    <th class="py-3 px-4 font-bold border-b border-slate-200">Assessment Scope</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">Android Project</td>
+                                    <td class="py-3 px-4 text-slate-600">Create and configure Java-based Android project</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">Activity</td>
+                                    <td class="py-3 px-4 font-mono text-xs text-emerald-700 font-semibold">MainActivity.java</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">XML</td>
+                                    <td class="py-3 px-4 font-mono text-xs text-emerald-700 font-semibold">activity_main.xml</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">Layout</td>
+                                    <td class="py-3 px-4 text-slate-600">LinearLayout, FrameLayout, TableLayout, RelativeLayout and GridLayout</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">Components</td>
+                                    <td class="py-3 px-4 text-slate-600">TextView, EditText and Button</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">ID</td>
+                                    <td class="py-3 px-4 text-slate-600">Correct ID naming</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">Execution</td>
+                                    <td class="py-3 px-4 text-slate-600">Run application on Emulator</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-3 px-4 font-semibold text-slate-800">Evidence</td>
+                                    <td class="py-3 px-4 text-slate-600">Screenshot and source code</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- G. Assessment Rubric — 20 Marks -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">G. Assessment Rubric — 20 Marks</h3>
+                        <p class="text-xs text-slate-500">Use this interactive self-check estimator to evaluate your practical work readiness.</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold">
+                        Self-Check Score: <span id="rubric-total">0</span> / 20 Marks
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4 font-semibold">Criteria</th>
+                                <th class="py-3 px-4 font-semibold">Description</th>
+                                <th class="py-3 px-4 font-semibold text-center">Max Marks</th>
+                                <th class="py-3 px-4 font-semibold text-center">Self-Check</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-800">UI Components</td>
+                                <td class="py-3.5 px-4 text-slate-600">All required components are included (Title, 4 input fields, 2 buttons).</td>
+                                <td class="py-3.5 px-4 text-center font-bold text-slate-800">4</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <input type="checkbox" data-marks="4" onchange="updateRubricScore()" class="rubric-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-800">XML Layout</td>
+                                <td class="py-3.5 px-4 text-slate-600">Appropriate layout, arrangement and spacing.</td>
+                                <td class="py-3.5 px-4 text-center font-bold text-slate-800">6</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <input type="checkbox" data-marks="6" onchange="updateRubricScore()" class="rubric-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-800">View IDs</td>
+                                <td class="py-3.5 px-4 text-slate-600">Correct and suitable IDs (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">tvTitle</code>, <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">etName</code>, etc.).</td>
+                                <td class="py-3.5 px-4 text-center font-bold text-slate-800">2</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <input type="checkbox" data-marks="2" onchange="updateRubricScore()" class="rubric-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-800">Application Output</td>
+                                <td class="py-3.5 px-4 text-slate-600">Application runs and displays the interface correctly on Emulator.</td>
+                                <td class="py-3.5 px-4 text-center font-bold text-slate-800">4</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <input type="checkbox" data-marks="4" onchange="updateRubricScore()" class="rubric-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-800">XML Accuracy</td>
+                                <td class="py-3.5 px-4 text-slate-600">Correct XML syntax and resource references.</td>
+                                <td class="py-3.5 px-4 text-center font-bold text-slate-800">2</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <input type="checkbox" data-marks="2" onchange="updateRubricScore()" class="rubric-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-800">Submission</td>
+                                <td class="py-3.5 px-4 text-slate-600">Complete project and screenshot submitted.</td>
+                                <td class="py-3.5 px-4 text-center font-bold text-slate-800">2</td>
+                                <td class="py-3.5 px-4 text-center">
+                                    <input type="checkbox" data-marks="2" onchange="updateRubricScore()" class="rubric-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                </td>
+                            </tr>
+                            <tr class="bg-slate-100 font-bold text-slate-900">
+                                <td class="py-3.5 px-4" colspan="2">Total Marks</td>
+                                <td class="py-3.5 px-4 text-center">20</td>
+                                <td class="py-3.5 px-4 text-center text-emerald-700" id="rubric-table-total">0 / 20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: ASSESSMENT QUESTION, VIEW IDS & LIVE XML SANDBOX   -->
+        <!-- ========================================================= -->
+        <section id="section-lab" class="hidden space-y-6">
+            <!-- D. Assessment Question & F. Suggested View IDs -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- D. Assessment Question -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            D. Assessment Question
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">Android Studio • Java • XML</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900">
+                        PRACTICAL WORK 1: STUDENT PROFILE REGISTRATION INTERFACE
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Students often need to enter their personal and academic information for registration and administrative purposes. A simple mobile application interface is required to allow students to enter their basic information. Develop an Android application using Android Studio, Java and XML to create a Student Profile Registration Interface.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Mandatory Requirements</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li>Display title: <strong>STUDENT PROFILE REGISTRATION</strong></li>
+                                <li>Input field for <strong>Student Name</strong></li>
+                                <li>Input field for <strong>Student ID</strong></li>
+                                <li>Input field for <strong>Programme</strong></li>
+                                <li>Input field for <strong>Semester</strong></li>
+                                <li>Display a <strong>REGISTER</strong> button</li>
+                                <li>Display a <strong>CLEAR</strong> button</li>
+                                <li>Use appropriate XML layout and View IDs</li>
+                                <li>Run the application using Android Emulator</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Additional Instructions</h4>
+                            <ul class="text-xs text-emerald-900 space-y-1.5 list-disc pl-4">
+                                <li>Students may select a suitable layout.</li>
+                                <li>All input fields and buttons must be visible.</li>
+                                <li>The interface must be properly arranged.</li>
+                                <li><strong>Button functionality is not required.</strong></li>
+                                <li>Students must submit the Android project and screenshot.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F. Suggested View IDs -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">F. Suggested View IDs</h3>
+                        <p class="text-xs text-slate-500 mb-4">Use standardized prefixes (<code class="text-emerald-700">tv</code>, <code class="text-emerald-700">et</code>, <code class="text-emerald-700">btn</code>) for clean XML-Java mapping.</p>
+                        <div class="overflow-hidden rounded-2xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                                        <th class="py-2.5 px-4 font-bold border-b border-slate-200">Component</th>
+                                        <th class="py-2.5 px-4 font-bold border-b border-slate-200">Suggested ID</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-sm">
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Application Title</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-indigo-600">@+id/tvTitle</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Student Name</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600">@+id/etName</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Student ID</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600">@+id/etStudentId</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Programme</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600">@+id/etProgramme</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Semester</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-emerald-600">@+id/etSemester</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Register Button</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-amber-600">@+id/btnRegister</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 text-slate-700 font-medium">Clear Button</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs font-bold text-amber-600">@+id/btnClear</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        Remember: Your root container must keep <code class="font-bold text-slate-800">android:id="@+id/main"</code> so <code class="font-bold text-slate-800">MainActivity.java</code> can apply system bar insets without crashing!
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. Expected Interface & Interactive XML Sandbox -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            E. Expected Interface & Interactive XML Sandbox
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Test & Preview Your <code class="text-emerald-700">activity_main.xml</code></h3>
+                        <p class="text-xs text-slate-500">Edit the XML below or switch layout presets (LinearLayout, TableLayout, RelativeLayout) to verify requirements and see live Emulator output.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadXmlPreset('starter')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
+                            Starter Skeleton
+                        </button>
+                        <button onclick="loadXmlPreset('linear')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
+                            LinearLayout Sample
+                        </button>
+                        <button onclick="loadXmlPreset('table')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition">
+                            TableLayout Sample
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- XML Editor Column -->
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="flex items-center justify-between bg-slate-900 text-slate-300 px-4 py-2.5 rounded-t-2xl text-xs">
+                            <span class="font-mono font-semibold text-emerald-400">app/src/main/res/layout/activity_main.xml</span>
+                            <button onclick="copyXmlSandbox()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
+                                Copy XML
+                            </button>
+                        </div>
+                        <textarea id="xml-editor" rows="20" spellcheck="false" oninput="renderXmlEmulator()" class="w-full -mt-3 p-4 rounded-b-2xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed border border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+
+                        <!-- Real-Time Requirement Validator -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">Automated XML Requirement Inspector</h4>
+                            <div id="xml-audit-badges" class="flex flex-wrap gap-2 text-xs"></div>
+                            <p id="xml-error-msg" class="text-xs text-rose-600 font-mono mt-2 hidden"></p>
+                        </div>
+                    </div>
+
+                    <!-- Android Emulator Preview Column -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-[330px] bg-slate-900 rounded-[2.5rem] p-3 shadow-xl border-4 border-slate-800">
+                            <!-- Phone Speaker / Camera Notch -->
+                            <div class="flex items-center justify-center gap-2 py-1.5 mb-1">
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-12 h-1.5 rounded-full bg-slate-700"></span>
+                            </div>
+                            <!-- Android Screen -->
+                            <div class="bg-white rounded-[1.8rem] overflow-hidden min-h-[520px] flex flex-col border border-slate-700">
+                                <!-- Android Status Bar -->
+                                <div class="bg-slate-900 text-white px-4 py-1.5 flex items-center justify-between text-[10px] font-semibold">
+                                    <span>12:48</span>
+                                    <span>5G • 100%</span>
+                                </div>
+                                <!-- App Action Bar -->
+                                <div class="bg-emerald-700 text-white px-4 py-3 text-sm font-bold shadow-sm">
+                                    StudentRegistrationApp
+                                </div>
+                                <!-- Rendered XML Canvas -->
+                                <div id="emulator-viewport" class="flex-1 p-4 overflow-y-auto bg-white">
+                                    <!-- Dynamically rendered from XML -->
+                                </div>
+                                <!-- Android Navigation Bar -->
+                                <div class="bg-slate-100 py-2 flex justify-center gap-8 border-t border-slate-200 text-slate-400 text-xs">
+                                    <span>◀</span>
+                                    <span>●</span>
+                                    <span>■</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-3 text-center">
+                            Illustrative Emulator Preview • Students may produce a different layout as long as all requirements are fulfilled.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: PART 2 — CODE PATTERN BANK (SESSION 10)            -->
+        <!-- ========================================================= -->
+        <section id="section-part2" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                            Part 2 — Revision Reference (Not a Completed Assessment Answer)
+                        </span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">Code Pattern Bank (P01 – P16)</h2>
+                        <p class="text-sm text-slate-500">Click any pattern card to inspect syntax reminders and copyable boilerplate snippets.</p>
+                    </div>
+                    <input type="text" id="pattern-search" oninput="filterPatterns()" placeholder="Search P01–P16 (e.g., LinearLayout, ID, onCreate)..." class="w-full md:w-72 px-4 py-2.5 rounded-2xl text-sm border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <!-- Pattern Grid -->
+                <div id="pattern-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Assessment Preparation Checklist -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Assessment Preparation Checklist</h3>
+                <p class="text-xs text-slate-500 mb-4">Students should be able to do the following without copying a complete solution:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Identify the correct XML file (<code class="text-xs">activity_main.xml</code>).</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Identify the root layout container.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Select a suitable layout for form alignment.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Add <code class="text-xs">TextView</code>, <code class="text-xs">EditText</code> and <code class="text-xs">Button</code>.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Assign unique IDs to every interactive view.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Check XML opening and closing tags.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Ensure the root ID matches <code class="text-xs">R.id.main</code>.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Run the application on Android Emulator.</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 cursor-pointer">
+                        <input type="checkbox" class="prep-check w-4 h-4 rounded text-emerald-600">
+                        <span class="text-sm text-slate-700 font-medium">Read Build Output and Logcat when errors occur.</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: PART 3 — CODE RECALL WORKBOOK & ACTIVITIES (1–4)   -->
+        <!-- ========================================================= -->
+        <section id="section-part3" class="hidden space-y-6">
+            <!-- Activity 1: Pre-Assessment Recall -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                            Individual Activity • 10 Minutes
+                        </span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Activity 1: Pre-Assessment Recall</h3>
+                        <p class="text-xs text-slate-500">Answer all 6 questions without referring to notes, then reveal model answers to verify.</p>
+                    </div>
+                    <button onclick="toggleAllRecallAnswers()" id="btn-toggle-recall" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition self-start sm:self-auto">
+                        Reveal All Model Answers
+                    </button>
+                </div>
+
+                <div id="recall-questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Activity 2 & Activity 3 Side-by-Side -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Activity 2: Practical Assessment Timer & Guide -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                            Individual Assessment • 90 Minutes
+                        </span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Activity 2: Practical Assessment</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Complete the <strong>Student Profile Registration Interface</strong> in Android Studio based on the assessment question in Tab 2.
+                        </p>
+
+                        <!-- 90-Minute Countdown Timer -->
+                        <div class="mt-5 p-5 rounded-2xl bg-slate-900 text-white text-center space-y-3">
+                            <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Assessment Pacing Timer</div>
+                            <div id="timer-display" class="text-4xl font-mono font-extrabold text-emerald-400">90:00</div>
+                            <div class="flex justify-center gap-2">
+                                <button onclick="startTimer()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">Start</button>
+                                <button onclick="pauseTimer()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold transition">Pause</button>
+                                <button onclick="resetTimer()" class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold transition">Reset 90m</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+                        <div class="font-bold text-slate-800">Suggested Time Allocation (90 Mins):</div>
+                        <div>• <strong>00–15m:</strong> Create Android project & verify Emulator boot</div>
+                        <div>• <strong>15–65m:</strong> Build <code class="text-emerald-700">activity_main.xml</code> layout, 7 views & IDs</div>
+                        <div>• <strong>65–80m:</strong> Run on Emulator, refine spacing & alignment</div>
+                        <div>• <strong>80–90m:</strong> Capture Emulator screenshot & package submission</div>
+                    </div>
+                </div>
+
+                <!-- Activity 3: Submission Verification -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Mandatory Pre-Submission Audit
+                            </span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Activity 3: Submission Verification</h3>
+                        </div>
+                        <span id="submission-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                            0 / 9 Verified
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500">Students must verify all 9 items below before submitting their project and screenshot.</p>
+
+                    <div class="overflow-hidden rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                                    <th class="py-2.5 px-4 font-bold border-b border-slate-200">Submission Requirement</th>
+                                    <th class="py-2.5 px-4 font-bold border-b border-slate-200 text-center w-28">Completed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="submission-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Optional Screenshot Preview Uploader -->
+                    <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">Verify Emulator Screenshot Evidence (Optional Local Preview)</div>
+                            <div class="text-[11px] text-slate-500">Attach your captured PNG/JPG screenshot to inspect legibility before LMS upload.</div>
+                        </div>
+                        <label class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer text-center shrink-0">
+                            Select Image
+                            <input type="file" accept="image/*" onchange="previewEvidence(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div id="evidence-preview-box" class="hidden p-3 rounded-2xl bg-slate-900 text-center">
+                        <img id="evidence-img" alt="Emulator Screenshot Preview" class="max-h-64 mx-auto rounded-xl border border-slate-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 4: Reflection -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                            Post-Assessment Reflection
+                        </span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1">Activity 4: Reflection</h3>
+                        <p class="text-xs text-slate-500">After completing the assessment, record your reflection below.</p>
+                    </div>
+                    <button onclick="copyReflectionSummary()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition self-start sm:self-auto">
+                        Copy Reflection Summary
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">1. Which part of the XML code was easiest?</label>
+                        <textarea id="ref-q1" rows="3" placeholder="e.g., Creating TextView and setting textSize..." class="w-full p-3 rounded-2xl text-xs border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">2. Which part was most difficult?</label>
+                        <textarea id="ref-q2" rows="3" placeholder="e.g., Aligning the REGISTER and CLEAR buttons..." class="w-full p-3 rounded-2xl text-xs border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">3. What error did you encounter?</label>
+                        <textarea id="ref-q3" rows="3" placeholder="e.g., Missing closing tag or layout_width attribute..." class="w-full p-3 rounded-2xl text-xs border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">4. How did you identify the error?</label>
+                        <textarea id="ref-q4" rows="3" placeholder="e.g., Checked red underlines in Android Studio XML editor & Build Output..." class="w-full p-3 rounded-2xl text-xs border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+                    <div class="space-y-1.5 md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700">5. What would you improve in your next application?</label>
+                        <textarea id="ref-q5" rows="3" placeholder="e.g., Add inputType attributes, better padding/margins, and string resources..." class="w-full p-3 rounded-2xl text-xs border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>DFP40453 Mobile Application Development • Session 10 (Practical Work 1)</div>
+            <div class="font-medium text-slate-600">@2026 - Pn Farihan Elyana binti Zahari, JTMK PTSS</div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. TAB NAVIGATION & TOAST HELPERS
+        // ==========================================
+        function switchTab(tabId) {
+            const sections = ['part1', 'lab', 'part2', 'part3'];
+            sections.forEach(sec => {
+                const sectionEl = document.getElementById('section-' + sec);
+                const tabEl = document.getElementById('tab-' + sec);
+                if (sec === tabId) {
+                    sectionEl.classList.remove('hidden');
+                    tabEl.classList.add('active');
+                } else {
+                    sectionEl.classList.add('hidden');
+                    tabEl.classList.remove('active');
+                }
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function copyTextFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ==========================================
+        // 2. RUBRIC CALCULATOR
+        // ==========================================
+        function updateRubricScore() {
+            const checks = document.querySelectorAll('.rubric-check');
+            let total = 0;
+            checks.forEach(cb => {
+                if (cb.checked) {
+                    total += parseInt(cb.getAttribute('data-marks'), 10);
+                }
+            });
+            document.getElementById('rubric-total').textContent = total;
+            document.getElementById('rubric-table-total').textContent = total + ' / 20';
+        }
+
+        // ==========================================
+        // 3. XML PRESETS & LIVE EMULATOR PARSER
+        // ==========================================
+        const xmlPresets = {
+            starter: `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT PROFILE REGISTRATION"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Add Student Name, Student ID, Programme, Semester EditText fields -->
+
+    <!-- Add REGISTER and CLEAR Buttons -->
+
+</LinearLayout>`,
+
+            linear: `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT PROFILE REGISTRATION"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="18dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student Name"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ahmad"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student ID"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etStudentId"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="01DIT25F1001"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Programme"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etProgramme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Diploma in Information Technology"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Semester"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/etSemester"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="1"
+        android:inputType="number"
+        android:layout_marginBottom="18dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="REGISTER"
+            android:layout_marginEnd="6dp" />
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CLEAR"
+            android:layout_marginStart="6dp" />
+    </LinearLayout>
+
+</LinearLayout>`,
+
+            table: `<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:stretchColumns="1"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT PROFILE REGISTRATION"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <TableRow android:layout_marginBottom="8dp">
+        <TextView android:text="Student Name:" android:textStyle="bold" android:paddingEnd="8dp" />
+        <EditText android:id="@+id/etName" android:hint="Ahmad" />
+    </TableRow>
+
+    <TableRow android:layout_marginBottom="8dp">
+        <TextView android:text="Student ID:" android:textStyle="bold" android:paddingEnd="8dp" />
+        <EditText android:id="@+id/etStudentId" android:hint="01DIT25F1001" />
+    </TableRow>
+
+    <TableRow android:layout_marginBottom="8dp">
+        <TextView android:text="Programme:" android:textStyle="bold" android:paddingEnd="8dp" />
+        <EditText android:id="@+id/etProgramme" android:hint="Diploma in Information Technology" />
+    </TableRow>
+
+    <TableRow android:layout_marginBottom="16dp">
+        <TextView android:text="Semester:" android:textStyle="bold" android:paddingEnd="8dp" />
+        <EditText android:id="@+id/etSemester" android:hint="1" />
+    </TableRow>
+
+    <TableRow>
+        <Button android:id="@+id/btnRegister" android:text="REGISTER" android:layout_marginEnd="6dp" />
+        <Button android:id="@+id/btnClear" android:text="CLEAR" />
+    </TableRow>
+
+</TableLayout>`
+        };
+
+        function loadXmlPreset(key) {
+            const editor = document.getElementById('xml-editor');
+            editor.value = xmlPresets[key];
+            renderXmlEmulator();
+        }
+
+        function copyXmlSandbox() {
+            const code = document.getElementById('xml-editor').value;
+            copyTextFallback(code);
+        }
+
+        function getAndroidAttr(node, attrName) {
+            return node.getAttribute('android:' + attrName) || node.getAttribute(attrName) || '';
+        }
+
+        function renderXmlEmulator() {
+            const xmlText = document.getElementById('xml-editor').value;
+            const viewport = document.getElementById('emulator-viewport');
+            const errorMsg = document.getElementById('xml-error-msg');
+            const auditContainer = document.getElementById('xml-audit-badges');
+
+            // Audit required IDs & title
+            const checks = [
+                { label: 'Root @+id/main', pass: /@(\+)?id\/main\b/.test(xmlText) },
+                { label: 'tvTitle', pass: /@(\+)?id\/tvTitle\b/.test(xmlText) },
+                { label: 'etName', pass: /@(\+)?id\/etName\b/.test(xmlText) },
+                { label: 'etStudentId', pass: /@(\+)?id\/etStudentId\b/.test(xmlText) },
+                { label: 'etProgramme', pass: /@(\+)?id\/etProgramme\b/.test(xmlText) },
+                { label: 'etSemester', pass: /@(\+)?id\/etSemester\b/.test(xmlText) },
+                { label: 'btnRegister', pass: /@(\+)?id\/btnRegister\b/.test(xmlText) },
+                { label: 'btnClear', pass: /@(\+)?id\/btnClear\b/.test(xmlText) }
+            ];
+
+            auditContainer.innerHTML = checks.map(c => `
+                <span class="px-2.5 py-1 rounded-full font-mono font-semibold border ${c.pass ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-400 border-slate-200'}">
+                    ${c.pass ? '✓' : '○'} ${c.label}
+                </span>
+            `).join('');
+
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xmlText, 'text/xml');
+                const parserError = doc.querySelector('parsererror');
+                if (parserError) {
+                    throw new Error('XML Syntax Error: Check opening/closing tags and attribute quotes.');
+                }
+
+                errorMsg.classList.add('hidden');
+                viewport.innerHTML = '';
+                const root = doc.documentElement;
+                viewport.appendChild(buildSimulatedNode(root));
+            } catch (err) {
+                errorMsg.textContent = err.message;
+                errorMsg.classList.remove('hidden');
+                viewport.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                        <strong>Build Output Error:</strong><br>${err.message}
+                    </div>
+                `;
+            }
+        }
+
+        function buildSimulatedNode(xmlNode) {
+            const tag = xmlNode.tagName;
+            const orientation = getAndroidAttr(xmlNode, 'orientation');
+            const text = getAndroidAttr(xmlNode, 'text');
+            const hint = getAndroidAttr(xmlNode, 'hint');
+            const gravity = getAndroidAttr(xmlNode, 'gravity');
+            const textStyle = getAndroidAttr(xmlNode, 'textStyle');
+            const id = getAndroidAttr(xmlNode, 'id').replace('@+id/', '').replace('@id/', '');
+
+            if (tag === 'LinearLayout' || tag === 'RelativeLayout' || tag === 'FrameLayout' || tag === 'GridLayout') {
+                const div = document.createElement('div');
+                div.className = orientation === 'horizontal'
+                    ? 'flex flex-row gap-2 items-center w-full'
+                    : 'flex flex-col gap-1.5 w-full';
+                Array.from(xmlNode.children).forEach(child => {
+                    div.appendChild(buildSimulatedNode(child));
+                });
+                return div;
+            }
+
+            if (tag === 'TableLayout') {
+                const table = document.createElement('div');
+                table.className = 'flex flex-col gap-2 w-full';
+                Array.from(xmlNode.children).forEach(child => {
+                    table.appendChild(buildSimulatedNode(child));
+                });
+                return table;
+            }
+
+            if (tag === 'TableRow') {
+                const row = document.createElement('div');
+                row.className = 'grid grid-cols-2 gap-2 items-center w-full';
+                Array.from(xmlNode.children).forEach(child => {
+                    row.appendChild(buildSimulatedNode(child));
+                });
+                return row;
+            }
+
+            if (tag === 'TextView') {
+                const tv = document.createElement('div');
+                tv.textContent = text || 'TextView';
+                tv.title = id ? 'ID: ' + id : 'TextView';
+                tv.className = 'text-slate-800 text-xs leading-snug ' +
+                    (textStyle.includes('bold') ? 'font-bold ' : 'font-medium ') +
+                    (gravity.includes('center') ? 'text-center text-sm py-1 text-emerald-900 border-b border-slate-200 mb-1' : '');
+                return tv;
+            }
+
+            if (tag === 'EditText') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.placeholder = hint || text || (id ? id : 'Enter value');
+                input.title = id ? 'ID: ' + id : 'EditText';
+                input.className = 'w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:outline-none mb-1';
+                return input;
+            }
+
+            if (tag === 'Button') {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = text || 'BUTTON';
+                btn.title = id ? 'ID: ' + id : 'Button';
+                const isClear = (text + id).toLowerCase().includes('clear');
+                btn.className = isClear
+                    ? 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 transition shadow-sm'
+                    : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm';
+                btn.onclick = () => showToast(`Clicked ${btn.textContent} (${id || 'Button'}) — No Java listener required`);
+                return btn;
+            }
+
+            const fallback = document.createElement('div');
+            Array.from(xmlNode.children).forEach(child => {
+                fallback.appendChild(buildSimulatedNode(child));
+            });
+            return fallback;
+        }
+
+        // ==========================================
+        // 4. CODE PATTERN BANK (P01 – P16)
+        // ==========================================
+        const patternsData = [
+            { id: 'P01', title: 'MainActivity class structure', desc: 'Entry Java class extending AppCompatActivity.', code: 'public class MainActivity extends AppCompatActivity {\n    // Lifecycle methods\n}' },
+            { id: 'P02', title: 'onCreate()', desc: 'First lifecycle callback invoked when Activity starts.', code: '@Override\nprotected void onCreate(Bundle savedInstanceState) {\n    super.onCreate(savedInstanceState);\n}' },
+            { id: 'P03', title: 'EdgeToEdge.enable(this)', desc: 'Enables modern edge-to-edge system bar rendering.', code: 'EdgeToEdge.enable(this);' },
+            { id: 'P04', title: 'setContentView()', desc: 'Links Java Activity to its XML layout resource.', code: 'setContentView(R.layout.activity_main);' },
+            { id: 'P05', title: 'Root XML ID main', desc: 'Required root layout ID referenced by R.id.main.', code: 'android:id="@+id/main"' },
+            { id: 'P06', title: 'LinearLayout', desc: 'Arranges child views sequentially (vertical or horizontal).', code: '<LinearLayout\n    android:layout_width="match_parent"\n    android:layout_height="wrap_content"\n    android:orientation="vertical" />' },
+            { id: 'P07', title: 'FrameLayout', desc: 'Stacks child views on top of each other in a single frame.', code: '<FrameLayout\n    android:layout_width="match_parent"\n    android:layout_height="wrap_content" />' },
+            { id: 'P08', title: 'TableLayout and TableRow', desc: 'Organizes form labels and inputs into aligned rows and columns.', code: '<TableLayout android:stretchColumns="1">\n    <TableRow>\n        <TextView android:text="Label" />\n        <EditText android:hint="Input" />\n    </TableRow>\n</TableLayout>' },
+            { id: 'P09', title: 'RelativeLayout', desc: 'Positions views relative to parent or sibling IDs.', code: 'android:layout_below="@id/tvTitle"\nandroid:layout_toEndOf="@id/btnRegister"' },
+            { id: 'P10', title: 'GridLayout', desc: 'Places child views in a rectangular grid with columnCount/rowCount.', code: '<GridLayout\n    android:columnCount="2"\n    android:rowCount="5" />' },
+            { id: 'P11', title: 'TextView', desc: 'Displays static text labels and titles on screen.', code: '<TextView\n    android:id="@+id/tvTitle"\n    android:layout_width="wrap_content"\n    android:layout_height="wrap_content"\n    android:text="STUDENT PROFILE REGISTRATION" />' },
+            { id: 'P12', title: 'EditText', desc: 'Provides an editable text input box with placeholder hint.', code: '<EditText\n    android:id="@+id/etName"\n    android:layout_width="match_parent"\n    android:layout_height="wrap_content"\n    android:hint="Enter Student Name" />' },
+            { id: 'P13', title: 'Button', desc: 'Clickable UI action button (REGISTER / CLEAR).', code: '<Button\n    android:id="@+id/btnRegister"\n    android:layout_width="wrap_content"\n    android:layout_height="wrap_content"\n    android:text="REGISTER" />' },
+            { id: 'P14', title: 'XML ID naming', desc: 'Prefix convention: tv (TextView), et (EditText), btn (Button).', code: 'android:id="@+id/etStudentId"' },
+            { id: 'P15', title: 'Emulator execution', desc: 'Select AVD device in toolbar and press Run (Shift+F10).', code: 'Run > Run \'app\' > Verify UI on Android Emulator' },
+            { id: 'P16', title: 'XML debugging', desc: 'Inspect red syntax markers, Build Output, and Logcat.', code: 'Check: missing />, unclosed tags, or duplicate @+id names' }
+        ];
+
+        function renderPatterns(filter = '') {
+            const grid = document.getElementById('pattern-grid');
+            const query = filter.toLowerCase().trim();
+            const filtered = patternsData.filter(p =>
+                p.id.toLowerCase().includes(query) ||
+                p.title.toLowerCase().includes(query) ||
+                p.desc.toLowerCase().includes(query)
+            );
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 text-emerald-400 font-mono">${p.id}</span>
+                            <button onclick="copyPatternCode('${p.id}')" class="text-[11px] font-semibold text-slate-500 hover:text-emerald-700">Copy</button>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-900">${p.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1 mb-3">${p.desc}</p>
+                    </div>
+                    <pre class="p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-[11px] overflow-x-auto leading-relaxed">${escapeHtml(p.code)}</pre>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function filterPatterns() {
+            const val = document.getElementById('pattern-search').value;
+            renderPatterns(val);
+        }
+
+        function copyPatternCode(id) {
+            const item = patternsData.find(p => p.id === id);
+            if (item) copyTextFallback(item.code);
+        }
+
+        // ==========================================
+        // 5. WORKBOOK ACTIVITIES (1, 2, 3, 4)
+        // ==========================================
+        const recallQuestions = [
+            {
+                q: '1. What is the purpose of setContentView()?',
+                a: 'It inflates and binds the XML layout resource (e.g., R.layout.activity_main) to the Java Activity screen.'
+            },
+            {
+                q: '2. What is the purpose of android:id?',
+                a: 'It assigns a unique identifier to a View so it can be referenced in XML positioning or Java code (via findViewById).'
+            },
+            {
+                q: '3. Which layout is suitable for a vertical form?',
+                a: 'LinearLayout with android:orientation="vertical" (or TableLayout for aligned label-input rows).'
+            },
+            {
+                q: '4. What is the purpose of wrap_content?',
+                a: 'It instructs the View to size itself just large enough to fit its internal content (text or child views).'
+            },
+            {
+                q: '5. What is the difference between TextView and EditText?',
+                a: 'TextView displays read-only static text to the user, whereas EditText allows the user to type and edit text input.'
+            },
+            {
+                q: '6. What is the purpose of @+id/main?',
+                a: 'It creates the root container ID "main" so MainActivity.java (findViewById(R.id.main)) can apply window/system bar insets properly.'
+            }
+        ];
+
+        let allRecallShown = false;
+
+        function renderRecallQuestions() {
+            const container = document.getElementById('recall-questions-container');
+            container.innerHTML = recallQuestions.map((item, idx) => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <label class="text-sm font-bold text-slate-900">${item.q}</label>
+                        <button onclick="toggleSingleRecall(${idx})" class="text-[11px] font-bold text-emerald-700 hover:underline shrink-0">
+                            Show/Hide
+                        </button>
+                    </div>
+                    <textarea rows="2" placeholder="Write your recall answer here..." class="recall-input w-full p-2.5 rounded-xl text-xs border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <div id="recall-ans-${idx}" class="recall-answer hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                        <strong>Model Answer:</strong> ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSingleRecall(idx) {
+            const el = document.getElementById('recall-ans-' + idx);
+            el.classList.toggle('hidden');
+        }
+
+        function toggleAllRecallAnswers() {
+            allRecallShown = !allRecallShown;
+            const answers = document.querySelectorAll('.recall-answer');
+            answers.forEach(el => {
+                if (allRecallShown) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            document.getElementById('btn-toggle-recall').textContent = allRecallShown
+                ? 'Hide All Model Answers'
+                : 'Reveal All Model Answers';
+        }
+
+        // Activity 2 Timer (90 Minutes)
+        let timerSeconds = 90 * 60;
+        let timerInterval = null;
+
+        function formatTimer(secs) {
+            const m = Math.floor(secs / 60).toString().padStart(2, '0');
+            const s = (secs % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    document.getElementById('timer-display').textContent = formatTimer(timerSeconds);
+                } else {
+                    pauseTimer();
+                    showToast('90-Minute Assessment Time Completed!');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 90 * 60;
+            document.getElementById('timer-display').textContent = formatTimer(timerSeconds);
+        }
+
+        // Activity 3 Submission Checklist
+        const submissionItems = [
+            'Android project created',
+            'MainActivity.java available',
+            'activity_main.xml completed',
+            'Required components included',
+            'Appropriate IDs assigned',
+            'Root ID matches R.id.main',
+            'Application runs on Emulator',
+            'Screenshot captured',
+            'Project submitted'
+        ];
+
+        function renderSubmissionChecklist() {
+            const tbody = document.getElementById('submission-tbody');
+            tbody.innerHTML = submissionItems.map((item, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 text-slate-700 font-medium">${idx + 1}. ${item}</td>
+                    <td class="py-2.5 px-4 text-center">
+                        <input type="checkbox" onchange="updateSubmissionCount()" class="sub-check w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateSubmissionCount() {
+            const checks = document.querySelectorAll('.sub-check');
+            const checked = Array.from(checks).filter(c => c.checked).length;
+            const badge = document.getElementById('submission-status-badge');
+            badge.textContent = `${checked} / ${submissionItems.length} Verified`;
+            if (checked === submissionItems.length) {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
+            } else {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
+            }
+        }
+
+        function previewEvidence(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('evidence-img').src = e.target.result;
+                document.getElementById('evidence-preview-box').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Activity 4 Reflection Copy
+        function copyReflectionSummary() {
+            const q1 = document.getElementById('ref-q1').value.trim() || '-';
+            const q2 = document.getElementById('ref-q2').value.trim() || '-';
+            const q3 = document.getElementById('ref-q3').value.trim() || '-';
+            const q4 = document.getElementById('ref-q4').value.trim() || '-';
+            const q5 = document.getElementById('ref-q5').value.trim() || '-';
+
+            const summary = `SESSION 10 — ACTIVITY 4: REFLECTION\n` +
+                `1. Easiest part of XML code: ${q1}\n` +
+                `2. Most difficult part: ${q2}\n` +
+                `3. Error encountered: ${q3}\n` +
+                `4. How error was identified: ${q4}\n` +
+                `5. Improvement for next app: ${q5}`;
+
+            copyTextFallback(summary);
+        }
+
+        // ==========================================
+        // 6. GLOBAL RESET HUB & INITIALIZATION
+        // ==========================================
+        function resetHub() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.querySelectorAll('textarea').forEach(ta => {
+                if (ta.id !== 'xml-editor') ta.value = '';
+            });
+            updateRubricScore();
+            updateSubmissionCount();
+            resetTimer();
+            loadXmlPreset('linear');
+            document.getElementById('evidence-preview-box').classList.add('hidden');
+            allRecallShown = false;
+            renderRecallQuestions();
+            document.getElementById('btn-toggle-recall').textContent = 'Reveal All Model Answers';
+            switchTab('part1');
+            showToast('Learning Hub has been reset!');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadXmlPreset('linear');
+            renderPatterns();
+            renderRecallQuestions();
+            renderSubmissionChecklist();
+        });
+    </script>
+</body>
+</html>
