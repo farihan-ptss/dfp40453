@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 15 Learning Hub — Options Menu & PopupMenu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Smooth popup & toast animations */
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-menu-in {
+            animation: fadeSlideDown 0.16s ease-out forwards;
+        }
+        @keyframes toastPop {
+            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); }
+            15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, 6px) scale(0.95); }
+        }
+        .animate-toast {
+            animation: toastPop 2.4s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
+                    <i class="fa-brands fa-android text-sm"></i>
+                    <span>DFP40453 · Mobile Application Development</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+                    Session 15: Options Menu &amp; PopupMenu
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400">Menus &amp; Activity Navigation — Interactive Learning Hub</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchTab('part1')" id="btn-tab-part1" class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow">
+                    <i class="fa-solid fa-chalkboard-user mr-1.5"></i>Part 1: Plan &amp; Lab
+                </button>
+                <button onclick="switchTab('part2')" id="btn-tab-part2" class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <i class="fa-solid fa-code mr-1.5"></i>Part 2: P76–P79
+                </button>
+                <button onclick="switchTab('part3')" id="btn-tab-part3" class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <i class="fa-solid fa-book-open mr-1.5"></i>Part 3: Workbook
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+        <!-- ========================================= -->
+        <!-- PART 1: TEACHING PLAN & LIVE SIMULATOR    -->
+        <!-- ========================================= -->
+        <section id="tab-part1" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left Column: Teaching Plan & Topics -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Learning Outcomes Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Learning Outcomes</h2>
+                                    <p class="text-xs text-slate-500">Tick each outcome as you master it</p>
+                                </div>
+                            </div>
+                            <span id="lo-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 / 4</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-0.5 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCounter()">
+                                <span class="text-sm text-slate-700 font-medium">Explain the purpose of Android menus.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-0.5 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCounter()">
+                                <span class="text-sm text-slate-700 font-medium">Create an Options Menu.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-0.5 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCounter()">
+                                <span class="text-sm text-slate-700 font-medium">Create a PopupMenu.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-0.5 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCounter()">
+                                <span class="text-sm text-slate-700 font-medium">Handle menu item selection.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Topics Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-900">Core Topics</h2>
+                                <p class="text-xs text-slate-500">Key concepts covered in Session 15</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-bold text-blue-700 uppercase tracking-wide mb-1">01 · Options Menu</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Primary menu in the App Bar (<i class="fa-solid fa-ellipsis-vertical"></i>) for global app actions like Profile, Settings, and Exit.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-1">02 · PopupMenu</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">A modal menu anchored to a specific View (e.g., Button) for contextual actions like Edit, Delete, and Share.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-bold text-purple-700 uppercase tracking-wide mb-1">03 · Menu XML</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Defines menu items cleanly in <code class="text-[11px] bg-slate-200 px-1 rounded">res/menu/main_menu.xml</code> using <code class="text-[11px] bg-slate-200 px-1 rounded">&lt;item&gt;</code> tags.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-bold text-amber-700 uppercase tracking-wide mb-1">04 · Menu Event Handling</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Responds to clicks using <code class="text-[11px] bg-slate-200 px-1 rounded">onOptionsItemSelected()</code> or <code class="text-[11px] bg-slate-200 px-1 rounded">setOnMenuItemClickListener()</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Execution Log -->
+                    <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 shadow-sm p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-emerald-400">
+                                <i class="fa-solid fa-terminal"></i>
+                                <span>Live Java Callback Log</span>
+                            </div>
+                            <button onclick="clearEventLog()" class="text-[11px] text-slate-400 hover:text-white transition">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Clear
+                            </button>
+                        </div>
+                        <div id="event-log" class="font-mono text-xs space-y-1.5 max-h-40 overflow-y-auto text-slate-300">
+                            <div class="text-slate-500">// Click the 3-dot icon (⋮) or "Open PopupMenu" button on the phone simulator to see Java callbacks executed.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Android Emulator -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div class="w-full max-w-sm bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900">Android Menu Simulator</h2>
+                                <p class="text-xs text-slate-500">Test Options Menu (P76–P78) &amp; PopupMenu (P79)</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live
+                            </span>
+                        </div>
+
+                        <!-- Phone Frame -->
+                        <div class="relative mx-auto w-full bg-slate-900 rounded-[2.2rem] p-3 shadow-xl border-4 border-slate-800">
+                            <!-- Speaker Notch -->
+                            <div class="w-24 h-4 bg-slate-800 rounded-full mx-auto mb-2 flex items-center justify-center">
+                                <div class="w-8 h-1 bg-slate-600 rounded-full"></div>
+                            </div>
+
+                            <!-- Screen Area -->
+                            <div id="phone-screen" class="relative bg-slate-100 rounded-[1.5rem] overflow-hidden h-[460px] flex flex-col select-none">
+                                <!-- Status Bar -->
+                                <div class="bg-indigo-700 text-white px-4 py-1.5 flex items-center justify-between text-[11px] font-medium">
+                                    <span>9:41</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wifi text-[10px]"></i>
+                                        <i class="fa-solid fa-signal text-[10px]"></i>
+                                        <i class="fa-solid fa-battery-full text-[11px]"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Action Bar (with Options Menu) -->
+                                <div class="bg-indigo-600 text-white px-4 py-3 flex items-center justify-between shadow-md relative z-20">
+                                    <div class="font-semibold text-sm tracking-tight">MyMenuApp</div>
+                                    <button id="btn-options-menu" onclick="toggleOptionsMenu(event)" class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-white/25 flex items-center justify-center transition" title="Options Menu">
+                                        <i class="fa-solid fa-ellipsis-vertical text-base"></i>
+                                    </button>
+
+                                    <!-- Options Menu Dropdown -->
+                                    <div id="options-menu-dropdown" class="hidden absolute right-2 top-11 w-44 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 py-1.5 z-30 animate-menu-in">
+                                        <button onclick="selectOptionsItem('menuProfile', 'Profile')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 transition">
+                                            <i class="fa-regular fa-user text-slate-400 w-4"></i> Profile
+                                        </button>
+                                        <button onclick="selectOptionsItem('menuSettings', 'Settings')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 transition">
+                                            <i class="fa-solid fa-gear text-slate-400 w-4"></i> Settings
+                                        </button>
+                                        <div class="my-1 border-t border-slate-100"></div>
+                                        <button onclick="selectOptionsItem('menuExit', 'Exit')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-rose-50 hover:text-rose-700 flex items-center gap-2.5 transition">
+                                            <i class="fa-solid fa-right-from-bracket text-slate-400 w-4"></i> Exit
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Phone Content Body -->
+                                <div class="flex-1 p-5 flex flex-col items-center justify-center text-center relative" id="phone-body">
+                                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3 shadow-sm">
+                                        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                                    </div>
+                                    <h3 class="text-sm font-bold text-slate-800 mb-1">Options &amp; PopupMenu Demo</h3>
+                                    <p class="text-xs text-slate-500 mb-6 px-3">
+                                        Tap the <strong>⋮</strong> icon above for the Options Menu, or tap the button below for the PopupMenu.
+                                    </p>
+
+                                    <!-- Anchored Button for PopupMenu -->
+                                    <div class="relative inline-block">
+                                        <button id="btn-popup-trigger" onclick="togglePopupMenu(event)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold shadow-md transition flex items-center gap-2">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                            <span>Open PopupMenu</span>
+                                        </button>
+
+                                        <!-- PopupMenu Dropdown -->
+                                        <div id="popup-menu-dropdown" class="hidden absolute left-1/2 -translate-x-1/2 top-12 w-40 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 py-1.5 z-30 animate-menu-in text-left">
+                                            <button onclick="selectPopupItem('Edit')" class="w-full px-4 py-2 text-sm hover:bg-emerald-50 hover:text-emerald-700 flex items-center gap-2.5 transition">
+                                                <i class="fa-regular fa-pen-to-square text-slate-400 w-4"></i> Edit
+                                            </button>
+                                            <button onclick="selectPopupItem('Delete')" class="w-full px-4 py-2 text-sm hover:bg-rose-50 hover:text-rose-700 flex items-center gap-2.5 transition">
+                                                <i class="fa-regular fa-trash-can text-slate-400 w-4"></i> Delete
+                                            </button>
+                                            <button onclick="selectPopupItem('Share')" class="w-full px-4 py-2 text-sm hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5 transition">
+                                                <i class="fa-solid fa-share-nodes text-slate-400 w-4"></i> Share
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Simulated Exit Overlay -->
+                                    <div id="exit-overlay" class="hidden absolute inset-0 bg-slate-900/95 text-white flex flex-col items-center justify-center p-6 z-40">
+                                        <i class="fa-solid fa-power-off text-3xl text-rose-400 mb-3"></i>
+                                        <p class="text-sm font-bold mb-1">finish() called!</p>
+                                        <p class="text-xs text-slate-400 mb-5">The Activity was closed by <code>R.id.menuExit</code>.</p>
+                                        <button onclick="restartApp()" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 transition">
+                                            <i class="fa-solid fa-rotate-right mr-1.5"></i>Relaunch App
+                                        </button>
+                                    </div>
+
+                                    <!-- Toast Container -->
+                                    <div id="toast-container" class="pointer-events-none fixed sm:absolute bottom-5 left-1/2 -translate-x-1/2 z-50 w-max"></div>
+                                </div>
+
+                                <!-- Android Navigation Bar -->
+                                <div class="bg-slate-900 text-slate-400 px-8 py-2.5 flex items-center justify-around text-xs">
+                                    <i class="fa-solid fa-caret-left text-base"></i>
+                                    <i class="fa-regular fa-circle text-sm"></i>
+                                    <i class="fa-regular fa-square text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PART 2: CODE PATTERN BANK (P76 - P79)     -->
+        <!-- ========================================= -->
+        <section id="tab-part2" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Code Pattern Bank (P76–P79)</h2>
+                    <p class="text-sm text-slate-500">Copy and reference these standard Android Studio menu patterns.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- P76 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2 py-0.5 rounded">XML · res/menu/main_menu.xml</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">P76 — Options Menu XML</h3>
+                        </div>
+                        <button onclick="copyCode('code-p76', this)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy XML
+                        </button>
+                    </div>
+                    <pre class="p-5 bg-slate-950 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed"><code id="code-p76">&lt;menu xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+
+    &lt;item
+        android:id="@+id/menuProfile"
+        android:title="Profile" /&gt;
+
+    &lt;item
+        android:id="@+id/menuSettings"
+        android:title="Settings" /&gt;
+
+    &lt;item
+        android:id="@+id/menuExit"
+        android:title="Exit" /&gt;
+
+&lt;/menu&gt;</code></pre>
+                </div>
+
+                <!-- P77 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded">Java · MainActivity.java</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">P77 — Inflate Menu</h3>
+                        </div>
+                        <button onclick="copyCode('code-p77', this)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy Java
+                        </button>
+                    </div>
+                    <pre class="p-5 bg-slate-950 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed"><code id="code-p77">@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    getMenuInflater().inflate(R.menu.main_menu, menu);
+    return true;
+}</code></pre>
+                </div>
+
+                <!-- P78 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Java · MainActivity.java</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">P78 — Handle Options Menu</h3>
+                        </div>
+                        <button onclick="copyCode('code-p78', this)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy Java
+                        </button>
+                    </div>
+                    <pre class="p-5 bg-slate-950 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed"><code id="code-p78">@Override
+public boolean onOptionsItemSelected(MenuItem item) {
+    int id = item.getItemId();
+
+    if (id == R.id.menuProfile) {
+        Toast.makeText(this, "Profile", Toast.LENGTH_SHORT).show();
+        return true;
+    }
+
+    if (id == R.id.menuSettings) {
+        Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
+        return true;
+    }
+
+    if (id == R.id.menuExit) {
+        finish();
+        return true;
+    }
+
+    return super.onOptionsItemSelected(item);
+}</code></pre>
+                </div>
+
+                <!-- P79 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Java · MainActivity.java</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">P79 — PopupMenu</h3>
+                        </div>
+                        <button onclick="copyCode('code-p79', this)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy Java
+                        </button>
+                    </div>
+                    <pre class="p-5 bg-slate-950 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed"><code id="code-p79">Button btnMenu = findViewById(R.id.btnMenu);
+btnMenu.setOnClickListener(v -> {
+    PopupMenu popup = new PopupMenu(this, btnMenu);
+
+    popup.getMenu().add("Edit");
+    popup.getMenu().add("Delete");
+    popup.getMenu().add("Share");
+
+    popup.setOnMenuItemClickListener(item -> {
+        Toast.makeText(this, item.getTitle(), Toast.LENGTH_SHORT).show();
+        return true;
+    });
+
+    popup.show();
+});</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PART 3: WORKBOOK & ACTIVITIES (A - D)     -->
+        <!-- ========================================= -->
+        <section id="tab-part3" class="hidden space-y-6">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Code Recall Workbook &amp; Activities</h2>
+                <p class="text-sm text-slate-500">Complete Activities A–D and verify your Evidence of Learning.</p>
+            </div>
+
+            <!-- Activity A: Recall -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-slate-900 text-white text-sm font-bold flex items-center justify-center">A</span>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Activity A — Recall</h3>
+                            <p class="text-xs text-slate-500">Write your answers, then reveal the model answer to self-check.</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleAllAnswers()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
+                        <i class="fa-regular fa-eye mr-1"></i>Toggle All Answers
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">1. What is an Options Menu?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="toggleAnswer('ans-1')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline">Show Model Answer</button>
+                        <p id="ans-1" class="hidden mt-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
+                            An Options Menu is the primary collection of menu items displayed in the App Bar / Action Bar for global actions relevant to the current Activity (e.g., Profile, Settings, Exit).
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">2. What is a PopupMenu?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="toggleAnswer('ans-2')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline">Show Model Answer</button>
+                        <p id="ans-2" class="hidden mt-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
+                            A PopupMenu is a modal dropdown menu anchored to a specific View (such as a Button), useful for offering contextual actions like Edit, Delete, or Share.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">3. Which method is used to inflate a menu?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="toggleAnswer('ans-3')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline">Show Model Answer</button>
+                        <p id="ans-3" class="hidden mt-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
+                            <code>onCreateOptionsMenu(Menu menu)</code> using <code>getMenuInflater().inflate(R.menu.main_menu, menu);</code>
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">4. Which method handles menu selection?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="toggleAnswer('ans-4')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline">Show Model Answer</button>
+                        <p id="ans-4" class="hidden mt-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
+                            <code>onOptionsItemSelected(MenuItem item)</code> for Options Menu, and <code>setOnMenuItemClickListener(...)</code> for PopupMenu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid for Activities B, C, D -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Activity B -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-blue-600 text-white text-sm font-bold flex items-center justify-center">B</span>
+                        <h3 class="text-base font-bold text-slate-900">Reconstruction</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3">Create an Options Menu containing:</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-blue-600"> Home</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-blue-600"> Profile</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-blue-600"> Settings</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-blue-600"> Exit</label>
+                    </div>
+                </div>
+
+                <!-- Activity C -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-white text-sm font-bold flex items-center justify-center">C</span>
+                        <h3 class="text-base font-bold text-slate-900">Modification</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3">Create a PopupMenu containing:</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"> Edit</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"> Delete</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"> View Details</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"> Display selected item using Toast</label>
+                    </div>
+                </div>
+
+                <!-- Activity D -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center">D</span>
+                        <h3 class="text-base font-bold text-slate-900">Independent Challenge</h3>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mb-2">Student Record Menu Application</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-emerald-600"> Options Menu with Home, Profile &amp; Exit</label>
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-emerald-600"> PopupMenu with Edit, Delete &amp; View</label>
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-emerald-600"> Display a Toast message for each selected item</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidence of Learning -->
+            <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-5 sm:p-6">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+                    <h3 class="text-base font-bold text-emerald-950">Evidence of Learning Checklist</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-emerald-900">
+                    <label class="flex items-center gap-2.5 bg-white/80 p-3 rounded-xl border border-emerald-200 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 accent-emerald-600">
+                        <span>Options Menu displayed</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 bg-white/80 p-3 rounded-xl border border-emerald-200 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 accent-emerald-600">
+                        <span>PopupMenu displayed</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 bg-white/80 p-3 rounded-xl border border-emerald-200 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 accent-emerald-600">
+                        <span>Correct response for each menu item</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-slate-500">
+            © 2026 Hub Pembelajaran Interaktif DFP40453 — Session 15: Options Menu &amp; PopupMenu
+        </div>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            const tabs = ['part1', 'part2', 'part3'];
+            tabs.forEach(t => {
+                const section = document.getElementById('tab-' + t);
+                const btn = document.getElementById('btn-tab-' + t);
+                if (t === tabId) {
+                    section.classList.remove('hidden');
+                    btn.className = 'tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow';
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-slate-300 hover:bg-slate-700';
+                }
+            });
+        }
+
+        // Learning Outcomes Counter
+        function updateLOCounter() {
+            const checks = document.querySelectorAll('.lo-check');
+            const done = Array.from(checks).filter(c => c.checked).length;
+            document.getElementById('lo-counter').textContent = `${done} / ${checks.length}`;
+        }
+
+        // Copy Code Helper (iFrame-safe)
+        function copyCode(elementId, buttonEl) {
+            const codeText = document.getElementById(elementId).innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const original = buttonEl.innerHTML;
+            buttonEl.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            setTimeout(() => {
+                buttonEl.innerHTML = original;
+            }, 1500);
+        }
+
+        // Toggle Answer in Activity A
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function toggleAllAnswers() {
+            const ids = ['ans-1', 'ans-2', 'ans-3', 'ans-4'];
+            const anyHidden = ids.some(id => document.getElementById(id).classList.contains('hidden'));
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (anyHidden) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        // Simulator Logic
+        function closeAllMenus() {
+            document.getElementById('options-menu-dropdown').classList.add('hidden');
+            document.getElementById('popup-menu-dropdown').classList.add('hidden');
+        }
+
+        function toggleOptionsMenu(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('options-menu-dropdown');
+            const wasHidden = menu.classList.contains('hidden');
+            closeAllMenus();
+            if (wasHidden) {
+                menu.classList.remove('hidden');
+                appendLog('onCreateOptionsMenu(menu) -> inflated R.menu.main_menu');
+            }
+        }
+
+        function togglePopupMenu(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('popup-menu-dropdown');
+            const wasHidden = menu.classList.contains('hidden');
+            closeAllMenus();
+            if (wasHidden) {
+                menu.classList.remove('hidden');
+                appendLog('popup.show() -> PopupMenu anchored to btnMenu');
+            }
+        }
+
+        function selectOptionsItem(idName, title) {
+            closeAllMenus();
+            if (idName === 'menuExit') {
+                appendLog('onOptionsItemSelected(R.id.menuExit) -> finish()');
+                document.getElementById('exit-overlay').classList.remove('hidden');
+            } else {
+                appendLog(`onOptionsItemSelected(R.id.${idName}) -> Toast.makeText("${title}")`);
+                showToast(title);
+            }
+        }
+
+        function selectPopupItem(title) {
+            closeAllMenus();
+            appendLog(`setOnMenuItemClickListener("${title}") -> Toast.makeText("${title}")`);
+            showToast(title);
+        }
+
+        function restartApp() {
+            document.getElementById('exit-overlay').classList.add('hidden');
+            appendLog('MainActivity launched');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            container.innerHTML = '';
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2 rounded-full bg-slate-800/95 text-white text-xs font-medium shadow-lg animate-toast';
+            toast.textContent = message;
+            container.appendChild(toast);
+        }
+
+        function appendLog(text) {
+            const log = document.getElementById('event-log');
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const line = document.createElement('div');
+            line.innerHTML = `<span class="text-slate-500">[${time}]</span> <span class="text-emerald-300">${text}</span>`;
+            log.appendChild(line);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function clearEventLog() {
+            document.getElementById('event-log').innerHTML = '<div class="text-slate-500">// Log cleared.</div>';
+        }
+
+        // Close menus when clicking anywhere else on the screen
+        document.addEventListener('click', () => {
+            closeAllMenus();
+        });
+    </script>
+</body>
+</html>

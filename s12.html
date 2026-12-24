@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFP40453 - Session 12: Fragments Learning Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        android: {
+                            green: '#3DDC84',
+                            dark: '#073042',
+                            blue: '#4285F4',
+                            bg: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar { height: 6px; width: 6px; }
+        pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        pre::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+        .tab-active {
+            background-color: #073042;
+            color: #3DDC84;
+            border-color: #3DDC84;
+        }
+        .fragment-fade {
+            animation: fadeSlideIn 0.28s ease-out forwards;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-android-dark text-white sticky top-0 z-40 shadow-lg border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-android-green/15 border border-android-green/40 flex items-center justify-center text-android-green text-2xl shrink-0">
+                        <i class="fa-brands fa-android"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-android-green/20 text-android-green border border-android-green/30">DFP40453</span>
+                            <span class="text-xs text-slate-300 font-medium">Mobile Application Development</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Session 12: Fragments</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+                    <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn tab-active px-4 py-2 rounded-xl text-sm font-semibold border border-slate-600 transition-all whitespace-nowrap flex items-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user"></i> Part 1: Plan & Simulator
+                    </button>
+                    <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-600 text-slate-300 hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2">
+                        <i class="fa-solid fa-code"></i> Part 2: Patterns (P63–P66)
+                    </button>
+                    <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-600 text-slate-300 hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i> Part 3: Workbook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Toast Notification Box (Replaces alert()) -->
+        <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+            <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-android-green/40 flex items-center gap-3 text-sm font-medium">
+                <i class="fa-solid fa-circle-check text-android-green text-lg"></i>
+                <span id="toast-message">Action completed!</span>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             TAB 1: PART 1 - TEACHING PLAN & LIVE SIMULATOR
+        ========================================================== -->
+        <section id="content-part1" class="tab-content space-y-8">
+            
+            <!-- Learning Outcomes & Topics Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Learning Outcomes Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i class="fa-solid fa-bullseye text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Learning Outcomes</h2>
+                            <p class="text-xs text-slate-500">Tick each outcome as you master it in Session 12</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-600">
+                            <span class="text-sm font-medium text-slate-700">Explain the purpose of a Fragment.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-600">
+                            <span class="text-sm font-medium text-slate-700">Create a Fragment class (<code class="font-mono text-xs bg-slate-200 px-1.5 py-0.5 rounded">extends Fragment</code>).</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-600">
+                            <span class="text-sm font-medium text-slate-700">Display a Fragment inside an Activity.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-600">
+                            <span class="text-sm font-medium text-slate-700">Replace one Fragment with another Fragment.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Topics Overview Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                            <i class="fa-solid fa-layer-group text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Session Topics</h2>
+                            <p class="text-xs text-slate-500">Core concepts covered in this module</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <span class="text-xs font-bold text-blue-600 uppercase">01</span>
+                            <h3 class="font-semibold text-sm text-slate-800 mt-0.5">Introduction to Fragment</h3>
+                            <p class="text-xs text-slate-500 mt-1">Reusable UI portions hosted inside an Activity.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <span class="text-xs font-bold text-blue-600 uppercase">02</span>
+                            <h3 class="font-semibold text-sm text-slate-800 mt-0.5">Fragment Lifecycle</h3>
+                            <p class="text-xs text-slate-500 mt-1">Basic overview from creation to destruction.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <span class="text-xs font-bold text-blue-600 uppercase">03</span>
+                            <h3 class="font-semibold text-sm text-slate-800 mt-0.5">Fragment Class</h3>
+                            <p class="text-xs text-slate-500 mt-1">Java class linked with an XML layout file.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <span class="text-xs font-bold text-blue-600 uppercase">04</span>
+                            <h3 class="font-semibold text-sm text-slate-800 mt-0.5">Fragment Container</h3>
+                            <p class="text-xs text-slate-500 mt-1"><code class="font-mono text-[11px]">FragmentContainerView</code> in Activity XML.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2">
+                            <span class="text-xs font-bold text-blue-600 uppercase">05</span>
+                            <h3 class="font-semibold text-sm text-slate-800 mt-0.5">Fragment Transaction</h3>
+                            <p class="text-xs text-slate-500 mt-1">Using <code class="font-mono text-[11px]">getSupportFragmentManager().beginTransaction().replace(...).commit()</code> to swap UI dynamically.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Fragment Simulator (Live Demo for Activity C & D) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button text-android-green"></i>
+                            Interactive Fragment Simulator
+                        </h2>
+                        <p class="text-xs text-slate-400">Simulate how <code class="font-mono text-android-green">FragmentContainerView</code> swaps Fragments inside <code class="font-mono">MainActivity</code>.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700 self-start sm:self-auto">
+                        AndroidX Fragment Support
+                    </span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Mock Android Phone -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-[300px] bg-slate-900 rounded-[2.5rem] p-3 shadow-2xl border-4 border-slate-700">
+                            <!-- Phone Speaker / Notch -->
+                            <div class="w-24 h-4 bg-slate-800 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <div class="w-8 h-1 bg-slate-600 rounded-full"></div>
+                            </div>
+                            <!-- Phone Screen -->
+                            <div class="bg-white rounded-[1.75rem] overflow-hidden flex flex-col h-[460px] shadow-inner">
+                                <!-- App Bar -->
+                                <div class="bg-android-dark text-white px-4 py-3 flex items-center justify-between">
+                                    <span class="text-sm font-bold tracking-wide">Student Info App</span>
+                                    <i class="fa-solid fa-ellipsis-vertical text-xs text-slate-300"></i>
+                                </div>
+
+                                <!-- FragmentContainerView Area -->
+                                <div class="flex-1 p-4 flex flex-col relative bg-slate-50 border-b border-slate-200">
+                                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2 block text-center border border-dashed border-slate-300 rounded py-0.5 bg-white">
+                                        FragmentContainerView (id: fragmentContainer)
+                                    </span>
+                                    <!-- Dynamic Fragment Content -->
+                                    <div id="sim-fragment-view" class="flex-1 flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-emerald-50 border border-emerald-200 fragment-fade">
+                                        <div class="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl mb-3 shadow-md">
+                                            <i class="fa-solid fa-house"></i>
+                                        </div>
+                                        <h3 class="text-xl font-extrabold text-emerald-900 tracking-wide">HOME FRAGMENT</h3>
+                                        <p class="text-xs text-emerald-700 mt-1">Loaded from <code class="font-mono bg-emerald-100 px-1 rounded">fragment_home.xml</code></p>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Action Buttons (Activity C & D) -->
+                                <div class="p-3 bg-white grid grid-cols-3 gap-2">
+                                    <button onclick="loadSimFragment('home')" id="sim-btn-home" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-android-dark text-android-green shadow-sm transition active:scale-95">
+                                        <i class="fa-solid fa-house block mb-1 text-sm"></i> HOME
+                                    </button>
+                                    <button onclick="loadSimFragment('profile')" id="sim-btn-profile" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition active:scale-95">
+                                        <i class="fa-solid fa-user block mb-1 text-sm"></i> PROFILE
+                                    </button>
+                                    <button onclick="loadSimFragment('about')" id="sim-btn-about" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition active:scale-95">
+                                        <i class="fa-solid fa-circle-info block mb-1 text-sm"></i> ABOUT
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Java Transaction Code & Log -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-700">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-brands fa-java text-orange-400 text-base"></i> Executed Fragment Transaction
+                                </span>
+                                <span id="sim-active-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">HomeFragment</span>
+                            </div>
+                            <pre class="font-mono text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed"><code id="sim-code-display">getSupportFragmentManager()
+    .beginTransaction()
+    .replace(R.id.fragmentContainer, new HomeFragment())
+    .commit();</code></pre>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                            <h3 class="text-sm font-bold text-slate-800 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-rotate text-blue-600"></i> Basic Fragment Lifecycle Sequence
+                            </h3>
+                            <p class="text-xs text-slate-500 mb-3">When a Fragment replaces another inside an Activity, it moves through these key stages:</p>
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-semibold">onAttach()</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-semibold">onCreate()</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 font-semibold">onCreateView()</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold">onResume()</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold">onPause()</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-semibold">onDestroyView()</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: PART 2 - CODE PATTERN BANK (P63 - P66)
+        ========================================================== -->
+        <section id="content-part2" class="tab-content hidden space-y-6">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 text-lg"></i>
+                <div class="text-sm text-amber-900">
+                    <span class="font-bold">Important Note:</span> Use <strong>AndroidX Fragment support</strong>. If Android Studio does not recognise <code class="font-mono text-xs bg-amber-100 px-1.5 py-0.5 rounded">Fragment</code> or <code class="font-mono text-xs bg-amber-100 px-1.5 py-0.5 rounded">FragmentContainerView</code>, check that the appropriate AndroidX Fragment dependency is available in your project.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- P63 – Fragment Container -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-mono">P63</span>
+                            <h3 class="font-bold text-slate-900 mt-1">Fragment Container</h3>
+                            <p class="text-xs text-slate-500">Add this to the Activity XML (<code class="font-mono">activity_main.xml</code>)</p>
+                        </div>
+                        <button onclick="copyCode('code-p63')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copy XML
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1">
+                        <pre id="code-p63" class="font-mono text-xs text-slate-100 overflow-x-auto leading-relaxed"><code>&lt;androidx.fragment.app.FragmentContainerView
+    android:id="@+id/fragmentContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/&gt;</code></pre>
+                    </div>
+                </div>
+
+                <!-- P64 – Create a Fragment Class -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-mono">P64</span>
+                            <h3 class="font-bold text-slate-900 mt-1">Create a Fragment Class</h3>
+                            <p class="text-xs text-slate-500"><code class="font-mono">HomeFragment.java</code> &amp; <code class="font-mono">fragment_home.xml</code></p>
+                        </div>
+                        <button onclick="copyCode('code-p64-java')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copy Java
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 space-y-3 flex-1">
+                        <div>
+                            <span class="text-[10px] font-mono text-orange-300 uppercase tracking-wider">HomeFragment.java</span>
+                            <pre id="code-p64-java" class="font-mono text-xs text-slate-100 overflow-x-auto leading-relaxed mt-1"><code>public class HomeFragment extends Fragment {
+
+    public HomeFragment() {
+        super(R.layout.fragment_home);
+    }
+}</code></pre>
+                        </div>
+                        <div class="pt-3 border-t border-slate-700">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-mono text-sky-300 uppercase tracking-wider">fragment_home.xml</span>
+                                <button onclick="copyCode('code-p64-xml')" class="text-[10px] font-mono text-slate-400 hover:text-white underline">Copy XML</button>
+                            </div>
+                            <pre id="code-p64-xml" class="font-mono text-xs text-slate-100 overflow-x-auto leading-relaxed"><code>&lt;TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:text="HOME FRAGMENT"
+    android:gravity="center"
+    android:textSize="24sp"/&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P65 – Display Fragment in Activity -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-mono">P65</span>
+                            <h3 class="font-bold text-slate-900 mt-1">Display Fragment in Activity</h3>
+                            <p class="text-xs text-slate-500">Show <code class="font-mono">HomeFragment</code> inside <code class="font-mono">fragmentContainer</code></p>
+                        </div>
+                        <button onclick="copyCode('code-p65')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copy Java
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1">
+                        <pre id="code-p65" class="font-mono text-xs text-slate-100 overflow-x-auto leading-relaxed"><code>getSupportFragmentManager()
+    .beginTransaction()
+    .replace(R.id.fragmentContainer, new HomeFragment())
+    .commit();</code></pre>
+                    </div>
+                </div>
+
+                <!-- P66 – Replace Fragment -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-mono">P66</span>
+                            <h3 class="font-bold text-slate-900 mt-1">Replace Fragment</h3>
+                            <p class="text-xs text-slate-500">Swap current Fragment with <code class="font-mono">ProfileFragment</code></p>
+                        </div>
+                        <button onclick="copyCode('code-p66')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copy Java
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1">
+                        <pre id="code-p66" class="font-mono text-xs text-slate-100 overflow-x-auto leading-relaxed"><code>getSupportFragmentManager()
+    .beginTransaction()
+    .replace(R.id.fragmentContainer, new ProfileFragment())
+    .commit();</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: PART 3 - CODE RECALL WORKBOOK & ACTIVITIES
+        ========================================================== -->
+        <section id="content-part3" class="tab-content hidden space-y-6">
+            
+            <!-- Activity A – Recall -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Activity A</span>
+                        <h2 class="text-lg font-bold text-slate-900 mt-1">Recall Questions</h2>
+                    </div>
+                    <span class="text-xs text-slate-500">Type your answer, then click "Check Model Answer"</span>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-sm text-slate-800 mb-2">1. What is a Fragment?</p>
+                        <input type="text" placeholder="Write your answer here..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="toggleAnswer('ans-1')" class="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                            <i class="fa-regular fa-eye"></i> Check Model Answer
+                        </button>
+                        <p id="ans-1" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            A Fragment is a reusable portion of an app's user interface (UI) with its own layout and lifecycle that is hosted inside an Activity.
+                        </p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-sm text-slate-800 mb-2">2. Can an Activity contain more than one Fragment?</p>
+                        <input type="text" placeholder="Write your answer here..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="toggleAnswer('ans-2')" class="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                            <i class="fa-regular fa-eye"></i> Check Model Answer
+                        </button>
+                        <p id="ans-2" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            Yes. A single Activity can host multiple Fragments simultaneously (e.g., on a tablet screen) or swap between multiple Fragments inside a container.
+                        </p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-sm text-slate-800 mb-2">3. What is the purpose of <code class="font-mono bg-slate-200 px-1 rounded">replace()</code>?</p>
+                        <input type="text" placeholder="Write your answer here..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="toggleAnswer('ans-3')" class="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                            <i class="fa-regular fa-eye"></i> Check Model Answer
+                        </button>
+                        <p id="ans-3" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            It removes any existing Fragment in the specified container (e.g., <code class="font-mono">R.id.fragmentContainer</code>) and adds the new Fragment in its place.
+                        </p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-sm text-slate-800 mb-2">4. What is the purpose of <code class="font-mono bg-slate-200 px-1 rounded">commit()</code>?</p>
+                        <input type="text" placeholder="Write your answer here..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="toggleAnswer('ans-4')" class="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                            <i class="fa-regular fa-eye"></i> Check Model Answer
+                        </button>
+                        <p id="ans-4" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            It schedules and executes the Fragment transaction. Without calling <code class="font-mono">commit()</code>, the Fragment change will not appear on the screen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities B, C, D & Evidence of Learning Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Activity B – Reconstruction -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">Activity B</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1 mb-3">Reconstruction</h2>
+                    <p class="text-sm text-slate-600 mb-3">Create the following Fragment classes and XML layouts inside your Android Studio project:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-blue-600">
+                            <code class="font-mono text-xs text-slate-800 font-semibold">HomeFragment.java</code>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-blue-600">
+                            <code class="font-mono text-xs text-slate-800 font-semibold">ProfileFragment.java</code>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-blue-600">
+                            <code class="font-mono text-xs text-slate-800 font-semibold">fragment_home.xml</code>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-blue-600">
+                            <code class="font-mono text-xs text-slate-800 font-semibold">fragment_profile.xml</code>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Activity C – Modification -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Activity C</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1 mb-3">Modification</h2>
+                    <p class="text-sm text-slate-600 mb-3">Add two buttons to your <code class="font-mono text-xs bg-slate-100 px-1 rounded">activity_main.xml</code>:</p>
+                    <div class="flex gap-3 mb-4">
+                        <span class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold tracking-wide">HOME</span>
+                        <span class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold tracking-wide">PROFILE</span>
+                    </div>
+                    <p class="text-sm text-slate-600">When the user clicks each button, display the corresponding Fragment inside <code class="font-mono text-xs bg-slate-100 px-1 rounded">fragmentContainer</code> using a Fragment transaction.</p>
+                </div>
+
+                <!-- Activity D – Independent Challenge -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Activity D</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1 mb-3">Independent Challenge</h2>
+                    <p class="text-sm text-slate-600 mb-3">Create a <strong>Student Information Application</strong> with the following three Fragments:</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-house text-emerald-600 w-4"></i> <strong>Home Fragment</strong></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-user text-blue-600 w-4"></i> <strong>Student Profile Fragment</strong></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-info text-purple-600 w-4"></i> <strong>About Fragment</strong></li>
+                    </ul>
+                    <p class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100">Students must demonstrate smooth navigation between all three Fragments.</p>
+                </div>
+
+                <!-- Evidence of Learning -->
+                <div class="bg-android-dark text-white rounded-2xl shadow-sm p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-award text-android-green text-xl"></i>
+                        <h2 class="text-lg font-bold">Evidence of Learning</h2>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4">Verify these three requirements before concluding your lab session:</p>
+                    <div class="space-y-2.5">
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-android-green/50 transition">
+                            <input type="checkbox" class="w-4 h-4 accent-android-green">
+                            <span class="text-sm">Three Fragments created.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-android-green/50 transition">
+                            <input type="checkbox" class="w-4 h-4 accent-android-green">
+                            <span class="text-sm">Buttons display the correct Fragment.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-android-green/50 transition">
+                            <input type="checkbox" class="w-4 h-4 accent-android-green">
+                            <span class="text-sm">No application crash.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+            &copy; 2026 Hub Pembelajaran Interaktif - Pn Farihan Elyana binti Zahari, JTMK PTSS
+        </div>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+        }
+
+        // Toast Notification Helper (Replaces alert())
+        let toastTimer;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-message');
+            msg.textContent = message;
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => box.classList.add('hidden'), 300);
+            }, 2200);
+        }
+
+        // Copy Code Snippet using document.execCommand for iframe compatibility
+        function copyCode(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Code copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy code.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toggle Recall Model Answer
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Interactive Fragment Simulator Data & Logic
+        const simFragments = {
+            home: {
+                title: 'HOME FRAGMENT',
+                className: 'HomeFragment',
+                xml: 'fragment_home.xml',
+                icon: 'fa-house',
+                bgClass: 'bg-emerald-50 border-emerald-200',
+                iconBg: 'bg-emerald-500',
+                textClass: 'text-emerald-900',
+                subClass: 'text-emerald-700',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300',
+                desc: 'Welcome to the Student Information App!'
+            },
+            profile: {
+                title: 'STUDENT PROFILE',
+                className: 'ProfileFragment',
+                xml: 'fragment_profile.xml',
+                icon: 'fa-user',
+                bgClass: 'bg-blue-50 border-blue-200',
+                iconBg: 'bg-blue-500',
+                textClass: 'text-blue-900',
+                subClass: 'text-blue-700',
+                badgeClass: 'bg-blue-500/20 text-blue-300',
+                desc: 'Displays Student ID, Name & Programme.'
+            },
+            about: {
+                title: 'ABOUT FRAGMENT',
+                className: 'AboutFragment',
+                xml: 'fragment_about.xml',
+                icon: 'fa-circle-info',
+                bgClass: 'bg-purple-50 border-purple-200',
+                iconBg: 'bg-purple-500',
+                textClass: 'text-purple-900',
+                subClass: 'text-purple-700',
+                badgeClass: 'bg-purple-500/20 text-purple-300',
+                desc: 'DFP40453 • Mobile Application Development'
+            }
+        };
+
+        function loadSimFragment(key) {
+            const data = simFragments[key];
+            if (!data) return;
+
+            const view = document.getElementById('sim-fragment-view');
+            // Re-trigger animation
+            view.className = `flex-1 flex flex-col items-center justify-center text-center p-4 rounded-2xl border ${data.bgClass}`;
+            void view.offsetWidth; 
+            view.classList.add('fragment-fade');
+
+            view.innerHTML = `
+                <div class="w-16 h-16 rounded-full ${data.iconBg} text-white flex items-center justify-center text-2xl mb-3 shadow-md">
+                    <i class="fa-solid ${data.icon}"></i>
+                </div>
+                <h3 class="text-xl font-extrabold ${data.textClass} tracking-wide">${data.title}</h3>
+                <p class="text-xs ${data.subClass} mt-1 font-medium">${data.desc}</p>
+                <p class="text-[11px] ${data.subClass} mt-2">Loaded from <code class="font-mono bg-white/70 px-1.5 py-0.5 rounded">${data.xml}</code></p>
+            `;
+
+            // Update code display
+            document.getElementById('sim-code-display').textContent = `getSupportFragmentManager()
+    .beginTransaction()
+    .replace(R.id.fragmentContainer, new ${data.className}())
+    .commit();`;
+
+            const badge = document.getElementById('sim-active-badge');
+            badge.textContent = data.className;
+            badge.className = `text-[11px] font-mono px-2 py-0.5 rounded ${data.badgeClass}`;
+
+            // Update button active styles
+            ['home', 'profile', 'about'].forEach(k => {
+                const btn = document.getElementById('sim-btn-' + k);
+                if (k === key) {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold bg-android-dark text-android-green shadow-sm transition active:scale-95';
+                } else {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition active:scale-95';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

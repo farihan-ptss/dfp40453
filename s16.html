@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 16 Learning Hub — Intent & Activity Navigation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        android: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            dark: '#1e1f22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        pre, code { font-family: 'JetBrains Mono', monospace; }
+        /* Custom scrollbar for code blocks */
+        .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+        .code-scroll::-webkit-scrollbar-track { background: #1e293b; }
+        .code-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+        /* Phone screen transition */
+        .screen-view { transition: opacity 0.25s ease, transform 0.25s ease; }
+        .screen-hidden { display: none; opacity: 0; transform: translateX(12px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-brands fa-android text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">DFP40453 • Mobile Application Development</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight mt-0.5">Session 16: Intent and Activity Navigation</h1>
+                    </div>
+                </div>
+                <!-- Navigation Tabs -->
+                <nav class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl" aria-label="Main sections">
+                    <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-700 shadow-sm">
+                        <i class="fa-solid fa-chalkboard-user mr-1"></i> Part 1: Plan & Sim
+                    </button>
+                    <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-code mr-1"></i> Part 2: P80–P83
+                    </button>
+                    <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-book-open mr-1"></i> Part 3: Workbook
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner (No alert()) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden">
+        <div class="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">Copied!</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+        <!-- ==================== PART 1: TEACHING PLAN & SIMULATOR ==================== -->
+        <section id="section-part1" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left Column: Learning Outcomes & Topics -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Learning Outcomes Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </span>
+                                Learning Outcomes
+                            </h2>
+                            <span id="lo-count" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 / 4 checked</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-3">Students should be able to:</p>
+                        <div class="space-y-2.5">
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCount()">
+                                <span class="text-sm font-medium text-slate-700">Explain the purpose of <strong>Intent</strong> in Android.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCount()">
+                                <span class="text-sm font-medium text-slate-700">Create a <strong>second Activity</strong> using Android Studio.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCount()">
+                                <span class="text-sm font-medium text-slate-700">Navigate from one Activity to another using an <strong>Explicit Intent</strong>.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-100 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOCount()">
+                                <span class="text-sm font-medium text-slate-700">Use an <strong>Implicit Intent</strong> to open an external application (e.g. web browser).</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Topics Grid -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </span>
+                            Core Topics
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 class="font-bold text-slate-800 text-sm mb-1"><i class="fa-solid fa-paper-plane text-emerald-600 mr-1.5"></i>Intent</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">A messaging object used to request an action from another app component (such as launching a new Activity).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 class="font-bold text-slate-800 text-sm mb-1"><i class="fa-solid fa-route text-blue-600 mr-1.5"></i>Explicit Intent</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Specifies the exact target component class inside your app (e.g., <code class="bg-slate-200 px-1 rounded">SecondActivity.class</code>).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 class="font-bold text-slate-800 text-sm mb-1"><i class="fa-solid fa-globe text-purple-600 mr-1.5"></i>Implicit Intent</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Declares a general action (e.g., <code class="bg-slate-200 px-1 rounded">ACTION_VIEW</code>) allowing the system to pick a suitable external app.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 class="font-bold text-slate-800 text-sm mb-1"><i class="fa-solid fa-play text-amber-600 mr-1.5"></i>startActivity() & finish()</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed"><code class="bg-slate-200 px-1 rounded">startActivity(intent)</code> launches the target screen; <code class="bg-slate-200 px-1 rounded">finish()</code> closes the current Activity to return.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                                <h3 class="font-bold text-slate-800 text-sm mb-1"><i class="fa-solid fa-file-shield text-rose-600 mr-1.5"></i>Activity Registration</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Every new Activity must be declared inside <code class="bg-slate-200 px-1 rounded">AndroidManifest.xml</code> (Android Studio registers it automatically when using <em>New → Activity</em>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Android Intent Simulator -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900">Live Intent Simulator</h2>
+                                <p class="text-xs text-slate-500">Test Explicit & Implicit Intents interactively</p>
+                            </div>
+                            <span id="sim-activity-badge" class="text-xs font-mono font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">MainActivity</span>
+                        </div>
+
+                        <!-- Phone Mockup -->
+                        <div class="mx-auto w-full max-w-[290px] bg-slate-900 rounded-[2rem] p-2.5 shadow-xl border-4 border-slate-800">
+                            <!-- Phone Speaker / Notch -->
+                            <div class="w-20 h-4 bg-slate-800 rounded-b-xl mx-auto mb-1.5"></div>
+                            <!-- Screen -->
+                            <div class="bg-white rounded-[1.5rem] overflow-hidden h-[360px] flex flex-col relative">
+                                <!-- Android Status Bar -->
+                                <div class="bg-emerald-700 text-white text-[10px] px-4 py-1 flex justify-between items-center font-medium">
+                                    <span>15:30</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wifi"></i>
+                                        <i class="fa-solid fa-battery-three-quarters"></i>
+                                    </div>
+                                </div>
+
+                                <!-- SCREEN 1: MainActivity -->
+                                <div id="sim-screen-main" class="screen-view flex-1 flex flex-col">
+                                    <div class="bg-emerald-600 text-white px-4 py-3 shadow-sm">
+                                        <div class="text-sm font-bold">MainActivity</div>
+                                        <div class="text-[10px] text-emerald-100">Session 16 Intent Demo</div>
+                                    </div>
+                                    <div class="flex-1 p-5 flex flex-col items-center justify-center text-center gap-4 bg-slate-50">
+                                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shadow-sm">
+                                            <i class="fa-solid fa-mobile-screen-button"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-slate-800 text-sm">Welcome to Main Screen</h3>
+                                            <p class="text-[11px] text-slate-500 mt-1">Choose an Intent action below:</p>
+                                        </div>
+                                        <button onclick="simGoSecond()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold shadow transition flex items-center justify-center gap-2">
+                                            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                                            Go to SecondActivity
+                                        </button>
+                                        <button onclick="simOpenBrowser()" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold shadow transition flex items-center justify-center gap-2">
+                                            <i class="fa-solid fa-globe"></i>
+                                            Open Website (Implicit)
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- SCREEN 2: SecondActivity -->
+                                <div id="sim-screen-second" class="screen-view screen-hidden flex-1 flex flex-col">
+                                    <div class="bg-indigo-600 text-white px-4 py-3 shadow-sm flex items-center gap-2">
+                                        <button onclick="simFinish()" class="hover:bg-indigo-500 p-1 rounded" title="finish()">
+                                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                                        </button>
+                                        <div>
+                                            <div class="text-sm font-bold">SecondActivity</div>
+                                            <div class="text-[10px] text-indigo-100">Launched via Explicit Intent</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 p-5 flex flex-col items-center justify-center text-center gap-4 bg-indigo-50/40">
+                                        <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl shadow-sm">
+                                            <i class="fa-solid fa-layer-group"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-slate-800 text-sm">You are in SecondActivity!</h3>
+                                            <p class="text-[11px] text-slate-500 mt-1">Click below to call <code class="bg-indigo-100 text-indigo-700 px-1 rounded">finish()</code> and return to MainActivity.</p>
+                                        </div>
+                                        <button onclick="simFinish()" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow transition flex items-center justify-center gap-2">
+                                            <i class="fa-solid fa-rotate-left"></i>
+                                            Back to MainActivity
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- SCREEN 3: Simulated Browser (Implicit Intent) -->
+                                <div id="sim-screen-browser" class="screen-view screen-hidden flex-1 flex flex-col">
+                                    <div class="bg-slate-800 text-white px-3 py-2.5 flex items-center gap-2">
+                                        <button onclick="simFinish()" class="text-slate-300 hover:text-white p-1" title="Close Browser">
+                                            <i class="fa-solid fa-xmark text-xs"></i>
+                                        </button>
+                                        <div class="flex-1 bg-slate-700 rounded-full px-2.5 py-1 text-[10px] font-mono text-slate-200 truncate">
+                                            https://www.google.com
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 p-5 flex flex-col items-center justify-center text-center gap-3 bg-white">
+                                        <div class="text-3xl font-extrabold tracking-tight">
+                                            <span class="text-blue-500">G</span><span class="text-red-500">o</span><span class="text-yellow-500">o</span><span class="text-blue-500">g</span><span class="text-green-500">l</span><span class="text-red-500">e</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 text-[10px] text-slate-400 text-left">
+                                            <i class="fa-solid fa-magnifying-glass mr-1"></i> Search or type URL...
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 mt-2">External browser opened via<br><code class="bg-slate-100 text-slate-700 px-1 rounded">Intent.ACTION_VIEW</code></p>
+                                        <button onclick="simFinish()" class="mt-2 py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow transition">
+                                            Return to App
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Android Navigation Bar -->
+                                <div class="bg-slate-900 text-slate-400 py-1.5 flex justify-around items-center text-xs">
+                                    <button onclick="simFinish()" class="hover:text-white px-3" title="Back"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button onclick="simGoHome()" class="hover:text-white px-3" title="Home"><i class="fa-regular fa-circle"></i></button>
+                                    <span class="px-3 opacity-50"><i class="fa-regular fa-square"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Java Code Execution Log -->
+                        <div class="mt-4 bg-slate-900 rounded-xl p-3 text-xs font-mono text-emerald-300 border border-slate-700">
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-sans font-semibold flex justify-between">
+                                <span>Executed Java Code</span>
+                                <span id="sim-intent-type" class="text-amber-300">Ready</span>
+                            </div>
+                            <pre id="sim-code-log" class="whitespace-pre-wrap leading-relaxed text-[11px]">// Click a button in the phone above</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 2: CODE PATTERN BANK (P80-P83) ==================== -->
+        <section id="section-part2" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-1">
+                    <i class="fa-solid fa-code text-emerald-600"></i> Code Pattern Bank (P80 – P83)
+                </h2>
+                <p class="text-sm text-slate-500">Reference Java code patterns for Explicit and Implicit Intents. Click <strong>Copy</strong> to paste into Android Studio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- P80 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">P80</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Explicit Intent</h3>
+                        </div>
+                        <button onclick="copyCode('code-p80')" class="text-xs font-semibold bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1 code-scroll overflow-x-auto">
+                        <pre id="code-p80" class="text-xs sm:text-sm text-slate-100 leading-relaxed">Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+startActivity(intent);</pre>
+                    </div>
+                </div>
+
+                <!-- P81 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">P81</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Create Second Activity</h3>
+                        </div>
+                        <button onclick="copyCode('code-p81')" class="text-xs font-semibold bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1 code-scroll overflow-x-auto">
+                        <pre id="code-p81" class="text-xs sm:text-sm text-slate-100 leading-relaxed">public class SecondActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.activity_second);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        Button btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
+    }
+}</pre>
+                    </div>
+                    <div class="px-4 py-2.5 bg-blue-50 text-blue-800 text-xs border-t border-blue-100">
+                        <i class="fa-solid fa-circle-info mr-1"></i> Create using Android Studio's <em>New → Activity</em> option. Retain generated Edge-to-Edge and window-insets setup as appropriate.
+                    </div>
+                </div>
+
+                <!-- P82 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">P82</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Return to Previous Activity</h3>
+                        </div>
+                        <button onclick="copyCode('code-p82')" class="text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-300 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1 code-scroll overflow-x-auto">
+                        <pre id="code-p82" class="text-xs sm:text-sm text-slate-100 leading-relaxed">finish();</pre>
+                    </div>
+                </div>
+
+                <!-- P83 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded">P83</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Implicit Intent: Open Website</h3>
+                        </div>
+                        <button onclick="copyCode('code-p83')" class="text-xs font-semibold bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-300 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="p-4 bg-slate-900 flex-1 code-scroll overflow-x-auto">
+                        <pre id="code-p83" class="text-xs sm:text-sm text-slate-100 leading-relaxed">Intent intent = new Intent(
+    Intent.ACTION_VIEW,
+    Uri.parse("https://www.google.com")
+);
+
+startActivity(intent);</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 3: WORKBOOK & ACTIVITIES ==================== -->
+        <section id="section-part3" class="hidden space-y-6">
+
+            <!-- Activity A: Recall -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-1">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">A</span>
+                    Activity A — Recall
+                </h2>
+                <p class="text-sm text-slate-500 mb-4">Answer these questions briefly before checking the model answers.</p>
+
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-bold text-slate-800 mb-2">1. What is an Intent?</p>
+                        <textarea rows="2" placeholder="Write your answer here..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans-1')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Model Answer
+                        </button>
+                        <div id="ans-1" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            An <strong>Intent</strong> is a messaging object in Android used to request an action from another app component, such as navigating to another Activity or opening an external app.
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-bold text-slate-800 mb-2">2. What is the difference between explicit and implicit Intent?</p>
+                        <textarea rows="2" placeholder="Write your answer here..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans-2')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Model Answer
+                        </button>
+                        <div id="ans-2" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            An <strong>Explicit Intent</strong> specifies the exact target component class inside your app (e.g., <code>SecondActivity.class</code>). An <strong>Implicit Intent</strong> specifies a general action (e.g., <code>Intent.ACTION_VIEW</code>) and lets the Android system choose an appropriate external application.
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-bold text-slate-800 mb-2">3. What is the purpose of <code class="bg-slate-200 px-1 rounded">startActivity()</code>?</p>
+                        <textarea rows="2" placeholder="Write your answer here..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans-3')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Model Answer
+                        </button>
+                        <div id="ans-3" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            <code>startActivity(intent)</code> starts a new Activity instance defined by the provided <code>Intent</code> object.
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-sm font-bold text-slate-800 mb-2">4. What is the purpose of <code class="bg-slate-200 px-1 rounded">finish()</code>?</p>
+                        <textarea rows="2" placeholder="Write your answer here..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans-4')" class="mt-2 text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Model Answer
+                        </button>
+                        <div id="ans-4" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                            <code>finish()</code> closes and destroys the current Activity, returning the user to the previous Activity in the back stack.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities B, C, D -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Activity B -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold">B</span>
+                        Activity B — Reconstruction
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-3">Create the following in Android Studio:</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-blue-600"><span><code class="bg-slate-100 px-1 rounded text-xs">MainActivity</code></span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-blue-600"><span><code class="bg-slate-100 px-1 rounded text-xs">SecondActivity</code></span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-blue-600"><span>Button to navigate to <strong>SecondActivity</strong></span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-blue-600"><span>Button to return to <strong>MainActivity</strong> (<code class="bg-slate-100 px-1 rounded text-xs">finish()</code>)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Activity C -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-bold">C</span>
+                        Activity C — Modification
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-3">Enhance your project from Activity B:</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-purple-600"><span>Add a new button on <strong>MainActivity</strong></span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-purple-600"><span>Use an <strong>Implicit Intent</strong> (<code class="bg-slate-100 px-1 rounded text-xs">ACTION_VIEW</code>) to open a website</span></li>
+                    </ul>
+                </div>
+
+                <!-- Activity D -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-bold">D</span>
+                        Activity D — Independent Challenge
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-3">Create a <strong>Campus Information Application</strong>:</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-amber-500"><span>Main screen with <strong>three buttons</strong></span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-amber-500"><span>Button 1 opens <strong>Campus Profile</strong> Activity</span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-amber-500"><span>Button 2 opens <strong>Programme Information</strong> Activity</span></li>
+                        <li class="flex items-start gap-2"><input type="checkbox" class="mt-1 accent-amber-500"><span>Button 3 opens the <strong>institution website</strong> (Implicit Intent)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        &copy; 2026 Hub Pembelajaran Interaktif — DFP40453 Mobile Application Development • Pn Farihan Elyana binti Zahari, JTMK PTSS
+    </footer>
+
+    <script>
+        // Tab Switching
+        function switchTab(tabId) {
+            ['part1', 'part2', 'part3'].forEach(id => {
+                document.getElementById('section-' + id).classList.add('hidden');
+                const btn = document.getElementById('tab-' + id);
+                btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600');
+        }
+
+        // Learning Outcomes counter
+        function updateLOCount() {
+            const checks = document.querySelectorAll('.lo-check');
+            const done = Array.from(checks).filter(c => c.checked).length;
+            document.getElementById('lo-count').textContent = `${done} / ${checks.length} checked`;
+        }
+
+        // Simulator Logic
+        function showSimScreen(screenName) {
+            ['main', 'second', 'browser'].forEach(s => {
+                document.getElementById('sim-screen-' + s).classList.add('screen-hidden');
+            });
+            document.getElementById('sim-screen-' + screenName).classList.remove('screen-hidden');
+        }
+
+        function simGoSecond() {
+            showSimScreen('second');
+            document.getElementById('sim-activity-badge').textContent = 'SecondActivity';
+            document.getElementById('sim-intent-type').textContent = 'Explicit Intent';
+            document.getElementById('sim-code-log').textContent =
+`Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+startActivity(intent);`;
+        }
+
+        function simOpenBrowser() {
+            showSimScreen('browser');
+            document.getElementById('sim-activity-badge').textContent = 'External Browser';
+            document.getElementById('sim-intent-type').textContent = 'Implicit Intent';
+            document.getElementById('sim-code-log').textContent =
+`Intent intent = new Intent(
+    Intent.ACTION_VIEW,
+    Uri.parse("https://www.google.com")
+);
+startActivity(intent);`;
+        }
+
+        function simFinish() {
+            showSimScreen('main');
+            document.getElementById('sim-activity-badge').textContent = 'MainActivity';
+            document.getElementById('sim-intent-type').textContent = 'Return';
+            document.getElementById('sim-code-log').textContent = `finish(); // Closes current screen & returns`;
+        }
+
+        function simGoHome() {
+            simFinish();
+        }
+
+        // Copy to Clipboard (using execCommand for iFrame compatibility)
+        function copyCode(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Code copied to clipboard!');
+        }
+
+        // Toggle Model Answer
+        function toggleAnswer(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 2000);
+        }
+    </script>
+</body>
+</html>

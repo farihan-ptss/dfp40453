@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6 Session 11 | Screen Orientation Learning Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        android: '#3DDC84',
+                        androidDark: '#073042',
+                        slateDark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Smooth device rotation transition */
+        .device-frame {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .device-portrait {
+            width: 280px;
+            height: 460px;
+        }
+        .device-landscape {
+            width: 520px;
+            height: 280px;
+            max-width: 100%;
+        }
+
+        /* Tab transition */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container (No alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 transition-all duration-300">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-android text-lg"></i>
+        <span id="toast-msg" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+
+    <!-- Top Header -->
+    <header class="bg-gradient-to-r from-androidDark via-slate-900 to-slate-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-android/20 border border-android/40 flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-android text-android text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-android text-androidDark px-2 py-0.5 rounded-full">Week 6</span>
+                            <span class="text-xs text-slate-300 font-medium">DFP40453 Mobile Application Development</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-0.5">Session 11: Screen Orientation (Portrait & Landscape)</h1>
+                    </div>
+                </div>
+                <!-- Navigation Tabs -->
+                <nav class="flex flex-wrap gap-1.5 bg-slate-800/80 p-1.5 rounded-xl border border-slate-700" aria-label="Tabs">
+                    <button onclick="switchTab('part1')" id="tab-part1" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-android text-androidDark shadow">
+                        <i class="fa-solid fa-chalkboard-user mr-1.5"></i>Part 1: Plan
+                    </button>
+                    <button onclick="switchTab('simulator')" id="tab-simulator" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:bg-slate-700 hover:text-white">
+                        <i class="fa-solid fa-mobile-screen-button mr-1.5"></i>Live Simulator
+                    </button>
+                    <button onclick="switchTab('part2')" id="tab-part2" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:bg-slate-700 hover:text-white">
+                        <i class="fa-solid fa-code mr-1.5"></i>Part 2: Code Bank
+                    </button>
+                    <button onclick="switchTab('part3')" id="tab-part3" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:bg-slate-700 hover:text-white">
+                        <i class="fa-solid fa-book-open mr-1.5"></i>Part 3: Workbook
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PART 1 - TEACHING PLAN & LECTURER DEMONSTRATION    -->
+        <!-- ========================================================= -->
+        <section id="panel-part1" class="tab-panel space-y-8">
+            <!-- Hero Intro Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+                <div class="space-y-2 max-w-3xl">
+                    <h2 class="text-2xl font-bold text-slate-900">Screen Orientation & Responsive Android Interfaces</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Android devices can be rotated between <strong>Portrait</strong> (vertical) and <strong>Landscape</strong> (horizontal) orientations. Learn how to create adaptive XML layouts using <code class="bg-slate-100 text-pink-600 px-1.5 py-0.5 rounded font-mono text-sm">res/layout</code> and <code class="bg-slate-100 text-pink-600 px-1.5 py-0.5 rounded font-mono text-sm">res/layout-land</code> so your app looks great in every view.
+                    </p>
+                </div>
+                <button onclick="switchTab('simulator')" class="shrink-0 bg-androidDark hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate"></i>
+                    Try Live Emulator
+                </button>
+            </div>
+
+            <!-- Learning Outcomes & Topics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Learning Outcomes -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Learning Outcomes</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-4">At the end of the session, students should be able to:</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-700 font-medium">Explain the difference between portrait and landscape orientation.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-700 font-medium">Create different layouts for portrait and landscape screens.</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm text-slate-700 font-medium">Test the application using an Android Emulator.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Topics Covered -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Core Topics</h3>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 mt-4">
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                            <i class="fa-solid fa-rotate text-blue-600 w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-bold text-slate-800">Screen Orientation</div>
+                                <div class="text-xs text-slate-600">Understanding vertical (portrait) vs horizontal (landscape) states.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-purple-50/60 border border-purple-100">
+                            <i class="fa-solid fa-folder-tree text-purple-600 w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-bold text-slate-800"><code class="font-mono text-purple-700">layout</code> and <code class="font-mono text-purple-700">layout-land</code></div>
+                                <div class="text-xs text-slate-600">Using Android resource qualifiers to serve orientation-specific XML.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50/60 border border-amber-100">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-600 w-5 text-center"></i>
+                            <div>
+                                <div class="text-sm font-bold text-slate-800">Designing Responsive Interfaces</div>
+                                <div class="text-xs text-slate-600">Keeping the same IDs while optimizing arrangement for screen width.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lecturer Demonstration Stepper -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Lecturer Demonstration: Creating <code class="text-pink-600 font-mono">res/layout-land</code></h3>
+                        <p class="text-sm text-slate-500 mt-1">Follow these 6 interactive steps in Android Studio.</p>
+                    </div>
+                    <span id="demo-step-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200">Step 1 of 6</span>
+                </div>
+
+                <!-- Step Pills -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6" id="demo-steps-nav">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Active Step Detail -->
+                <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-android/20 border border-android/40 flex items-center justify-center shrink-0">
+                        <i id="demo-step-icon" class="fa-solid fa-folder-open text-android text-2xl"></i>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h4 id="demo-step-title" class="text-lg font-bold text-android">1. Open res</h4>
+                        <p id="demo-step-desc" class="text-slate-300 text-sm mt-1">In the Android Studio Project pane, expand <strong>app → res</strong> to view your application resource directories.</p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="prevDemoStep()" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-semibold transition">Prev</button>
+                        <button onclick="nextDemoStep()" class="px-4 py-2 rounded-lg bg-android hover:bg-emerald-400 text-androidDark text-sm font-bold transition">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: LIVE INTERACTIVE ORIENTATION SIMULATOR             -->
+        <!-- ========================================================= -->
+        <section id="panel-simulator" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Android Emulator Orientation Simulator</h2>
+                        <p class="text-sm text-slate-500">Rotate the virtual device to see how Android automatically switches between <code class="font-mono text-pink-600">res/layout/activity_main.xml</code> and <code class="font-mono text-pink-600">res/layout-land/activity_main.xml</code>.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="setOrientation('portrait')" id="btn-portrait" class="px-4 py-2 rounded-xl text-sm font-bold bg-androidDark text-white shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen"></i> Portrait
+                        </button>
+                        <button onclick="setOrientation('landscape')" id="btn-landscape" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen fa-rotate-90"></i> Landscape
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulator Workspace -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Device Preview Area -->
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center bg-slate-100 rounded-2xl p-6 sm:p-10 min-h-[500px] border border-dashed border-slate-300 overflow-hidden">
+                        <div class="mb-4 flex items-center gap-2 text-xs font-mono bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Active File: <strong id="active-xml-path" class="text-pink-600">res/layout/activity_main.xml</strong>
+                        </div>
+
+                        <!-- Virtual Phone Frame -->
+                        <div id="virtual-device" class="device-frame device-portrait bg-slate-900 rounded-[2.2rem] p-3.5 shadow-2xl border-4 border-slate-700 flex flex-col relative">
+                            <!-- Speaker Notch / Camera -->
+                            <div id="device-notch" class="w-20 h-4 bg-slate-800 rounded-full mx-auto mb-2 flex items-center justify-center">
+                                <div class="w-2 h-2 rounded-full bg-slate-600"></div>
+                            </div>
+
+                            <!-- Screen Content -->
+                            <div id="device-screen" class="bg-white flex-grow rounded-2xl overflow-hidden flex flex-col">
+                                <!-- Android Status Bar -->
+                                <div class="bg-androidDark text-white px-4 py-1.5 text-[10px] flex justify-between items-center font-mono">
+                                    <span>10:16</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wifi"></i>
+                                        <i class="fa-solid fa-battery-three-quarters"></i>
+                                    </div>
+                                </div>
+                                <!-- App Bar -->
+                                <div class="bg-blue-600 text-white px-4 py-2.5 text-sm font-semibold shadow-sm flex items-center justify-between">
+                                    <span>StudentProfileApp</span>
+                                    <span id="sim-orientation-badge" class="text-[10px] bg-blue-800 px-2 py-0.5 rounded uppercase">Vertical</span>
+                                </div>
+
+                                <!-- Layout Container (Switches flex-col / flex-row) -->
+                                <div id="sim-layout-root" class="p-4 flex-grow flex flex-col gap-3 justify-start">
+                                    <div id="sim-title" class="text-center font-bold text-slate-800 text-xl tracking-tight py-1">
+                                        STUDENT PROFILE
+                                    </div>
+                                    <input id="sim-edt-name" type="text" placeholder="Enter your name" class="w-full px-3 py-2.5 border-b-2 border-slate-300 focus:border-blue-600 outline-none text-sm bg-slate-50 rounded-t-md transition">
+                                    <button onclick="simDisplayClick()" id="sim-btn-display" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm py-2.5 px-4 rounded-lg shadow transition uppercase tracking-wide">
+                                        DISPLAY
+                                    </button>
+                                </div>
+
+                                <!-- Simulated Output Toast inside Phone -->
+                                <div id="sim-output" class="mx-4 mb-3 hidden bg-slate-800 text-white text-xs text-center py-2 px-3 rounded-full shadow"></div>
+                            </div>
+
+                            <!-- Navigation Pill -->
+                            <div class="w-24 h-1 bg-slate-600 rounded-full mx-auto mt-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Explanation Side Panel -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 font-mono text-xs overflow-x-auto border border-slate-700 shadow-inner">
+                            <div class="flex items-center justify-between text-slate-400 mb-3 pb-2 border-b border-slate-700">
+                                <span id="sim-code-label">P61 — Portrait XML</span>
+                                <span class="text-android">orientation="<span id="sim-orient-attr">vertical</span>"</span>
+                            </div>
+                            <pre id="sim-xml-preview" class="leading-relaxed text-emerald-300"></pre>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5"></i>
+                            <div class="text-sm text-amber-900">
+                                <strong class="block mb-1">Important Rule:</strong>
+                                Both XML files must use the <strong>exact same filename</strong> (<code class="font-mono">activity_main.xml</code>) and component IDs (<code class="font-mono">@+id/main</code>, <code class="font-mono">@+id/edtName</code>, <code class="font-mono">@+id/btnDisplay</code>). The root layout must retain <code class="font-mono">@+id/main</code> because <code class="font-mono">MainActivity</code> uses <code class="font-mono">findViewById(R.id.main)</code>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: PART 2 - CODE PATTERN BANK (P61 & P62)             -->
+        <!-- ========================================================= -->
+        <section id="panel-part2" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- P61 Portrait Layout -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Pattern P61</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Portrait Layout</h3>
+                            <p class="text-xs font-mono text-slate-500 mt-0.5">res/layout/activity_main.xml</p>
+                        </div>
+                        <button onclick="copyCode('code-p61')" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copy XML
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-5 flex-grow overflow-x-auto">
+<pre id="code-p61" class="font-mono text-xs sm:text-sm text-emerald-300 leading-relaxed">&lt;LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STUDENT PROFILE"
+        android:textSize="24sp"
+        android:gravity="center"/&gt;
+
+    &lt;EditText
+        android:id="@+id/edtName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter your name"/&gt;
+
+    &lt;Button
+        android:id="@+id/btnDisplay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DISPLAY"/&gt;
+
+&lt;/LinearLayout&gt;</pre>
+                    </div>
+                    <div class="p-4 bg-blue-50/50 text-xs text-slate-600 border-t border-slate-100">
+                        <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
+                        Uses <code class="font-mono font-semibold">android:orientation="vertical"</code> so components stack from top to bottom.
+                    </div>
+                </div>
+
+                <!-- P62 Landscape Layout -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full">Pattern P62</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Landscape Layout</h3>
+                            <p class="text-xs font-mono text-slate-500 mt-0.5">res/layout-land/activity_main.xml</p>
+                        </div>
+                        <button onclick="copyCode('code-p62')" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copy XML
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-5 flex-grow overflow-x-auto">
+<pre id="code-p62" class="font-mono text-xs sm:text-sm text-sky-300 leading-relaxed">&lt;LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="16dp"&gt;
+
+    &lt;EditText
+        android:id="@+id/edtName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:hint="Enter your name"/&gt;
+
+    &lt;Button
+        android:id="@+id/btnDisplay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DISPLAY"/&gt;
+
+&lt;/LinearLayout&gt;</pre>
+                    </div>
+                    <div class="p-4 bg-purple-50/50 text-xs text-slate-600 border-t border-slate-100">
+                        <i class="fa-solid fa-circle-info text-purple-500 mr-1"></i>
+                        Uses <code class="font-mono font-semibold">android:orientation="horizontal"</code> with <code class="font-mono">layout_width="0dp"</code> and <code class="font-mono">layout_weight="1"</code> on the EditText.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: PART 3 - CODE RECALL WORKBOOK & ACTIVITIES         -->
+        <!-- ========================================================= -->
+        <section id="panel-part3" class="tab-panel hidden space-y-6">
+
+            <!-- Activity A: Recall -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center">A</span>
+                    <h3 class="text-lg font-bold text-slate-900">Activity A – Recall</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Q1 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="text-sm font-semibold text-slate-800 block">1. What is portrait orientation?</label>
+                        <textarea rows="2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Write your answer..."></textarea>
+                        <button onclick="toggleAnswer('ans-a1')" class="text-xs font-semibold text-emerald-700 hover:underline">Show / Hide Model Answer</button>
+                        <p id="ans-a1" class="hidden text-xs bg-emerald-50 text-emerald-900 p-2.5 rounded-lg border border-emerald-200">Portrait orientation is the vertical screen mode where the height is greater than the width.</p>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="text-sm font-semibold text-slate-800 block">2. What is landscape orientation?</label>
+                        <textarea rows="2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Write your answer..."></textarea>
+                        <button onclick="toggleAnswer('ans-a2')" class="text-xs font-semibold text-emerald-700 hover:underline">Show / Hide Model Answer</button>
+                        <p id="ans-a2" class="hidden text-xs bg-emerald-50 text-emerald-900 p-2.5 rounded-lg border border-emerald-200">Landscape orientation is the horizontal screen mode where the width is greater than the height.</p>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="text-sm font-semibold text-slate-800 block">3. Which directory is used to store landscape layouts?</label>
+                        <textarea rows="2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Write your answer..."></textarea>
+                        <button onclick="toggleAnswer('ans-a3')" class="text-xs font-semibold text-emerald-700 hover:underline">Show / Hide Model Answer</button>
+                        <p id="ans-a3" class="hidden text-xs bg-emerald-50 text-emerald-900 p-2.5 rounded-lg border border-emerald-200"><code class="font-mono font-bold">res/layout-land</code> directory.</p>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <label class="text-sm font-semibold text-slate-800 block">4. Why should both XML files use the same filename?</label>
+                        <textarea rows="2" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Write your answer..."></textarea>
+                        <button onclick="toggleAnswer('ans-a4')" class="text-xs font-semibold text-emerald-700 hover:underline">Show / Hide Model Answer</button>
+                        <p id="ans-a4" class="hidden text-xs bg-emerald-50 text-emerald-900 p-2.5 rounded-lg border border-emerald-200">So Android can automatically select the matching layout file using the same resource reference (<code class="font-mono">R.layout.activity_main</code>) when the screen rotates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity B & C Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Activity B: Reconstruction -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center">B</span>
+                        <h3 class="text-lg font-bold text-slate-900">Activity B – Reconstruction</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Recreate the portrait and landscape layouts without copying the complete code.</p>
+                    <textarea rows="6" class="w-full rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs p-4 outline-none focus:ring-2 focus:ring-blue-500" placeholder="Type your reconstructed XML here (e.g. LinearLayout with @+id/main)..."></textarea>
+                </div>
+
+                <!-- Activity C: Modification -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center">C</span>
+                        <h3 class="text-lg font-bold text-slate-900">Activity C – Modification</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">Modify the <strong>Student Profile</strong> interface:</p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        <li class="flex items-center gap-2.5 p-2.5 bg-purple-50 rounded-lg border border-purple-100">
+                            <input type="checkbox" class="w-4 h-4 rounded text-purple-600">
+                            <span><strong>Portrait:</strong> Arrange all components vertically.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5 p-2.5 bg-purple-50 rounded-lg border border-purple-100">
+                            <input type="checkbox" class="w-4 h-4 rounded text-purple-600">
+                            <span><strong>Landscape:</strong> Arrange name and button horizontally.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5 p-2.5 bg-purple-50 rounded-lg border border-purple-100">
+                            <input type="checkbox" class="w-4 h-4 rounded text-purple-600">
+                            <span>Add one <code class="font-mono text-purple-700">TextView</code> to display the application title.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Activity D: Independent Challenge -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-white font-bold flex items-center justify-center">D</span>
+                        <h3 class="text-lg font-bold text-slate-900">Activity D – Independent Challenge: Mobile Data Plan Calculator</h3>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Self-Assessment Checklist</span>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">Create a <strong>Mobile Data Plan Calculator Interface</strong> with different arrangements for portrait and landscape containing:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-amber-600"> Data plan name
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-amber-600"> Data quota
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-amber-600"> Monthly price
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-amber-600"> Calculate button
+                    </label>
+                </div>
+
+                <!-- Evidence of Learning -->
+                <div class="border-t border-slate-100 pt-5">
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Evidence of Learning</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-emerald-900">
+                            <input type="checkbox" class="w-4 h-4 rounded text-emerald-600">
+                            <span>Screenshot of portrait interface.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-emerald-900">
+                            <input type="checkbox" class="w-4 h-4 rounded text-emerald-600">
+                            <span>Screenshot of landscape interface.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-emerald-900">
+                            <input type="checkbox" class="w-4 h-4 rounded text-emerald-600">
+                            <span>Both layouts run without error.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>© 2026 Hub Pembelajaran Interaktif - Pn Farihan Elyana binti Zahari, JTMK PTSS</span>
+            <span class="font-mono text-slate-400">DFP40453 | Week 6 - Session 11</span>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(b => {
+                b.classList.remove('bg-android', 'text-androidDark', 'shadow');
+                b.classList.add('text-slate-300');
+            });
+
+            document.getElementById('panel-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('text-slate-300');
+            activeBtn.classList.add('bg-android', 'text-androidDark', 'shadow');
+        }
+
+        // Toast notification helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2500);
+        }
+
+        // Copy code using execCommand (iframe-safe)
+        function copyCode(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('XML code copied to clipboard!');
+            } catch (err) {
+                showToast('Failed to copy code.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toggle Workbook Model Answers
+        function toggleAnswer(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // Lecturer Demonstration Steps Data
+        const demoSteps = [
+            { title: "1. Open res", icon: "fa-folder-open", desc: "In the Android Studio Project pane, expand app → res to view your application resource directories." },
+            { title: "2. New Directory", icon: "fa-folder-plus", desc: "Right-click the res folder, choose New → Android Resource Directory." },
+            { title: "3. Select Orientation", icon: "fa-sliders", desc: "From the Available qualifiers list, select Orientation and click the >> arrow to add it." },
+            { title: "4. Choose Landscape", icon: "fa-mobile-screen", desc: "In the Screen orientation dropdown menu, select Landscape and click OK." },
+            { title: "5. layout-land Created", icon: "fa-check-double", desc: "Android Studio automatically creates the res/layout-land directory for horizontal layouts." },
+            { title: "6. Same Filename", icon: "fa-file-code", desc: "Create an XML layout file inside res/layout-land with the exact same name: activity_main.xml." }
+        ];
+        let currentDemoStep = 0;
+
+        function renderDemoSteps() {
+            const nav = document.getElementById('demo-steps-nav');
+            nav.innerHTML = '';
+            demoSteps.forEach((step, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `p-2.5 rounded-xl text-xs font-semibold text-left border transition ${idx === currentDemoStep ? 'bg-androidDark text-white border-androidDark shadow' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}`;
+                btn.innerHTML = `<span class="block truncate">${step.title}</span>`;
+                btn.onclick = () => { currentDemoStep = idx; renderDemoSteps(); };
+                nav.appendChild(btn);
+            });
+
+            const s = demoSteps[currentDemoStep];
+            document.getElementById('demo-step-badge').textContent = `Step ${currentDemoStep + 1} of ${demoSteps.length}`;
+            document.getElementById('demo-step-title').textContent = s.title;
+            document.getElementById('demo-step-desc').textContent = s.desc;
+            document.getElementById('demo-step-icon').className = `fa-solid ${s.icon} text-android text-2xl`;
+        }
+
+        function prevDemoStep() {
+            currentDemoStep = (currentDemoStep - 1 + demoSteps.length) % demoSteps.length;
+            renderDemoSteps();
+        }
+        function nextDemoStep() {
+            currentDemoStep = (currentDemoStep + 1) % demoSteps.length;
+            renderDemoSteps();
+        }
+
+        // Live Orientation Simulator Logic
+        const portraitXmlSnippet = `<LinearLayout android:id="@+id/main"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:text="STUDENT PROFILE"
+        android:textSize="24sp"
+        android:gravity="center"/>
+
+    <EditText
+        android:id="@+id/edtName"
+        android:layout_width="match_parent"
+        android:hint="Enter your name"/>
+
+    <Button
+        android:id="@+id/btnDisplay"
+        android:layout_width="match_parent"
+        android:text="DISPLAY"/>
+</LinearLayout>`;
+
+        const landscapeXmlSnippet = `<LinearLayout android:id="@+id/main"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/edtName"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:hint="Enter your name"/>
+
+    <Button
+        android:id="@+id/btnDisplay"
+        android:layout_width="wrap_content"
+        android:text="DISPLAY"/>
+</LinearLayout>`;
+
+        function setOrientation(mode) {
+            const device = document.getElementById('virtual-device');
+            const root = document.getElementById('sim-layout-root');
+            const title = document.getElementById('sim-title');
+            const btnDisplay = document.getElementById('sim-btn-display');
+            const edtName = document.getElementById('sim-edt-name');
+            const btnP = document.getElementById('btn-portrait');
+            const btnL = document.getElementById('btn-landscape');
+            const path = document.getElementById('active-xml-path');
+            const badge = document.getElementById('sim-orientation-badge');
+            const xmlPreview = document.getElementById('sim-xml-preview');
+            const codeLabel = document.getElementById('sim-code-label');
+            const orientAttr = document.getElementById('sim-orient-attr');
+
+            if (mode === 'portrait') {
+                device.classList.remove('device-landscape');
+                device.classList.add('device-portrait');
+                root.className = 'p-4 flex-grow flex flex-col gap-3 justify-start';
+                title.classList.remove('hidden');
+                edtName.className = 'w-full px-3 py-2.5 border-b-2 border-slate-300 focus:border-blue-600 outline-none text-sm bg-slate-50 rounded-t-md transition';
+                btnDisplay.className = 'w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm py-2.5 px-4 rounded-lg shadow transition uppercase tracking-wide';
+                path.textContent = 'res/layout/activity_main.xml';
+                badge.textContent = 'Vertical';
+                codeLabel.textContent = 'P61 — Portrait XML';
+                orientAttr.textContent = 'vertical';
+                xmlPreview.textContent = portraitXmlSnippet;
+
+                btnP.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-androidDark text-white shadow transition flex items-center gap-2';
+                btnL.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2';
+            } else {
+                device.classList.remove('device-portrait');
+                device.classList.add('device-landscape');
+                root.className = 'p-4 flex-grow flex flex-row gap-3 items-start';
+                title.classList.add('hidden');
+                edtName.className = 'flex-1 min-w-0 px-3 py-2.5 border-b-2 border-slate-300 focus:border-blue-600 outline-none text-sm bg-slate-50 rounded-t-md transition';
+                btnDisplay.className = 'w-auto shrink-0 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm py-2.5 px-5 rounded-lg shadow transition uppercase tracking-wide';
+                path.textContent = 'res/layout-land/activity_main.xml';
+                badge.textContent = 'Horizontal';
+                codeLabel.textContent = 'P62 — Landscape XML';
+                orientAttr.textContent = 'horizontal';
+                xmlPreview.textContent = landscapeXmlSnippet;
+
+                btnL.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-androidDark text-white shadow transition flex items-center gap-2';
+                btnP.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2';
+            }
+        }
+
+        function simDisplayClick() {
+            const name = document.getElementById('sim-edt-name').value.trim();
+            const out = document.getElementById('sim-output');
+            out.textContent = name ? `Hello, ${name}!` : 'Please enter your name first.';
+            out.classList.remove('hidden');
+            setTimeout(() => out.classList.add('hidden'), 2500);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDemoSteps();
+            setOrientation('portrait');
+        });
+    </script>
+</body>
+</html>
