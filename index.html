@@ -159,6 +159,10 @@
 
                 <!-- Butang Pantas Course Outline -->
                 <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                    <a href="#aktiviti-pengukuhan" class="w-full sm:w-auto px-4 py-2 bg-sketch-pink hover:bg-pink-300 text-slate-900 font-bold text-base sketch-btn flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-gamepad text-purple-700"></i>
+                        <span>Aktiviti Pengukuhan</span>
+                    </a>
                     <button onclick="openPdfModal()" class="w-full sm:w-auto px-4 py-2 bg-sketch-yellow hover:bg-amber-200 text-slate-900 font-bold text-base sketch-btn flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-file-pdf text-rose-600"></i>
                         <span>co_dfp40453.pdf</span>
@@ -270,6 +274,26 @@
         <!-- Grid 20 Slot Sesi Pembelajaran -->
         <section id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Kad sesi dijana secara dinamik oleh JavaScript -->
+        </section>
+
+        <!-- Bahagian Menu Aktiviti Pengukuhan (6 Slot) -->
+        <section id="aktiviti-pengukuhan" class="pt-6 space-y-5 scroll-mt-24">
+            <div class="sketch-box p-5 bg-sketch-pink/25">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-puzzle-piece text-purple-700"></i>
+                            <span>Aktiviti Pengukuhan</span>
+                        </h2>
+                        <p class="text-sm text-slate-700">6 slot latihan &amp; permainan interaktif pengukuhan bagi menguji kefahaman topik DFP40453.</p>
+                    </div>
+                    <span class="font-mono text-xs font-bold px-3 py-1 bg-sketch-yellow sketch-badge self-start sm:self-center">6 Slot Aktiviti</span>
+                </div>
+            </div>
+
+            <div id="pengukuhan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Kad aktiviti pengukuhan dijana secara dinamik oleh JavaScript -->
+            </div>
         </section>
 
     </main>
@@ -570,7 +594,7 @@
             1: "https://farihan-ptss.github.io/dfp40453/w1_s1.html",
             2: "https://farihan-ptss.github.io/dfp40453/w1_s2.html",
             3: "https://farihan-ptss.github.io/dfp40453/w2_s1.html",
-            4: "https://farihan-ptss.github.io/dfp40453/w2_s2.html",
+            4: "https://farihan-ptss.github.io/dfp40453/w2_s21.html",
             5: "https://farihan-ptss.github.io/dfp40453/w3s1.html",
             6: "https://farihan-ptss.github.io/dfp40453/w3s2.html",
             7: "https://farihan-ptss.github.io/dfp40453/w4s1.html",
@@ -608,6 +632,119 @@
                 notes: link ? "Pautan bahan pembelajaran telah tersedia." : "Content Link dan kandungan sesi ini akan dikemaskini kemudian."
             };
         });
+
+        // Data 6 Aktiviti Pengukuhan
+        const pengukuhanList = [
+            {
+                id: 1,
+                code: "AKTIVITI 01",
+                title: "Aktiviti Pengukuhan 1",
+                link: "https://farihan-ptss.github.io/dfp40453/pengukuhan1.html",
+                notes: "Pautan aktiviti pengukuhan interaktif telah tersedia."
+            },
+            {
+                id: 2,
+                code: "AKTIVITI 02",
+                title: "",
+                link: "",
+                notes: "Pautan aktiviti pengukuhan ini akan dikemaskini kemudian."
+            },
+            {
+                id: 3,
+                code: "AKTIVITI 03",
+                title: "",
+                link: "",
+                notes: "Pautan aktiviti pengukuhan ini akan dikemaskini kemudian."
+            },
+            {
+                id: 4,
+                code: "AKTIVITI 04",
+                title: "",
+                link: "",
+                notes: "Pautan aktiviti pengukuhan ini akan dikemaskini kemudian."
+            },
+            {
+                id: 5,
+                code: "AKTIVITI 05",
+                title: "",
+                link: "",
+                notes: "Pautan aktiviti pengukuhan ini akan dikemaskini kemudian."
+            },
+            {
+                id: 6,
+                code: "AKTIVITI 06",
+                title: "",
+                link: "",
+                notes: "Pautan aktiviti pengukuhan ini akan dikemaskini kemudian."
+            }
+        ];
+
+        // Papar Grid 6 Aktiviti Pengukuhan
+        function renderPengukuhan() {
+            const grid = document.getElementById('pengukuhan-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            pengukuhanList.forEach((item, idx) => {
+                const hasLink = Boolean(item.link && item.link.trim() !== "");
+                const boxStyle = idx % 2 === 0 ? 'sketch-box' : 'sketch-box-alt';
+
+                const card = document.createElement('div');
+                card.className = `${boxStyle} sketch-card p-5 bg-white flex flex-col justify-between relative`;
+
+                const contentDisplay = hasLink
+                    ? `<div class="my-2 p-2.5 border-2 border-slate-800 rounded-lg bg-sketch-pink/30">
+                           <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600">Aktiviti Interaktif:</span>
+                           <h3 class="font-heading font-bold text-slate-900 text-base leading-snug mt-0.5">${item.title}</h3>
+                       </div>`
+                    : `<div class="my-2 py-2.5 px-3 border-2 border-dashed border-slate-400 rounded-lg bg-sketch-paper/80 text-center">
+                           <p class="font-mono text-xs font-bold text-slate-500 uppercase tracking-wide">
+                               [ Aktiviti Akan Dikemaskini ]
+                           </p>
+                       </div>`;
+
+                const buttonDisplay = hasLink
+                    ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="mt-3 w-full py-2 px-3 bg-sketch-pink hover:bg-pink-300 text-slate-900 font-bold text-sm sketch-btn flex items-center justify-center gap-2">
+                           <i class="fa-solid fa-play text-xs"></i>
+                           <span>Mula Aktiviti</span>
+                       </a>`
+                    : `<div class="mt-3 w-full py-2 px-3 bg-slate-100 text-slate-400 font-bold text-sm border-2 border-dashed border-slate-300 rounded-xl flex items-center justify-center gap-2">
+                           <i class="fa-regular fa-clock text-xs"></i>
+                           <span>Belum Tersedia</span>
+                       </div>`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 sketch-badge bg-slate-900 text-white">
+                                ${item.code}
+                            </span>
+                            ${hasLink
+                                ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-slate-900 bg-sketch-accent px-2.5 py-0.5 sketch-badge">
+                                    <i class="fa-solid fa-link"></i> Dipautkan
+                                   </span>`
+                                : `<span class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 bg-sketch-yellow px-2.5 py-0.5 sketch-badge">
+                                    <i class="fa-regular fa-clock"></i> Akan Dikemaskini
+                                   </span>`
+                            }
+                        </div>
+
+                        ${contentDisplay}
+
+                        <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                            ${item.notes}
+                        </p>
+                    </div>
+
+                    <div class="mt-2">
+                        ${buttonDisplay}
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
 
         // Warna lencana gaya pastel sketchbook
         function getCategoryBadgeStyle(category) {
@@ -842,6 +979,7 @@
             }
 
             renderSessions();
+            renderPengukuhan();
         });
     </script>
 </body>
