@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 17: Passing Data Between Activities | DFP40453</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        android: {
+                            green: '#3DDC84',
+                            dark: '#073042',
+                            navy: '#0F172A',
+                            surface: '#1E293B',
+                            accent: '#4285F4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbar for code blocks */
+        .code-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 9999px;
+        }
+        .tab-active {
+            background-color: #073042;
+            color: #3DDC84;
+            border-color: #073042;
+        }
+        .phone-screen {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        .intent-pulse {
+            animation: pulseGlow 1.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(61, 220, 132, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-android-dark text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-android-green/15 border border-android-green/40 flex items-center justify-center text-android-green text-2xl shrink-0">
+                        <i class="fa-brands fa-android"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-android-green text-android-dark">SESSION 17</span>
+                            <span class="text-xs text-slate-300 font-medium">DFP40453 • Mobile Application Development</span>
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-bold tracking-tight">Passing Data Between Activities</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex flex-wrap gap-2" aria-label="Main Tabs">
+                    <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn tab-active px-4 py-2 rounded-xl text-sm font-semibold border border-slate-600 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Part 1: Plan & Simulator</span>
+                    </button>
+                    <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-4 py-2 rounded-xl text-sm font-semibold border border-transparent transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Part 2: P84–P88</span>
+                    </button>
+                    <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-4 py-2 rounded-xl text-sm font-semibold border border-transparent transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span>Part 3: Workbook (A–D)</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-android-green/40 flex items-center gap-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-android-green"></i>
+            <span id="toast-msg">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== PART 1: TEACHING PLAN & SIMULATOR ==================== -->
+        <section id="panel-part1" class="space-y-6">
+            <!-- Hero Grid: Learning Outcomes & Topics -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Learning Outcomes Card -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-android-accent"></i>
+                            Part 1 – Learning Outcomes
+                        </h2>
+                        <span id="lo-progress" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0 / 4 Checked</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-4">Students should be able to:</p>
+                    <div class="space-y-2.5">
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOProgress()">
+                            <span class="text-sm text-slate-700 font-medium">Explain why data needs to be passed between Activities.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOProgress()">
+                            <span class="text-sm text-slate-700 font-medium">Pass <code class="px-1.5 py-0.5 bg-slate-100 rounded text-emerald-700 font-mono text-xs">String</code> and <code class="px-1.5 py-0.5 bg-slate-100 rounded text-emerald-700 font-mono text-xs">Integer</code> values using <code class="px-1.5 py-0.5 bg-slate-100 rounded text-blue-700 font-mono text-xs">Intent</code>.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOProgress()">
+                            <span class="text-sm text-slate-700 font-medium">Retrieve data using <code class="px-1.5 py-0.5 bg-slate-100 rounded text-blue-700 font-mono text-xs">getIntent()</code>.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLOProgress()">
+                            <span class="text-sm text-slate-700 font-medium">Display received data in another Activity.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Topics Overview Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-layer-group text-emerald-600"></i>
+                            Core Topics
+                        </h2>
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-2 h-2 rounded-full bg-android-green"></span>
+                                <span class="font-semibold text-slate-800">Intent Extras</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                <code class="font-mono text-xs text-blue-700 font-semibold">putExtra(key, value)</code>
+                            </li>
+                            <li class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                                <code class="font-mono text-xs text-purple-700 font-semibold">getIntent()</code>
+                            </li>
+                            <li class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                <code class="font-mono text-xs text-amber-700 font-semibold">getStringExtra(key)</code>
+                            </li>
+                            <li class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                <code class="font-mono text-xs text-rose-700 font-semibold">getIntExtra(key, defaultValue)</code>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                        <strong>Tip:</strong> The <em>key</em> string used in <code class="font-mono">putExtra()</code> must match <strong>exactly</strong> (case-sensitive) with the key used in <code class="font-mono">getStringExtra()</code> or <code class="font-mono">getIntExtra()</code>!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Intent Extras Simulator -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button text-android-green"></i>
+                            Interactive Android Intent Extras Simulator
+                        </h3>
+                        <p class="text-xs text-slate-300">Test passing <code class="text-android-green">String</code> &amp; <code class="text-android-green">Integer</code> data from <strong>MainActivity</strong> to <strong>SecondActivity</strong></p>
+                    </div>
+                    <button onclick="resetSimulator()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Simulator
+                    </button>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Phone Mockup -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-[300px] bg-slate-900 rounded-[2.2rem] p-3 shadow-2xl border-4 border-slate-800">
+                            <!-- Phone Speaker Notch -->
+                            <div class="w-24 h-4 bg-slate-800 rounded-full mx-auto mb-2"></div>
+                            <!-- Screen -->
+                            <div class="bg-white rounded-[1.5rem] overflow-hidden min-h-[390px] flex flex-col justify-between relative">
+                                <!-- App Bar -->
+                                <div id="sim-appbar" class="bg-android-dark text-white px-4 py-3 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <button id="sim-back-icon" onclick="goBackToMain()" class="hidden text-android-green hover:text-white transition cursor-pointer" title="Back">
+                                            <i class="fa-solid fa-arrow-left"></i>
+                                        </button>
+                                        <span id="sim-activity-title" class="font-semibold text-sm">MainActivity</span>
+                                    </div>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 font-mono" id="sim-status-badge">SENDER</span>
+                                </div>
+
+                                <!-- Screen 1: MainActivity -->
+                                <div id="sim-screen-main" class="phone-screen p-5 flex-1 flex flex-col justify-center gap-4">
+                                    <div class="text-center mb-1">
+                                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2 text-xl">
+                                            <i class="fa-solid fa-user-graduate"></i>
+                                        </div>
+                                        <h4 class="font-bold text-slate-900 text-sm">Enter Student Details</h4>
+                                        <p class="text-[11px] text-slate-500">Data will be packed into an Intent</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Student Name (String)</label>
+                                        <input id="sim-name" type="text" value="Ali" placeholder="e.g. Ali" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Student Age (Integer)</label>
+                                        <input id="sim-age" type="number" value="20" placeholder="e.g. 20" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                    <label class="flex items-center gap-2 text-[11px] text-rose-600 bg-rose-50 border border-rose-200 p-2 rounded-lg cursor-pointer">
+                                        <input id="sim-simulate-bug" type="checkbox" class="accent-rose-600">
+                                        <span>Simulate key mismatch bug (<code class="font-mono">"name"</code>)</span>
+                                    </label>
+                                    <button onclick="sendIntentData()" class="w-full py-2.5 px-4 rounded-xl bg-android-dark hover:bg-slate-800 text-android-green font-semibold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer intent-pulse">
+                                        <span>Send to SecondActivity</span>
+                                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Screen 2: SecondActivity -->
+                                <div id="sim-screen-second" class="phone-screen p-5 flex-1 hidden flex-col justify-center items-center text-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </div>
+                                    <div class="w-full">
+                                        <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-2">txtResult.setText(...)</p>
+                                        <div id="sim-result-box" class="w-full p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 text-left font-mono text-sm text-slate-800 whitespace-pre-line">
+Name: Ali
+Age: 20
+                                        </div>
+                                        <p id="sim-bug-warning" class="hidden mt-2 text-[11px] text-rose-600 font-medium">
+                                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Key mismatch! <code>"name"</code> was not found, so Java returns <code>null</code>.
+                                        </p>
+                                    </div>
+                                    <button onclick="goBackToMain()" class="w-full py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                                        <span>Back (finish())</span>
+                                    </button>
+                                </div>
+
+                                <!-- Bottom Navigation Bar -->
+                                <div class="bg-slate-100 py-2 flex justify-center items-center gap-8 text-slate-400 text-xs border-t border-slate-200">
+                                    <i class="fa-solid fa-caret-left"></i>
+                                    <i class="fa-regular fa-circle"></i>
+                                    <i class="fa-regular fa-square"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Code & Intent Packet Visualizer -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-box-open text-emerald-600"></i>
+                                Live Intent Extras Bundle (Data Packet)
+                            </h4>
+                            <div id="intent-packet-view" class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                                <div class="bg-white rounded-lg p-3 border border-slate-200">
+                                    <span class="text-slate-400 block mb-1">Key: "studentName" (String)</span>
+                                    <span id="packet-name" class="text-emerald-700 font-bold">"Ali"</span>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-slate-200">
+                                    <span class="text-slate-400 block mb-1">Key: "studentAge" (int)</span>
+                                    <span id="packet-age" class="text-blue-700 font-bold">20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Java Code View -->
+                        <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+                            <div class="px-4 py-2 bg-slate-800 flex items-center justify-between">
+                                <span id="sim-code-filename" class="text-xs font-mono text-android-green font-semibold">MainActivity.java (Sender)</span>
+                                <span class="text-[11px] text-slate-400">Live Sync</span>
+                            </div>
+                            <pre id="sim-live-code" class="p-4 text-xs sm:text-sm font-mono text-slate-100 overflow-x-auto code-scroll leading-relaxed"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 2: CODE PATTERN BANK (P84–P88) ==================== -->
+        <section id="panel-part2" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Part 2 – Code Pattern Bank (P84 – P88)</h2>
+                    <p class="text-sm text-slate-500">Reference Java patterns for sending, receiving, and displaying data using Intent extras.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- P84 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">P84</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Pass String Data</h3>
+                        </div>
+                        <button onclick="copyCode('code-p84')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-4 flex-1">
+                        <pre id="code-p84" class="font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto code-scroll">Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+intent.putExtra("studentName", "Ali");
+startActivity(intent);</pre>
+                    </div>
+                </div>
+
+                <!-- P85 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">P85</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Pass Integer Data</h3>
+                        </div>
+                        <button onclick="copyCode('code-p85')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-4 flex-1 flex items-center">
+                        <pre id="code-p85" class="font-mono text-xs sm:text-sm text-blue-300 overflow-x-auto code-scroll">intent.putExtra("studentAge", 20);</pre>
+                    </div>
+                </div>
+
+                <!-- P86 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md">P86</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Receive String Data</h3>
+                        </div>
+                        <button onclick="copyCode('code-p86')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-4 flex-1 flex items-center">
+                        <pre id="code-p86" class="font-mono text-xs sm:text-sm text-purple-300 overflow-x-auto code-scroll">String name = getIntent().getStringExtra("studentName");</pre>
+                    </div>
+                </div>
+
+                <!-- P87 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">P87</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Receive Integer Data</h3>
+                        </div>
+                        <button onclick="copyCode('code-p87')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-4 flex-1 flex items-center">
+                        <pre id="code-p87" class="font-mono text-xs sm:text-sm text-amber-300 overflow-x-auto code-scroll">int age = getIntent().getIntExtra("studentAge", 0);</pre>
+                    </div>
+                </div>
+
+                <!-- P88 -->
+                <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">P88</span>
+                            <h3 class="text-sm font-bold text-slate-900 mt-1">Display Received Data</h3>
+                        </div>
+                        <button onclick="copyCode('code-p88')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-4">
+                        <pre id="code-p88" class="font-mono text-xs sm:text-sm text-slate-100 overflow-x-auto code-scroll leading-relaxed">TextView txtResult = findViewById(R.id.txtResult);
+
+String name = getIntent().getStringExtra("studentName");
+int age = getIntent().getIntExtra("studentAge", 0);
+
+txtResult.setText("Name: " + name + "\nAge: " + age);</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 3: WORKBOOK & ACTIVITIES (A–D) ==================== -->
+        <section id="panel-part3" class="hidden space-y-6">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Part 3 – Code Recall Workbook &amp; Activities</h2>
+                <p class="text-sm text-slate-500">Complete Activities A through D to master passing data between Activities.</p>
+            </div>
+
+            <!-- Activity A: Recall -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-extrabold">A</span>
+                        Activity A – Recall
+                    </h3>
+                    <button onclick="toggleAnswers('ans-a')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-eye mr-1"></i> Show / Hide Model Answers
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-slate-800 mb-2">1. What is the purpose of <code class="font-mono text-blue-700">putExtra()</code>?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                        <p class="ans-a hidden mt-2 text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg font-medium">To attach/send extra data (key-value pairs) inside an Intent to another Activity.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-slate-800 mb-2">2. What is the purpose of <code class="font-mono text-blue-700">getIntent()</code>?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                        <p class="ans-a hidden mt-2 text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg font-medium">To retrieve the Intent object that started the current Activity so we can extract its data.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-slate-800 mb-2">3. Which method retrieves <code class="font-mono text-purple-700">String</code> data?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                        <p class="ans-a hidden mt-2 text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg font-medium"><code class="font-mono">getStringExtra("key")</code></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-semibold text-slate-800 mb-2">4. Which method retrieves <code class="font-mono text-amber-700">Integer</code> data?</p>
+                        <input type="text" placeholder="Type your answer..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                        <p class="ans-a hidden mt-2 text-xs text-emerald-700 bg-emerald-50 p-2 rounded-lg font-medium"><code class="font-mono">getIntExtra("key", defaultValue)</code></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity B: Reconstruction -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-extrabold">B</span>
+                    Activity B – Reconstruction
+                </h3>
+                <p class="text-sm text-slate-600 mb-3">Create a two-Activity application in Android Studio:</p>
+                <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5 mb-4">
+                    <li><strong>MainActivity:</strong> Enter student name and age, then click a button to send data.</li>
+                    <li><strong>SecondActivity:</strong> Retrieve and display the student name and age in a <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">TextView</code>.</li>
+                </ul>
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
+                    <strong>Hint:</strong> Use patterns <strong>P84–P88</strong> from Tab 2, and remember to convert <code class="font-mono">EditText</code> age input to an integer using <code class="font-mono">Integer.parseInt(...)</code> before passing it with <code class="font-mono">putExtra()</code>.
+                </div>
+            </div>
+
+            <!-- Activity C: Debugging -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-sm font-extrabold">C</span>
+                        Activity C – Debugging
+                    </h3>
+                    <button onclick="toggleAnswers('ans-c')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-bug mr-1"></i> Reveal Solution
+                    </button>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">Find the problem in the code below:</p>
+                <div class="bg-slate-900 rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-100 overflow-x-auto mb-3">
+<pre>intent.putExtra(<span class="text-emerald-300">"studentName"</span>, "Ali");
+
+String name = getIntent().getStringExtra(<span class="text-rose-400">"name"</span>);</pre>
+                </div>
+                <p class="text-sm font-semibold text-slate-800">Question: Why does the received value not match the value sent?</p>
+                <div class="ans-c hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 space-y-1">
+                    <p><strong>Problem:</strong> Key mismatch! The sender used <code class="font-mono font-bold">"studentName"</code>, while the receiver tried to read <code class="font-mono font-bold">"name"</code>. Because the keys do not match, <code class="font-mono">getStringExtra("name")</code> returns <code class="font-mono">null</code>.</p>
+                    <p><strong>Fix:</strong> Change the receiver key to <code class="font-mono font-bold">"studentName"</code>:</p>
+                    <code class="block bg-white px-3 py-2 rounded-lg border border-emerald-200 font-mono text-xs mt-1">String name = getIntent().getStringExtra("studentName");</code>
+                </div>
+            </div>
+
+            <!-- Activity D: Independent Challenge -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-2">
+                    <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm font-extrabold">D</span>
+                    Activity D – Independent Challenge
+                </h3>
+                <p class="text-sm font-semibold text-slate-800 mb-3">Create a <em>Student Profile Transfer Application</em> with the following requirements:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5 text-sm">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-check text-purple-600"></i> Enter student name (String)
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-check text-purple-600"></i> Enter student ID (String)
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-check text-purple-600"></i> Enter semester (Integer)
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-check text-purple-600"></i> Click Submit button
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2 sm:col-span-2 lg:col-span-2">
+                        <i class="fa-solid fa-check text-purple-600"></i> Display all information cleanly on the next Activity
+                    </div>
+                </div>
+
+                <!-- Evidence of Learning Checklist -->
+                <div class="rounded-xl bg-slate-900 text-white p-5">
+                    <h4 class="text-sm font-bold text-android-green mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        Evidence of Learning Checklist
+                    </h4>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-emerald-400 rounded">
+                            <span>Correct data is passed.</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-emerald-400 rounded">
+                            <span>Correct data is displayed.</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-emerald-400 rounded">
+                            <span>No missing or mismatched Intent keys.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p class="font-medium">&copy; 2026 Hub Pembelajaran Interaktif - Pn Farihan Elyana binti Zahari, JTMK PTSS</p>
+            <p>DFP40453 Mobile Application Development • Session 17</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Tab Switching
+        function switchTab(tabId) {
+            const tabs = ['part1', 'part2', 'part3'];
+            tabs.forEach(t => {
+                const panel = document.getElementById('panel-' + t);
+                const btn = document.getElementById('tab-' + t);
+                if (t === tabId) {
+                    panel.classList.remove('hidden');
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('bg-white/10', 'text-white', 'border-transparent');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('bg-white/10', 'text-white', 'border-transparent');
+                }
+            });
+        }
+
+        // Learning Outcomes Progress Counter
+        function updateLOProgress() {
+            const checks = document.querySelectorAll('.lo-check');
+            let count = 0;
+            checks.forEach(c => { if (c.checked) count++; });
+            document.getElementById('lo-progress').textContent = `${count} / ${checks.length} Checked`;
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        // Copy Code Helper (iFrame-safe)
+        function copyCode(elementId) {
+            const codeEl = document.getElementById(elementId);
+            if (!codeEl) return;
+            const text = codeEl.textContent;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Code copied to clipboard!');
+            } catch (err) {
+                showToast('Failed to copy code.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Toggle Workbook Model Answers
+        function toggleAnswers(className) {
+            const elements = document.querySelectorAll('.' + className);
+            elements.forEach(el => el.classList.toggle('hidden'));
+        }
+
+        // Live Simulator Code Sync
+        function updateSenderCode() {
+            const nameVal = document.getElementById('sim-name').value || '';
+            const ageVal = parseInt(document.getElementById('sim-age').value, 10) || 0;
+            document.getElementById('packet-name').textContent = `"${nameVal}"`;
+            document.getElementById('packet-age').textContent = ageVal;
+
+            document.getElementById('sim-code-filename').textContent = 'MainActivity.java (Sender)';
+            document.getElementById('sim-live-code').textContent =
+`Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+intent.putExtra("studentName", "${nameVal}");
+intent.putExtra("studentAge", ${ageVal});
+startActivity(intent);`;
+        }
+
+        function sendIntentData() {
+            const nameVal = document.getElementById('sim-name').value || '';
+            const ageVal = parseInt(document.getElementById('sim-age').value, 10) || 0;
+            const isBug = document.getElementById('sim-simulate-bug').checked;
+
+            // Update Packet Display
+            document.getElementById('packet-name').textContent = `"${nameVal}"`;
+            document.getElementById('packet-age').textContent = ageVal;
+
+            // Switch Phone Screen
+            document.getElementById('sim-screen-main').classList.add('hidden');
+            document.getElementById('sim-screen-second').classList.remove('hidden');
+            document.getElementById('sim-screen-second').classList.add('flex');
+            document.getElementById('sim-activity-title').textContent = 'SecondActivity';
+            document.getElementById('sim-status-badge').textContent = 'RECEIVER';
+            document.getElementById('sim-back-icon').classList.remove('hidden');
+
+            const resultBox = document.getElementById('sim-result-box');
+            const bugWarning = document.getElementById('sim-bug-warning');
+
+            if (isBug) {
+                resultBox.textContent = `Name: null\nAge: ${ageVal}`;
+                bugWarning.classList.remove('hidden');
+                document.getElementById('sim-code-filename').textContent = 'SecondActivity.java (Key Mismatch Bug)';
+                document.getElementById('sim-live-code').textContent =
+`TextView txtResult = findViewById(R.id.txtResult);
+
+// BUG: Sender used "studentName", receiver used "name"!
+String name = getIntent().getStringExtra("name"); // returns null
+int age = getIntent().getIntExtra("studentAge", 0);
+
+txtResult.setText("Name: " + name + "\\nAge: " + age);`;
+            } else {
+                resultBox.textContent = `Name: ${nameVal}\nAge: ${ageVal}`;
+                bugWarning.classList.add('hidden');
+                document.getElementById('sim-code-filename').textContent = 'SecondActivity.java (Receiver)';
+                document.getElementById('sim-live-code').textContent =
+`TextView txtResult = findViewById(R.id.txtResult);
+
+String name = getIntent().getStringExtra("studentName");
+int age = getIntent().getIntExtra("studentAge", 0);
+
+txtResult.setText("Name: " + name + "\\nAge: " + age);`;
+            }
+        }
+
+        function goBackToMain() {
+            document.getElementById('sim-screen-second').classList.add('hidden');
+            document.getElementById('sim-screen-second').classList.remove('flex');
+            document.getElementById('sim-screen-main').classList.remove('hidden');
+            document.getElementById('sim-activity-title').textContent = 'MainActivity';
+            document.getElementById('sim-status-badge').textContent = 'SENDER';
+            document.getElementById('sim-back-icon').classList.add('hidden');
+            updateSenderCode();
+        }
+
+        function resetSimulator() {
+            document.getElementById('sim-name').value = 'Ali';
+            document.getElementById('sim-age').value = '20';
+            document.getElementById('sim-simulate-bug').checked = false;
+            goBackToMain();
+            showToast('Simulator reset.');
+        }
+
+        // Attach live input listeners on load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('sim-name').addEventListener('input', updateSenderCode);
+            document.getElementById('sim-age').addEventListener('input', updateSenderCode);
+            updateSenderCode();
+        });
+    </script>
+</body>
+</html>

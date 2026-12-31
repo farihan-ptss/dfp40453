@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 19 Learning Hub — Graphics and Animation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+
+        /* Dynamic Android View Animations */
+        @keyframes androidAlpha {
+            from { opacity: var(--from-alpha, 0); }
+            to { opacity: var(--to-alpha, 1); }
+        }
+        @keyframes androidTranslate {
+            from { transform: translateX(var(--from-x, 0%)); }
+            to { transform: translateX(var(--to-x, 85px)); }
+        }
+        @keyframes androidRotate {
+            from { transform: rotate(var(--from-deg, 0deg)); }
+            to { transform: rotate(var(--to-deg, 360deg)); }
+        }
+        @keyframes androidScale {
+            from { transform: scale(var(--from-scale, 1)); }
+            to { transform: scale(var(--to-scale, 1.8)); }
+        }
+
+        .anim-alpha {
+            animation-name: androidAlpha;
+            animation-timing-function: ease-in-out;
+            animation-fill-mode: forwards;
+        }
+        .anim-translate {
+            animation-name: androidTranslate;
+            animation-timing-function: ease-in-out;
+            animation-fill-mode: forwards;
+        }
+        .anim-rotate {
+            animation-name: androidRotate;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+        .anim-scale {
+            animation-name: androidScale;
+            animation-timing-function: ease-in-out;
+            animation-fill-mode: forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-md shadow-emerald-500/20">
+                    <i class="fa-brands fa-android text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">DFP40453 · Mobile Application Development</p>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">Session 19: Graphics and Animation</h1>
+                </div>
+            </div>
+            <!-- Tab Navigation -->
+            <nav class="flex flex-wrap gap-2" role="tablist">
+                <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-500 text-white shadow-sm">
+                    <i class="fa-solid fa-chalkboard-user mr-1.5"></i>Part 1: Plan & Simulator
+                </button>
+                <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <i class="fa-solid fa-code mr-1.5"></i>Part 2: P94–P98
+                </button>
+                <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <i class="fa-solid fa-book-open mr-1.5"></i>Part 3: Workbook (A–D)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium transition-opacity duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Copied to clipboard!</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+        <!-- ==================== PART 1: TEACHING PLAN & SIMULATOR ==================== -->
+        <section id="panel-part1" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Column: Learning Outcomes & Topics -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Learning Outcomes -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-bullseye"></i></span>
+                                Learning Outcomes
+                            </h2>
+                            <span id="lo-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0/4 Checked</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updateLOCount()">
+                                <span class="text-sm text-slate-700">Explain the purpose of animation in Android apps.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updateLOCount()">
+                                <span class="text-sm text-slate-700">Identify common animation types (Alpha, Translate, Rotate, Scale).</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updateLOCount()">
+                                <span class="text-sm text-slate-700">Create basic animations using XML in <code>res/anim/</code>.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 cursor-pointer transition">
+                                <input type="checkbox" class="lo-check mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updateLOCount()">
+                                <span class="text-sm text-slate-700">Apply animations to Android Views using <code>AnimationUtils</code> &amp; <code>startAnimation()</code>.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Topics Overview -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></span>
+                            Core Topics
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                <p class="text-sm font-bold text-slate-800">Alpha Animation</p>
+                                <p class="text-xs text-slate-600 mt-1">Changes transparency (fade in/out) from <code>0.0</code> to <code>1.0</code>.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                <p class="text-sm font-bold text-slate-800">Translate Animation</p>
+                                <p class="text-xs text-slate-600 mt-1">Moves a View along the X or Y axis (<code>fromXDelta</code> / <code>toXDelta</code>).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                <p class="text-sm font-bold text-slate-800">Rotate Animation</p>
+                                <p class="text-xs text-slate-600 mt-1">Spins a View around a pivot point (<code>0°</code> to <code>360°</code>).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                <p class="text-sm font-bold text-slate-800">Scale Animation</p>
+                                <p class="text-xs text-slate-600 mt-1">Resizes (zooms in/out) a View from its pivot center.</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70">
+                            <p class="text-xs font-semibold text-emerald-900"><i class="fa-solid fa-gears mr-1.5"></i>Java Execution Methods</p>
+                            <p class="text-xs text-emerald-800 mt-1"><code>AnimationUtils.loadAnimation(this, R.anim.file_name)</code> loads the XML resource, and <code>view.startAnimation(anim)</code> runs it on the View.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Android Animation Simulator -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 h-full flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                                    Interactive Android Animation Simulator
+                                </h2>
+                                <p class="text-xs text-slate-500 mt-0.5">Test XML tween animations live and adjust <code>android:duration</code></p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg">
+                                <label for="duration-slider" class="text-xs font-semibold text-slate-700">Duration:</label>
+                                <input id="duration-slider" type="range" min="500" max="4000" step="250" value="2000" oninput="updateDurationLabel()" class="w-24 accent-emerald-600">
+                                <span id="duration-label" class="text-xs font-mono font-bold text-emerald-700 w-12 text-right">2000ms</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 items-center">
+                            <!-- Phone Mockup -->
+                            <div class="md:col-span-5 flex justify-center">
+                                <div class="w-60 h-[420px] bg-slate-900 rounded-[2.2rem] p-3 shadow-2xl border-4 border-slate-800 flex flex-col">
+                                    <!-- Notch -->
+                                    <div class="w-20 h-4 bg-slate-800 rounded-b-xl mx-auto mb-2"></div>
+                                    <!-- Screen -->
+                                    <div class="flex-1 bg-gradient-to-b from-slate-50 to-slate-100 rounded-[1.5rem] p-4 flex flex-col justify-between relative overflow-hidden">
+                                        <div class="text-center">
+                                            <p class="text-[11px] font-bold text-slate-800">Animated Welcome App</p>
+                                            <p id="sim-status" class="text-[10px] font-medium text-emerald-600">Ready to animate</p>
+                                        </div>
+
+                                        <!-- Target ImageView -->
+                                        <div class="flex-1 flex items-center justify-center">
+                                            <div id="sim-target" class="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg flex items-center justify-center text-white select-none">
+                                                <i class="fa-brands fa-android text-4xl"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- Simulated Android Buttons -->
+                                        <div class="grid grid-cols-2 gap-1.5">
+                                            <button onclick="runSim('alpha')" class="py-1.5 rounded-lg bg-slate-800 text-white text-[10px] font-semibold hover:bg-emerald-600 transition">Alpha</button>
+                                            <button onclick="runSim('translate')" class="py-1.5 rounded-lg bg-slate-800 text-white text-[10px] font-semibold hover:bg-emerald-600 transition">Translate</button>
+                                            <button onclick="runSim('rotate')" class="py-1.5 rounded-lg bg-slate-800 text-white text-[10px] font-semibold hover:bg-emerald-600 transition">Rotate</button>
+                                            <button onclick="runSim('scale')" class="py-1.5 rounded-lg bg-slate-800 text-white text-[10px] font-semibold hover:bg-emerald-600 transition">Scale</button>
+                                        </div>
+                                    </div>
+                                    <!-- Home bar -->
+                                    <div class="w-20 h-1 bg-slate-600 rounded-full mx-auto mt-2"></div>
+                                </div>
+                            </div>
+
+                            <!-- Live Code Preview -->
+                            <div class="md:col-span-7 space-y-3">
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="runSim('alpha')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"><i class="fa-solid fa-play mr-1"></i>Alpha</button>
+                                    <button onclick="runSim('translate')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white hover:bg-sky-700 transition"><i class="fa-solid fa-play mr-1"></i>Translate</button>
+                                    <button onclick="runSim('rotate')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition"><i class="fa-solid fa-play mr-1"></i>Rotate</button>
+                                    <button onclick="runSim('scale')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition"><i class="fa-solid fa-play mr-1"></i>Scale</button>
+                                    <button onclick="resetSim()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                                </div>
+
+                                <div class="rounded-xl bg-slate-900 text-slate-100 p-4 shadow-inner overflow-x-auto">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span id="sim-xml-path" class="text-[11px] font-mono text-emerald-400">res/anim/alpha_anim.xml</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">XML Preview</span>
+                                    </div>
+                                    <pre id="sim-xml-code" class="text-xs leading-relaxed text-slate-200">&lt;alpha
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromAlpha="0.0"
+    android:toAlpha="1.0"
+    android:duration="2000" /&gt;</pre>
+                                </div>
+
+                                <div class="rounded-xl bg-slate-900 text-slate-100 p-4 shadow-inner overflow-x-auto">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-mono text-sky-400">MainActivity.java</span>
+                                        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Java Execution</span>
+                                    </div>
+                                    <pre id="sim-java-code" class="text-xs leading-relaxed text-slate-200">ImageView image = findViewById(R.id.imageView);
+Animation anim = AnimationUtils.loadAnimation(
+    this, R.anim.alpha_anim
+);
+image.startAnimation(anim);</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 2: CODE PATTERN BANK (P94–P98) ==================== -->
+        <section id="panel-part2" class="hidden space-y-6">
+            <!-- Step-by-Step Guide (Placed before Pattern P94) -->
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-list-ol"></i></span>
+                        Step-by-Step Guide: Animated Welcome Application
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">Follow these 4 steps in Android Studio to build the complete Activity D challenge with Alpha on startup, plus Rotate and Enlarge (Scale) buttons.</p>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h3 class="text-sm font-bold text-slate-900">Create the <code>res/anim</code> Directory</h3>
+                    </div>
+                    <div class="p-5 text-sm text-slate-700 space-y-2">
+                        <p>In the Android Studio <strong>Project</strong> window:</p>
+                        <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-600">
+                            <li>Right-click on the <code>app/res</code> folder.</li>
+                            <li>Select <strong>New</strong> → <strong>Android Resource Directory</strong>.</li>
+                            <li>Set <strong>Resource type</strong> to <code>anim</code> and click <strong>OK</strong>.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="text-sm font-bold text-slate-900">Create XML Animation Files in <code>res/anim/</code></h3>
+                        </div>
+                    </div>
+                    <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <div class="rounded-xl overflow-hidden border border-slate-200 flex flex-col">
+                            <div class="px-3 py-2 bg-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-mono font-bold text-slate-700">alpha_anim.xml</span>
+                                <button onclick="copyCode('sbs-alpha')" class="text-[11px] font-semibold text-emerald-700 hover:underline"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+                            </div>
+                            <pre id="sbs-alpha" class="p-3 bg-slate-900 text-slate-100 text-[11px] overflow-x-auto flex-1">&lt;alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromAlpha="0.0"
+    android:toAlpha="1.0"
+    android:duration="2000" /&gt;</pre>
+                        </div>
+                        <div class="rounded-xl overflow-hidden border border-slate-200 flex flex-col">
+                            <div class="px-3 py-2 bg-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-mono font-bold text-slate-700">rotate_anim.xml</span>
+                                <button onclick="copyCode('sbs-rotate')" class="text-[11px] font-semibold text-emerald-700 hover:underline"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+                            </div>
+                            <pre id="sbs-rotate" class="p-3 bg-slate-900 text-slate-100 text-[11px] overflow-x-auto flex-1">&lt;rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="0"
+    android:toDegrees="360"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:duration="2000" /&gt;</pre>
+                        </div>
+                        <div class="rounded-xl overflow-hidden border border-slate-200 flex flex-col">
+                            <div class="px-3 py-2 bg-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-mono font-bold text-slate-700">scale_anim.xml</span>
+                                <button onclick="copyCode('sbs-scale')" class="text-[11px] font-semibold text-emerald-700 hover:underline"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+                            </div>
+                            <pre id="sbs-scale" class="p-3 bg-slate-900 text-slate-100 text-[11px] overflow-x-auto flex-1">&lt;scale xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromXScale="1.0"
+    android:toXScale="2.0"
+    android:fromYScale="1.0"
+    android:toYScale="2.0"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:duration="2000" /&gt;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h3 class="text-sm font-bold text-slate-900">Design the Layout <span class="font-mono text-xs font-normal text-slate-500 ml-1">res/layout/activity_main.xml</span></h3>
+                        </div>
+                        <button onclick="copyCode('sbs-layout')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="sbs-layout" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"&gt;
+
+    &lt;ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@mipmap/ic_launcher"
+        android:contentDescription="App Logo" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnRotate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Rotate Logo" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnScale"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Enlarge Logo" /&gt;
+
+&lt;/LinearLayout&gt;</pre>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+                            <h3 class="text-sm font-bold text-slate-900">Implement Animation Logic <span class="font-mono text-xs font-normal text-slate-500 ml-1">MainActivity.java</span></h3>
+                        </div>
+                        <button onclick="copyCode('sbs-java')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="sbs-java" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed">package com.example.animatedwelcome;
+
+import android.os.Bundle;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.Button;
+import android.widget.ImageView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    ImageView imgLogo;
+    Button btnRotate, btnScale;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        // 1. Bind UI views
+        imgLogo = findViewById(R.id.imgLogo);
+        btnRotate = findViewById(R.id.btnRotate);
+        btnScale = findViewById(R.id.btnScale);
+
+        // 2. Apply Alpha Animation automatically when the app starts
+        Animation alphaAnim = AnimationUtils.loadAnimation(this, R.anim.alpha_anim);
+        imgLogo.startAnimation(alphaAnim);
+
+        // 3. Rotate Logo button click
+        btnRotate.setOnClickListener(v -> {
+            Animation rotateAnim = AnimationUtils.loadAnimation(this, R.anim.rotate_anim);
+            imgLogo.startAnimation(rotateAnim);
+        });
+
+        // 4. Enlarge (Scale) Logo button click
+        btnScale.setOnClickListener(v -> {
+            Animation scaleAnim = AnimationUtils.loadAnimation(this, R.anim.scale_anim);
+            imgLogo.startAnimation(scaleAnim);
+        });
+    }
+}</pre>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-2">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3"><i class="fa-solid fa-code mr-1.5 text-emerald-600"></i>Code Pattern Bank (P94–P98)</h2>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-bold text-emerald-900"><i class="fa-solid fa-folder-plus mr-2"></i>Step 0: Create Resource Directory</h2>
+                    <p class="text-sm text-emerald-800 mt-0.5">Right-click <code>res</code> → <strong>New</strong> → <strong>Android Resource Directory</strong> → Resource type: <code>anim</code> (creates <code>res/anim</code>).</p>
+                </div>
+                <span class="text-xs font-mono font-bold bg-white text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg self-start sm:self-center">res/anim/</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- P94 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Pattern P94</span>
+                            <h3 class="text-sm font-bold text-slate-900">Alpha Animation <span class="font-mono text-xs font-normal text-slate-500 ml-1">res/anim/alpha_anim.xml</span></h3>
+                        </div>
+                        <button onclick="copyCode('code-p94')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="code-p94" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed">&lt;alpha
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromAlpha="0.0"
+    android:toAlpha="1.0"
+    android:duration="2000" /&gt;</pre>
+                </div>
+
+                <!-- P95 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Pattern P95</span>
+                            <h3 class="text-sm font-bold text-slate-900">Translate Animation <span class="font-mono text-xs font-normal text-slate-500 ml-1">res/anim/translate_anim.xml</span></h3>
+                        </div>
+                        <button onclick="copyCode('code-p95')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="code-p95" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed">&lt;translate
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromXDelta="0%"
+    android:toXDelta="100%"
+    android:duration="2000" /&gt;</pre>
+                </div>
+
+                <!-- P96 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600">Pattern P96</span>
+                            <h3 class="text-sm font-bold text-slate-900">Rotate Animation <span class="font-mono text-xs font-normal text-slate-500 ml-1">res/anim/rotate_anim.xml</span></h3>
+                        </div>
+                        <button onclick="copyCode('code-p96')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="code-p96" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed">&lt;rotate
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="0"
+    android:toDegrees="360"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:duration="2000" /&gt;</pre>
+                </div>
+
+                <!-- P97 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Pattern P97</span>
+                            <h3 class="text-sm font-bold text-slate-900">Scale Animation <span class="font-mono text-xs font-normal text-slate-500 ml-1">res/anim/scale_anim.xml</span></h3>
+                        </div>
+                        <button onclick="copyCode('code-p97')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="code-p97" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto flex-1 leading-relaxed">&lt;scale
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromXScale="1.0"
+    android:toXScale="2.0"
+    android:fromYScale="1.0"
+    android:toYScale="2.0"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:duration="2000" /&gt;</pre>
+                </div>
+
+                <!-- P98 (Full Width) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden md:col-span-2">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Pattern P98</span>
+                            <h3 class="text-sm font-bold text-slate-900">Load and Start Animation <span class="font-mono text-xs font-normal text-slate-500 ml-1">MainActivity.java</span></h3>
+                        </div>
+                        <button onclick="copyCode('code-p98')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                        </button>
+                    </div>
+                    <pre id="code-p98" class="p-4 bg-slate-900 text-slate-100 text-xs overflow-x-auto leading-relaxed">ImageView image = findViewById(R.id.imageView);
+
+Animation anim = AnimationUtils.loadAnimation(
+    this, R.anim.alpha_anim
+);
+
+image.startAnimation(anim);</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 3: WORKBOOK & ACTIVITIES (A–D) ==================== -->
+        <section id="panel-part3" class="hidden space-y-6">
+            <!-- Activity A: Recall -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-extrabold">Activity A</span>
+                    Recall Questions
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                        <p class="text-sm font-semibold text-slate-800">1. What is animation?</p>
+                        <textarea rows="2" placeholder="Write your answer..." class="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans1')" class="text-xs font-semibold text-emerald-700 hover:underline">Show/Hide Model Answer</button>
+                        <p id="ans1" class="hidden text-xs text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">Animation is the process of creating motion or visual changes (fade, move, rotate, resize) on UI elements to improve user experience and visual feedback.</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                        <p class="text-sm font-semibold text-slate-800">2. What is the purpose of Alpha Animation?</p>
+                        <textarea rows="2" placeholder="Write your answer..." class="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans2')" class="text-xs font-semibold text-emerald-700 hover:underline">Show/Hide Model Answer</button>
+                        <p id="ans2" class="hidden text-xs text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">To change the opacity (transparency) of a View, creating fade-in or fade-out effects between <code>0.0</code> and <code>1.0</code>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                        <p class="text-sm font-semibold text-slate-800">3. What is the purpose of Translate Animation?</p>
+                        <textarea rows="2" placeholder="Write your answer..." class="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans3')" class="text-xs font-semibold text-emerald-700 hover:underline">Show/Hide Model Answer</button>
+                        <p id="ans3" class="hidden text-xs text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">To move/slide a View from one position to another horizontally (X) or vertically (Y).</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                        <p class="text-sm font-semibold text-slate-800">4. Which method starts an animation?</p>
+                        <textarea rows="2" placeholder="Write your answer..." class="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                        <button onclick="toggleAnswer('ans4')" class="text-xs font-semibold text-emerald-700 hover:underline">Show/Hide Model Answer</button>
+                        <p id="ans4" class="hidden text-xs text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200"><code>startAnimation(anim)</code> called on the target View (after loading with <code>AnimationUtils.loadAnimation()</code>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities B, C, D & Evidence of Learning -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Activity B -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-extrabold">Activity B</span>
+                    <h3 class="text-sm font-bold text-slate-900 mt-3 mb-2">Reconstruction</h3>
+                    <p class="text-xs text-slate-600 mb-3">Create the following XML animation files in <code>res/anim/</code>:</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Alpha Animation (<code>alpha_anim.xml</code>)</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Rotate Animation (<code>rotate_anim.xml</code>)</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Scale Animation (<code>scale_anim.xml</code>)</label>
+                    </div>
+                </div>
+
+                <!-- Activity C -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 text-xs font-extrabold">Activity C</span>
+                    <h3 class="text-sm font-bold text-slate-900 mt-3 mb-2">Modification</h3>
+                    <p class="text-xs text-slate-600 mb-3">Modify the following attributes in your project:</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Animation duration (<code>android:duration</code>)</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Starting and ending values</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Image used in the application</label>
+                    </div>
+                </div>
+
+                <!-- Activity D -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <span class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-700 text-xs font-extrabold">Activity D</span>
+                    <h3 class="text-sm font-bold text-slate-900 mt-3 mb-2">Animated Welcome App</h3>
+                    <p class="text-xs text-slate-600 mb-3">Independent Challenge requirements:</p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Display application logo</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Apply Alpha Animation on start</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Button to rotate the logo</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-emerald-600"> Button to enlarge the logo</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidence of Learning -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-3"><i class="fa-solid fa-clipboard-check mr-2"></i>Evidence of Learning</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-800 border border-slate-700 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-emerald-500">
+                        <span>Animation runs successfully.</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-800 border border-slate-700 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-emerald-500">
+                        <span>Different animation effects can be demonstrated.</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-800 border border-slate-700 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded text-emerald-500">
+                        <span>Students can explain the purpose of each animation.</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        &copy; 2026 DFP40453 Mobile Application Development — Session 19 Learning Hub
+    </footer>
+
+    <script>
+        // Tab Switching
+        function switchTab(tabId) {
+            ['part1', 'part2', 'part3'].forEach(id => {
+                document.getElementById('panel-' + id).classList.toggle('hidden', id !== tabId);
+                const btn = document.getElementById('tab-' + id);
+                if (id === tabId) {
+                    btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-500 text-white shadow-sm';
+                } else {
+                    btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700';
+                }
+            });
+        }
+
+        // Update Learning Outcomes Counter
+        function updateLOCount() {
+            const total = document.querySelectorAll('.lo-check').length;
+            const checked = document.querySelectorAll('.lo-check:checked').length;
+            document.getElementById('lo-count').textContent = `${checked}/${total} Checked`;
+        }
+
+        // Simulator Logic
+        let currentAnim = 'alpha';
+
+        function updateDurationLabel() {
+            const val = document.getElementById('duration-slider').value;
+            document.getElementById('duration-label').textContent = val + 'ms';
+            updateSimCode(currentAnim, val);
+        }
+
+        function updateSimCode(type, duration) {
+            const xmlPath = document.getElementById('sim-xml-path');
+            const xmlCode = document.getElementById('sim-xml-code');
+            const javaCode = document.getElementById('sim-java-code');
+
+            const templates = {
+                alpha: {
+                    path: 'res/anim/alpha_anim.xml',
+                    xml: `<alpha\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    android:fromAlpha="0.0"\n    android:toAlpha="1.0"\n    android:duration="${duration}" />`,
+                    resName: 'alpha_anim'
+                },
+                translate: {
+                    path: 'res/anim/translate_anim.xml',
+                    xml: `<translate\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    android:fromXDelta="0%"\n    android:toXDelta="100%"\n    android:duration="${duration}" />`,
+                    resName: 'translate_anim'
+                },
+                rotate: {
+                    path: 'res/anim/rotate_anim.xml',
+                    xml: `<rotate\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    android:fromDegrees="0"\n    android:toDegrees="360"\n    android:pivotX="50%"\n    android:pivotY="50%"\n    android:duration="${duration}" />`,
+                    resName: 'rotate_anim'
+                },
+                scale: {
+                    path: 'res/anim/scale_anim.xml',
+                    xml: `<scale\n    xmlns:android="http://schemas.android.com/apk/res/android"\n    android:fromXScale="1.0"\n    android:toXScale="2.0"\n    android:fromYScale="1.0"\n    android:toYScale="2.0"\n    android:pivotX="50%"\n    android:pivotY="50%"\n    android:duration="${duration}" />`,
+                    resName: 'scale_anim'
+                }
+            };
+
+            const t = templates[type];
+            xmlPath.textContent = t.path;
+            xmlCode.textContent = t.xml;
+            javaCode.textContent = `ImageView image = findViewById(R.id.imageView);\nAnimation anim = AnimationUtils.loadAnimation(\n    this, R.anim.${t.resName}\n);\nimage.startAnimation(anim);`;
+        }
+
+        function runSim(type) {
+            currentAnim = type;
+            const duration = document.getElementById('duration-slider').value;
+            const target = document.getElementById('sim-target');
+            const status = document.getElementById('sim-status');
+
+            updateSimCode(type, duration);
+
+            target.className = 'w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg flex items-center justify-center text-white select-none';
+            target.style.animationDuration = duration + 'ms';
+
+            // Force reflow to restart animation
+            void target.offsetWidth;
+            target.classList.add('anim-' + type);
+            status.textContent = `Running ${type}_anim.xml (${duration}ms)`;
+        }
+
+        function resetSim() {
+            const target = document.getElementById('sim-target');
+            target.className = 'w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg flex items-center justify-center text-white select-none';
+            target.style.animation = 'none';
+            void target.offsetWidth;
+            target.style.animation = '';
+            document.getElementById('sim-status').textContent = 'Ready to animate';
+        }
+
+        // Toggle Model Answers
+        function toggleAnswer(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // Copy Code using execCommand for iframe compatibility
+        function copyCode(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Code copied to clipboard!');
+            } catch (e) {
+                showToast('Copy failed. Please select manually.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+    </script>
+</body>
+</html>

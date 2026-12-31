@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 20 Learning Hub — Multimedia: Audio & Video</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        android: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            dark: '#1e1f22',
+                            panel: '#2b2d30'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        /* Equalizer bar animation for Audio Simulator */
+        @keyframes eqBounce {
+            0%, 100% { height: 20%; }
+            50% { height: 95%; }
+        }
+        .eq-playing .eq-bar-1 { animation: eqBounce 0.55s ease-in-out infinite; }
+        .eq-playing .eq-bar-2 { animation: eqBounce 0.4s ease-in-out infinite 0.1s; }
+        .eq-playing .eq-bar-3 { animation: eqBounce 0.65s ease-in-out infinite 0.2s; }
+        .eq-playing .eq-bar-4 { animation: eqBounce 0.45s ease-in-out infinite 0.05s; }
+        .eq-playing .eq-bar-5 { animation: eqBounce 0.6s ease-in-out infinite 0.15s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg" class="text-sm font-medium">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-android text-2xl text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/20">DFP40453</span>
+                            <span class="text-xs text-slate-300 font-medium">Session 20</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Multimedia — Audio and Video</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex flex-wrap gap-2 bg-slate-900/60 p-1.5 rounded-xl border border-slate-700/60">
+                    <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-emerald-500 text-slate-950 shadow-sm">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Part 1: Plan & Simulator</span>
+                    </button>
+                    <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Part 2: P99–P106</span>
+                    </button>
+                    <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Part 3: Workbook (A–D)</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================== PART 1: TEACHING PLAN & SIMULATOR ==================== -->
+        <section id="section-part1" class="tab-section space-y-8">
+            <!-- Hero Info Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Learning Outcomes -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-emerald-600"></i>
+                            Part 1 — Learning Outcomes
+                        </h2>
+                        <span id="lo-counter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0 / 4 Checked</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">By the end of Session 20, students should be able to:</p>
+                    <div class="space-y-3" id="lo-list">
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 cursor-pointer transition">
+                            <input type="checkbox" class="lo-checkbox mt-1 w-4 h-4 accent-emerald-600 rounded">
+                            <span class="text-sm font-medium text-slate-700">Explain the purpose of multimedia in Android applications.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 cursor-pointer transition">
+                            <input type="checkbox" class="lo-checkbox mt-1 w-4 h-4 accent-emerald-600 rounded">
+                            <span class="text-sm font-medium text-slate-700">Play audio using <code class="font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">MediaPlayer</code>.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 cursor-pointer transition">
+                            <input type="checkbox" class="lo-checkbox mt-1 w-4 h-4 accent-emerald-600 rounded">
+                            <span class="text-sm font-medium text-slate-700">Display video using <code class="font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">VideoView</code>.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 cursor-pointer transition">
+                            <input type="checkbox" class="lo-checkbox mt-1 w-4 h-4 accent-emerald-600 rounded">
+                            <span class="text-sm font-medium text-slate-700">Control basic audio and video playback.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Topics Covered -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-layer-group text-emerald-600"></i>
+                            Core Topics
+                        </h2>
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-photo-film text-xs"></i></span>
+                                <span class="font-medium text-slate-800">Multimedia resources</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-music text-xs"></i></span>
+                                <span class="font-medium text-slate-800">MediaPlayer</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center"><i class="fa-solid fa-video text-xs"></i></span>
+                                <span class="font-medium text-slate-800">VideoView</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-sliders text-xs"></i></span>
+                                <span class="font-medium text-slate-800">MediaController</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center"><i class="fa-solid fa-folder-open text-xs"></i></span>
+                                <span class="font-medium text-slate-800"><code class="font-mono text-xs">res/raw</code> Resource directory</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                        Always use lowercase filenames in <code class="font-mono bg-slate-100 px-1 rounded">res/raw</code>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Android Multimedia Simulator -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </span>
+                        <div>
+                            <h2 class="font-bold text-base">Interactive Android Multimedia Simulator</h2>
+                            <p class="text-xs text-slate-400">Test <code class="text-emerald-300 font-mono">MediaPlayer</code> (Web Audio API) &amp; <code class="text-emerald-300 font-mono">VideoView</code> + <code class="text-emerald-300 font-mono">MediaController</code></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span id="sim-state-badge" class="px-3 py-1 rounded-full font-semibold bg-slate-700 text-slate-200">MediaPlayer: Created</span>
+                    </div>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Phone Mockup -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-[330px] bg-slate-900 rounded-[2.5rem] p-3.5 shadow-2xl border-4 border-slate-800">
+                            <!-- Phone Speaker Notch -->
+                            <div class="flex justify-center mb-2">
+                                <div class="w-20 h-1.5 bg-slate-700 rounded-full"></div>
+                            </div>
+                            <!-- Phone Screen -->
+                            <div class="bg-slate-50 rounded-[1.8rem] overflow-hidden border border-slate-700 flex flex-col">
+                                <!-- App Toolbar -->
+                                <div class="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between">
+                                    <span class="font-semibold text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-compact-disc"></i>
+                                        Multimedia Demo
+                                    </span>
+                                    <span class="text-[10px] bg-emerald-800 px-2 py-0.5 rounded font-mono">res/raw</span>
+                                </div>
+
+                                <div class="p-4 space-y-4">
+                                    <!-- Audio Player Section -->
+                                    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                                <i class="fa-solid fa-music text-emerald-600"></i>
+                                                sample_audio.mp3
+                                            </span>
+                                            <span id="audio-time" class="text-[11px] font-mono text-slate-500">00:00 / 00:08</span>
+                                        </div>
+
+                                        <!-- Visualizer -->
+                                        <div id="audio-eq" class="h-12 bg-slate-900 rounded-xl flex items-end justify-center gap-2 p-2 mb-3">
+                                            <div class="eq-bar-1 w-2.5 bg-emerald-400 rounded-t transition-all duration-150" style="height: 20%"></div>
+                                            <div class="eq-bar-2 w-2.5 bg-emerald-300 rounded-t transition-all duration-150" style="height: 35%"></div>
+                                            <div class="eq-bar-3 w-2.5 bg-emerald-500 rounded-t transition-all duration-150" style="height: 25%"></div>
+                                            <div class="eq-bar-4 w-2.5 bg-teal-400 rounded-t transition-all duration-150" style="height: 40%"></div>
+                                            <div class="eq-bar-5 w-2.5 bg-emerald-400 rounded-t transition-all duration-150" style="height: 20%"></div>
+                                        </div>
+
+                                        <!-- Progress Bar -->
+                                        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mb-3">
+                                            <div id="audio-progress" class="h-full bg-emerald-600 w-0 transition-all duration-150"></div>
+                                        </div>
+
+                                        <!-- Audio Buttons -->
+                                        <div class="grid grid-cols-3 gap-1.5 mb-2">
+                                            <button onclick="simPlayAudio()" class="px-2 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                                                <i class="fa-solid fa-play"></i> Play
+                                            </button>
+                                            <button onclick="simPauseAudio()" class="px-2 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                                                <i class="fa-solid fa-pause"></i> Pause
+                                            </button>
+                                            <button onclick="simRestartAudio()" class="px-2 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                                                <i class="fa-solid fa-rotate-left"></i> Restart
+                                            </button>
+                                        </div>
+                                        <button onclick="simReleaseAudio()" class="w-full py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                            <i class="fa-solid fa-power-off"></i> onDestroy() — Release MediaPlayer
+                                        </button>
+                                    </div>
+
+                                    <!-- VideoView Section -->
+                                    <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                                <i class="fa-solid fa-video text-purple-600"></i>
+                                                VideoView: sample_video.mp4
+                                            </span>
+                                        </div>
+                                        <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+                                            <canvas id="videoCanvas" class="w-full h-32 block"></canvas>
+                                            <!-- Simulated MediaController Overlay -->
+                                            <div class="bg-slate-950/85 px-2.5 py-2 flex items-center gap-2 border-t border-slate-800">
+                                                <button onclick="simToggleVideo()" id="vid-play-btn" class="text-white hover:text-emerald-400 text-xs w-6 h-6 flex items-center justify-center rounded">
+                                                    <i class="fa-solid fa-play"></i>
+                                                </button>
+                                                <button onclick="simRestartVideo()" class="text-slate-300 hover:text-white text-xs w-6 h-6 flex items-center justify-center rounded" title="Restart video">
+                                                    <i class="fa-solid fa-backward-step"></i>
+                                                </button>
+                                                <div class="flex-1 h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                                                    <div id="vid-progress" class="h-full bg-purple-500 w-0"></div>
+                                                </div>
+                                                <span id="vid-time" class="text-[10px] font-mono text-slate-300">00:00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Phone Home Indicator -->
+                            <div class="flex justify-center mt-2.5">
+                                <div class="w-24 h-1 bg-slate-600 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Java Code Trace Panel -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-lg">
+                            <div class="px-4 py-3 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between">
+                                <span class="text-xs font-mono text-slate-300 flex items-center gap-2">
+                                    <i class="fa-brands fa-java text-amber-400 text-sm"></i>
+                                    Active Java Execution Trace
+                                </span>
+                                <button onclick="simResetPlayer()" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30 border border-emerald-500/30 transition">
+                                    <i class="fa-solid fa-arrows-rotate mr-1"></i> Re-create MediaPlayer
+                                </button>
+                            </div>
+                            <pre id="sim-code-output" class="p-4 text-xs sm:text-sm font-mono text-emerald-300 overflow-x-auto leading-relaxed">// Tap any button on the Android phone simulator
+// to inspect the exact Java code executed:
+
+MediaPlayer player = MediaPlayer.create(this, R.raw.sample_audio);</pre>
+                        </div>
+
+                        <!-- Console Log -->
+                        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-terminal"></i>
+                                    Logcat Output
+                                </h3>
+                                <button onclick="clearLog()" class="text-xs text-slate-500 hover:text-slate-800">Clear</button>
+                            </div>
+                            <div id="sim-log" class="font-mono text-xs space-y-1 max-h-40 overflow-y-auto text-slate-700">
+                                <div class="text-slate-500">[Logcat] Ready. Waiting for multimedia interaction...</div>
+                            </div>
+                        </div>
+
+                        <!-- Lifecycle Tip -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5"></i>
+                            <div class="text-xs text-amber-900 leading-relaxed">
+                                <strong>Important Lifecycle Tip:</strong> Try clicking <em>onDestroy() — Release MediaPlayer</em> and then pressing <em>Play</em> again! Once <code class="font-mono bg-amber-100 px-1 rounded">release()</code> is called, the <code class="font-mono bg-amber-100 px-1 rounded">MediaPlayer</code> object is set to <code class="font-mono bg-amber-100 px-1 rounded">null</code> and calling <code class="font-mono bg-amber-100 px-1 rounded">start()</code> will fail unless you re-create it.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART 2: CODE PATTERN BANK (P99–P106) ==================== -->
+        <section id="section-part2" class="tab-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-code text-emerald-600"></i>
+                        Part 2 — Code Pattern Bank (P99–P106)
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">Copyable Android Java &amp; XML patterns for audio and video playback using <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">res/raw</code>.</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="pattern-search" oninput="filterPatterns()" placeholder="Search P99–P106..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                </div>
+            </div>
+
+            <div id="patterns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Patterns injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== PART 3: WORKBOOK & ACTIVITIES (A–D) ==================== -->
+        <section id="section-part3" class="tab-section hidden space-y-8">
+            <!-- Activity A: Recall -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">A</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Activity A — Recall</h2>
+                        <p class="text-xs text-slate-500">Answer the questions in your own words, then check the model answers.</p>
+                    </div>
+                </div>
+                <div class="space-y-5" id="activity-a-list">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Activity B: Reconstruction -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center">B</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Activity B — Reconstruction</h2>
+                        <p class="text-xs text-slate-500">Create an Android application containing the following components:</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/50 cursor-pointer transition">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-600 rounded">
+                        <span class="text-sm font-semibold text-slate-800"><i class="fa-solid fa-play text-emerald-600 mr-1.5"></i>Play button</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/50 cursor-pointer transition">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-600 rounded">
+                        <span class="text-sm font-semibold text-slate-800"><i class="fa-solid fa-pause text-amber-500 mr-1.5"></i>Pause button</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/50 cursor-pointer transition">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-600 rounded">
+                        <span class="text-sm font-semibold text-slate-800"><i class="fa-solid fa-rotate-left text-blue-600 mr-1.5"></i>Restart button</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/50 cursor-pointer transition">
+                        <input type="checkbox" class="w-4 h-4 accent-blue-600 rounded">
+                        <span class="text-sm font-semibold text-slate-800"><i class="fa-solid fa-video text-purple-600 mr-1.5"></i>VideoView to display a video</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Activity C: Debugging -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 font-bold flex items-center justify-center">C</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Activity C — Debugging</h2>
+                        <p class="text-xs text-slate-500">Identify the possible problems in the Java code snippet below.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-xl p-4 mb-5 border border-slate-800">
+                    <div class="text-[11px] font-mono text-slate-400 mb-2">Buggy Snippet (Java)</div>
+                    <pre class="font-mono text-sm text-rose-300 leading-relaxed overflow-x-auto">MediaPlayer player = MediaPlayer.create(
+    this, R.raw.music
+);
+player.start();
+player.release();
+player.start();</pre>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">1. Why might the last <code class="font-mono text-rose-700 bg-rose-50 px-1 rounded">start()</code> fail?</p>
+                        <button onclick="toggleAnswer('dbg-1')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Answer
+                        </button>
+                        <div id="dbg-1" class="hidden mt-2 text-sm text-slate-700 bg-white p-3 rounded-lg border border-emerald-200">
+                            Because <code class="font-mono text-xs bg-slate-100 px-1 rounded">player.release()</code> was already called right before it. Once released, the <code class="font-mono text-xs bg-slate-100 px-1 rounded">MediaPlayer</code> enters the <em>End</em> state and loses its system resources, so calling <code class="font-mono text-xs bg-slate-100 px-1 rounded">start()</code> throws an <code class="font-mono text-xs bg-slate-100 px-1 rounded">IllegalStateException</code> (or fails to play).
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">2. What is the purpose of <code class="font-mono text-emerald-700 bg-emerald-50 px-1 rounded">release()</code>?</p>
+                        <button onclick="toggleAnswer('dbg-2')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Answer
+                        </button>
+                        <div id="dbg-2" class="hidden mt-2 text-sm text-slate-700 bg-white p-3 rounded-lg border border-emerald-200">
+                            It frees up memory and underlying system audio/media hardware resources allocated by the <code class="font-mono text-xs bg-slate-100 px-1 rounded">MediaPlayer</code> object, preventing memory leaks and battery drain.
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                        <p class="text-sm font-semibold text-slate-800 mb-2">3. When should <code class="font-mono text-emerald-700 bg-emerald-50 px-1 rounded">release()</code> be called?</p>
+                        <button onclick="toggleAnswer('dbg-3')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                            <i class="fa-solid fa-eye"></i> Show / Hide Answer
+                        </button>
+                        <div id="dbg-3" class="hidden mt-2 text-sm text-slate-700 bg-white p-3 rounded-lg border border-emerald-200">
+                            It should be called when the Activity is no longer using the player, such as inside the <code class="font-mono text-xs bg-slate-100 px-1 rounded">onDestroy()</code> lifecycle method (and optionally <code class="font-mono text-xs bg-slate-100 px-1 rounded">onStop()</code> if audio should stop when leaving the screen).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity D & Evidence of Learning -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 font-bold flex items-center justify-center">D</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Activity D — Independent Challenge</h2>
+                            <p class="text-xs text-slate-500">Create a Multimedia Learning Application</p>
+                        </div>
+                    </div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Requirements Checklist</p>
+                    <div class="space-y-2.5 text-sm">
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-purple-600 rounded">
+                            <span>Display an application title.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-purple-600 rounded">
+                            <span>Play an audio file.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-purple-600 rounded">
+                            <span>Pause audio.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-purple-600 rounded">
+                            <span>Restart audio from the beginning.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-purple-600 rounded">
+                            <span>Display a video.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-purple-600 rounded">
+                            <span>Provide video playback controls.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900">Evidence of Learning</h2>
+                                <p class="text-xs text-slate-500">Verify all criteria before submission</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/50 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded">
+                                <span class="text-sm font-medium text-slate-800">Audio plays successfully.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/50 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded">
+                                <span class="text-sm font-medium text-slate-800">Pause and restart functions work.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/50 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded">
+                                <span class="text-sm font-medium text-slate-800">Video displays and plays.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/50 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded">
+                                <span class="text-sm font-medium text-slate-800">No application crash.</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button onclick="showToast('Evidence checklist saved locally in your browser session!')" class="mt-6 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Confirm Readiness
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>&copy; 2026 Hub Pembelajaran Interaktif — DFP40453 Mobile Application Development</span>
+            <span class="font-medium text-slate-700">Pn Farihan Elyana binti Zahari, JTMK PTSS</span>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATA: CODE PATTERN BANK (P99–P106) ====================
+        const codePatterns = [
+            {
+                id: 'P99',
+                title: 'Add Audio File',
+                lang: 'Steps',
+                badgeColor: 'bg-rose-100 text-rose-700',
+                note: 'Use lowercase filenames only (letters, numbers, underscores).',
+                code: `1. Create directory: app/src/main/res/raw
+2. Copy the audio file into the directory.
+3. Use lowercase filenames, for example:
+   sample_audio.mp3`
+            },
+            {
+                id: 'P100',
+                title: 'Create MediaPlayer',
+                lang: 'Java',
+                badgeColor: 'bg-blue-100 text-blue-700',
+                note: 'Initializes MediaPlayer using a resource inside res/raw.',
+                code: `MediaPlayer player = MediaPlayer.create(
+    this, R.raw.sample_audio
+);`
+            },
+            {
+                id: 'P101',
+                title: 'Play Audio',
+                lang: 'Java',
+                badgeColor: 'bg-emerald-100 text-emerald-700',
+                note: 'Starts or resumes playback of the audio.',
+                code: `player.start();`
+            },
+            {
+                id: 'P102',
+                title: 'Pause Audio',
+                lang: 'Java',
+                badgeColor: 'bg-amber-100 text-amber-700',
+                note: 'Checks if audio is currently playing before pausing.',
+                code: `if (player.isPlaying()) {
+    player.pause();
+}`
+            },
+            {
+                id: 'P103',
+                title: 'Restart Audio from Beginning',
+                lang: 'Java',
+                badgeColor: 'bg-indigo-100 text-indigo-700',
+                note: 'Moves playback position back to 0 ms and starts playing.',
+                code: `player.seekTo(0);
+player.start();`
+            },
+            {
+                id: 'P104',
+                title: 'Release MediaPlayer',
+                lang: 'Java',
+                badgeColor: 'bg-rose-100 text-rose-700',
+                note: 'Call the release code when the Activity is no longer using the player, such as in onDestroy().',
+                code: `if (player != null) {
+    player.release();
+    player = null;
+}`
+            },
+            {
+                id: 'P105',
+                title: 'Add VideoView XML',
+                lang: 'XML',
+                badgeColor: 'bg-purple-100 text-purple-700',
+                note: 'Places a VideoView widget inside your layout XML file.',
+                code: `<VideoView
+    android:id="@+id/videoView"
+    android:layout_width="match_parent"
+    android:layout_height="250dp"/>`
+            },
+            {
+                id: 'P106',
+                title: 'Play Video',
+                lang: 'Java',
+                badgeColor: 'bg-purple-100 text-purple-700',
+                note: 'Place sample_video.mp4 inside res/raw. MediaController provides standard playback controls.',
+                code: `VideoView videoView = findViewById(R.id.videoView);
+
+String path = "android.resource://" + getPackageName() + "/" + R.raw.sample_video;
+
+Uri uri = Uri.parse(path);
+videoView.setVideoURI(uri);
+
+MediaController controller = new MediaController(this);
+controller.setAnchorView(videoView);
+videoView.setMediaController(controller);
+
+videoView.start();`
+            }
+        ];
+
+        // ==================== DATA: ACTIVITY A RECALL ====================
+        const recallQuestions = [
+            {
+                q: '1. What is the purpose of MediaPlayer?',
+                a: 'MediaPlayer is used to play and control audio (and video) files in an Android application, including starting, pausing, seeking, and releasing media resources.'
+            },
+            {
+                q: '2. What is the purpose of VideoView?',
+                a: 'VideoView is a UI widget used to load and display video content on the screen, often paired with MediaController for standard playback controls.'
+            },
+            {
+                q: '3. Where should audio and video files be stored for this example?',
+                a: 'Inside the res/raw resource directory using lowercase filenames (e.g., sample_audio.mp3 and sample_video.mp4).'
+            },
+            {
+                q: '4. Why should MediaPlayer be released?',
+                a: 'To free up memory and system audio hardware resources when the Activity is destroyed or no longer needs playback, preventing memory leaks and battery drain.'
+            }
+        ];
+
+        // ==================== TAB SWITCHING ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-sm');
+                btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+        }
+
+        // ==================== TOAST HELPER ====================
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            const iconEl = document.getElementById('toast-icon');
+            msgEl.textContent = message;
+            iconEl.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('hidden', 'translate-y-4', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2500);
+        }
+
+        // ==================== COPY TO CLIPBOARD ====================
+        function copyText(text, label = 'Code') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied to clipboard!`);
+            } catch (e) {
+                showToast('Unable to copy text.', true);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==================== RENDER PATTERNS ====================
+        function renderPatterns(list) {
+            const grid = document.getElementById('patterns-grid');
+            grid.innerHTML = list.map((p, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold font-mono ${p.badgeColor}">${p.id}</span>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">${p.title}</h3>
+                        </div>
+                        <button onclick="copyPattern('${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 p-4 flex-1">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">${p.lang}</div>
+                        <pre class="font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">${escapeHtml(p.code)}</pre>
+                    </div>
+                    <div class="px-4 py-3 bg-slate-50 text-xs text-slate-600 border-t border-slate-100 flex items-start gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                        <span>${p.note}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function copyPattern(id) {
+            const p = codePatterns.find(item => item.id === id);
+            if (p) copyText(p.code, `${p.id} (${p.title})`);
+        }
+
+        function filterPatterns() {
+            const q = document.getElementById('pattern-search').value.toLowerCase();
+            const filtered = codePatterns.filter(p =>
+                p.id.toLowerCase().includes(q) ||
+                p.title.toLowerCase().includes(q) ||
+                p.code.toLowerCase().includes(q) ||
+                p.note.toLowerCase().includes(q)
+            );
+            renderPatterns(filtered);
+        }
+
+        // ==================== RENDER ACTIVITY A ====================
+        function renderActivityA() {
+            const container = document.getElementById('activity-a-list');
+            container.innerHTML = recallQuestions.map((item, i) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5">
+                    <p class="text-sm font-semibold text-slate-800">${item.q}</p>
+                    <textarea rows="2" placeholder="Type your answer here..." class="w-full p-2.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                    <button onclick="toggleAnswer('ans-a-${i}')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Show / Hide Model Answer
+                    </button>
+                    <div id="ans-a-${i}" class="hidden text-sm text-slate-700 bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+                        <strong>Model Answer:</strong> ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAnswer(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // ==================== SIMULATOR LOGIC (Audio via Web Audio API) ====================
+        let playerCreated = true;
+        let audioPlaying = false;
+        let audioSeconds = 0;
+        const audioDuration = 8;
+        let audioInterval = null;
+        let audioCtx = null;
+        let toneInterval = null;
+
+        const melodyFreqs = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63];
+
+        function appendLog(msg, type = 'info') {
+            const log = document.getElementById('sim-log');
+            const color = type === 'err' ? 'text-rose-600 font-semibold' : type === 'ok' ? 'text-emerald-700' : 'text-slate-700';
+            const line = document.createElement('div');
+            line.className = color;
+            line.textContent = `[Logcat] ${msg}`;
+            log.appendChild(line);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('sim-log').innerHTML = '<div class="text-slate-500">[Logcat] Cleared.</div>';
+        }
+
+        function updateSimUI(stateText, badgeClass, codeText) {
+            const badge = document.getElementById('sim-state-badge');
+            badge.textContent = stateText;
+            badge.className = `px-3 py-1 rounded-full font-semibold ${badgeClass}`;
+            if (codeText) {
+                document.getElementById('sim-code-output').textContent = codeText;
+            }
+        }
+
+        function playToneNote(index) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = melodyFreqs[index % melodyFreqs.length];
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.5);
+            } catch (e) {
+                // Ignore if audio context blocked
+            }
+        }
+
+        function formatSec(s) {
+            const sec = Math.floor(s);
+            return `00:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function simPlayAudio() {
+            if (!playerCreated) {
+                updateSimUI('MediaPlayer: NULL (Released)', 'bg-rose-600 text-white',
+`// ERROR: player is null because release() was called!
+player.start(); // -> NullPointerException / IllegalStateException`);
+                appendLog('ERROR: Cannot call start() after release()! Re-create MediaPlayer first.', 'err');
+                showToast('MediaPlayer is released! Click Re-create MediaPlayer.', true);
+                return;
+            }
+            if (audioPlaying) return;
+            audioPlaying = true;
+            document.getElementById('audio-eq').classList.add('eq-playing');
+            updateSimUI('MediaPlayer: Playing', 'bg-emerald-500 text-slate-950',
+`// P101 - Play Audio
+player.start();`);
+            appendLog('player.start() called — playing sample_audio.mp3', 'ok');
+
+            playToneNote(Math.floor(audioSeconds));
+            clearInterval(audioInterval);
+            audioInterval = setInterval(() => {
+                audioSeconds += 0.25;
+                if (audioSeconds >= audioDuration) {
+                    audioSeconds = audioDuration;
+                    simPauseAudio(true);
+                    return;
+                }
+                const pct = (audioSeconds / audioDuration) * 100;
+                document.getElementById('audio-progress').style.width = `${pct}%`;
+                document.getElementById('audio-time').textContent = `${formatSec(audioSeconds)} / 00:08`;
+            }, 250);
+
+            clearInterval(toneInterval);
+            toneInterval = setInterval(() => {
+                if (audioPlaying && audioSeconds < audioDuration) {
+                    playToneNote(Math.floor(audioSeconds));
+                }
+            }, 1000);
+        }
+
+        function simPauseAudio(ended = false) {
+            if (!playerCreated) {
+                appendLog('player is null — nothing to pause.', 'err');
+                return;
+            }
+            audioPlaying = false;
+            clearInterval(audioInterval);
+            clearInterval(toneInterval);
+            document.getElementById('audio-eq').classList.remove('eq-playing');
+            if (!ended) {
+                updateSimUI('MediaPlayer: Paused', 'bg-amber-500 text-slate-950',
+`// P102 - Pause Audio
+if (player.isPlaying()) {
+    player.pause();
+}`);
+                appendLog('player.pause() executed.');
+            } else {
+                updateSimUI('MediaPlayer: Completed', 'bg-slate-600 text-white');
+                appendLog('Audio playback completed.');
+            }
+        }
+
+        function simRestartAudio() {
+            if (!playerCreated) {
+                appendLog('ERROR: Cannot seekTo(0) on a released MediaPlayer!', 'err');
+                showToast('Re-create MediaPlayer first.', true);
+                return;
+            }
+            audioSeconds = 0;
+            document.getElementById('audio-progress').style.width = '0%';
+            document.getElementById('audio-time').textContent = '00:00 / 00:08';
+            audioPlaying = false;
+            clearInterval(audioInterval);
+            clearInterval(toneInterval);
+            simPlayAudio();
+            updateSimUI('MediaPlayer: Restarted', 'bg-blue-500 text-white',
+`// P103 - Restart Audio from Beginning
+player.seekTo(0);
+player.start();`);
+            appendLog('player.seekTo(0); player.start(); executed.', 'ok');
+        }
+
+        function simReleaseAudio() {
+            audioPlaying = false;
+            playerCreated = false;
+            clearInterval(audioInterval);
+            clearInterval(toneInterval);
+            document.getElementById('audio-eq').classList.remove('eq-playing');
+            updateSimUI('MediaPlayer: Released (null)', 'bg-rose-600 text-white',
+`// P104 - Release MediaPlayer (inside onDestroy)
+if (player != null) {
+    player.release();
+    player = null;
+}`);
+            appendLog('onDestroy(): player.release(); player = null;', 'err');
+        }
+
+        function simResetPlayer() {
+            playerCreated = true;
+            audioPlaying = false;
+            audioSeconds = 0;
+            clearInterval(audioInterval);
+            clearInterval(toneInterval);
+            document.getElementById('audio-eq').classList.remove('eq-playing');
+            document.getElementById('audio-progress').style.width = '0%';
+            document.getElementById('audio-time').textContent = '00:00 / 00:08';
+            updateSimUI('MediaPlayer: Created', 'bg-slate-700 text-slate-200',
+`// P100 - Create MediaPlayer
+MediaPlayer player = MediaPlayer.create(this, R.raw.sample_audio);`);
+            appendLog('MediaPlayer re-created from R.raw.sample_audio.', 'ok');
+        }
+
+        // ==================== VIDEO VIEW CANVAS SIMULATOR ====================
+        let videoPlaying = false;
+        let videoFrame = 0;
+        const maxVideoFrames = 300; // ~10s at 30fps
+        let canvasEl, ctx;
+
+        function resizeVideoCanvas() {
+            if (!canvasEl) return;
+            const rect = canvasEl.getBoundingClientRect();
+            canvasEl.width = rect.width || 280;
+            canvasEl.height = rect.height || 128;
+            drawVideoFrame();
+        }
+
+        function drawVideoFrame() {
+            if (!ctx) return;
+            const w = canvasEl.width;
+            const h = canvasEl.height;
+
+            // Animated gradient background
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#1e1b4b');
+            grad.addColorStop(1, '#065f46');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Moving circle graphic representing video motion
+            const t = videoFrame * 0.05;
+            const cx = w / 2 + Math.sin(t) * (w * 0.25);
+            const cy = h / 2 + Math.cos(t * 1.4) * (h * 0.2);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(168, 85, 247, 0.75)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(w - cx, h - cy, 12, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(52, 211, 153, 0.8)';
+            ctx.fill();
+
+            // Text overlay
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            ctx.font = '600 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(videoPlaying ? 'Playing sample_video.mp4' : 'VideoView Ready', w / 2, h / 2 + 4);
+
+            // Progress UI
+            const pct = (videoFrame / maxVideoFrames) * 100;
+            document.getElementById('vid-progress').style.width = `${pct}%`;
+            document.getElementById('vid-time').textContent = formatSec((videoFrame / maxVideoFrames) * 10);
+        }
+
+        function animateVideo() {
+            if (videoPlaying) {
+                videoFrame = (videoFrame + 1) % maxVideoFrames;
+                drawVideoFrame();
+            }
+            requestAnimationFrame(animateVideo);
+        }
+
+        function simToggleVideo() {
+            videoPlaying = !videoPlaying;
+            const icon = document.querySelector('#vid-play-btn i');
+            icon.className = videoPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            if (videoPlaying) {
+                updateSimUI('VideoView: Playing', 'bg-purple-600 text-white',
+`// P106 - Play Video
+VideoView videoView = findViewById(R.id.videoView);
+String path = "android.resource://" + getPackageName() + "/" + R.raw.sample_video;
+Uri uri = Uri.parse(path);
+videoView.setVideoURI(uri);
+MediaController controller = new MediaController(this);
+controller.setAnchorView(videoView);
+videoView.setMediaController(controller);
+videoView.start();`);
+                appendLog('videoView.start() with MediaController.', 'ok');
+            } else {
+                appendLog('VideoView paused via MediaController.');
+            }
+            drawVideoFrame();
+        }
+
+        function simRestartVideo() {
+            videoFrame = 0;
+            drawVideoFrame();
+            if (!videoPlaying) simToggleVideo();
+            appendLog('VideoView restarted from 00:00.');
+        }
+
+        // ==================== INIT ====================
+        window.onload = function () {
+            renderPatterns(codePatterns);
+            renderActivityA();
+
+            // LO Checklist Counter
+            const loBoxes = document.querySelectorAll('.lo-checkbox');
+            loBoxes.forEach(box => {
+                box.addEventListener('change', () => {
+                    const checked = document.querySelectorAll('.lo-checkbox:checked').length;
+                    document.getElementById('lo-counter').textContent = `${checked} / ${loBoxes.length} Checked`;
+                });
+            });
+
+            // Video Canvas Setup
+            canvasEl = document.getElementById('videoCanvas');
+            ctx = canvasEl.getContext('2d');
+            resizeVideoCanvas();
+            window.addEventListener('resize', resizeVideoCanvas);
+            animateVideo();
+        };
+    </script>
+</body>
+</html>

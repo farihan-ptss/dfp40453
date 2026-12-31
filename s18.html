@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 18 Learning Hub — Activity Result API & Telephony/SMS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            android: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Subtle phone screen transition */
+    .screen-fade {
+      animation: fadeSlide 0.25s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i class="fa-brands fa-android text-2xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 rounded-full">DFP40453</span>
+            <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">Session 18</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight mt-0.5">
+            Activity Result API &amp; Telephony/SMS
+          </h1>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2" aria-label="Main Tabs">
+        <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2">
+          <i class="fa-solid fa-mobile-screen-button"></i> Part 1: Plan &amp; Simulator
+        </button>
+        <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-code"></i> Part 2: P89–P93
+        </button>
+        <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-book-open"></i> Part 3: Workbook (A–D)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ==================== PART 1: TEACHING PLAN & SIMULATOR ==================== -->
+    <section id="panel-part1" class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Learning Outcomes & Topics -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Learning Outcomes Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-bullseye text-emerald-600"></i>
+                Learning Outcomes
+              </h2>
+              <span id="lo-progress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">0 / 4 Checked</span>
+            </div>
+            <p class="text-sm text-slate-500 mb-4">Students should be able to (check off as you master each outcome):</p>
+            <div class="space-y-3" id="lo-list">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLoProgress()" />
+                <span class="text-sm text-slate-700 font-medium">Explain the purpose of returning results from another Activity.</span>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLoProgress()" />
+                <span class="text-sm text-slate-700 font-medium">Use Activity Result API (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">registerForActivityResult()</code>).</span>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLoProgress()" />
+                <span class="text-sm text-slate-700 font-medium">Open the SMS application using Intent (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ACTION_SENDTO</code>).</span>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="lo-check mt-1 w-4 h-4 accent-emerald-600 rounded" onchange="updateLoProgress()" />
+                <span class="text-sm text-slate-700 font-medium">Prepare an SMS message with a recipient and message body.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Topics Overview Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <i class="fa-solid fa-layer-group text-indigo-600"></i>
+              Core Topics
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold uppercase text-indigo-600 mb-1">Topic 1</div>
+                <h3 class="font-bold text-slate-900 text-sm mb-1">Activity Result API</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Modern, lifecycle-safe way to start another Activity and receive a result back using <code class="font-mono text-indigo-700">registerForActivityResult()</code> and <code class="font-mono text-indigo-700">StartActivityForResult</code>.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold uppercase text-emerald-600 mb-1">Topic 2</div>
+                <h3 class="font-bold text-slate-900 text-sm mb-1">Telephony &amp; SMS Intent</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Uses an implicit Intent (<code class="font-mono text-emerald-700">Intent.ACTION_SENDTO</code>) with <code class="font-mono text-emerald-700">smsto:</code> URI and <code class="font-mono text-emerald-700">sms_body</code> extra to open the messaging app safely.
+                </p>
+              </div>
+            </div>
+
+            <!-- Important Safety Note -->
+            <div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5"></i>
+              <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                <strong>Important:</strong> This SMS example opens the messaging application with the recipient and message prepared. The user must review and send the message manually. It <strong>does not</strong> send SMS automatically.
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Java Trace Card -->
+          <div class="bg-slate-900 rounded-2xl shadow-sm p-5 text-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                <i class="fa-solid fa-terminal"></i> Live Execution Trace
+              </span>
+              <span id="trace-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">MainActivity.java</span>
+            </div>
+            <pre id="trace-code" class="font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed">// Interact with the Android phone simulator on the right
+// to see the exact Java code executed at each step.</pre>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Android Simulator -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-sm bg-slate-900 rounded-[2.75rem] p-3 shadow-2xl border-4 border-slate-800">
+            <!-- Phone Notch / Status Bar -->
+            <div class="bg-slate-950 rounded-t-[2rem] px-6 pt-3 pb-2 flex items-center justify-between text-white text-xs">
+              <span class="font-semibold">10:45</span>
+              <div class="w-16 h-4 bg-slate-800 rounded-full"></div>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-battery-three-quarters"></i>
+              </div>
+            </div>
+
+            <!-- Phone Screen Area -->
+            <div class="bg-white rounded-b-[2rem] overflow-hidden min-h-[470px] flex flex-col justify-between relative">
+
+              <!-- SCREEN 1: MainActivity -->
+              <div id="sim-main" class="screen-fade flex flex-col flex-1">
+                <div class="bg-emerald-600 text-white px-5 py-4 shadow-sm">
+                  <div class="text-[11px] uppercase tracking-wider opacity-80">Session 18 Demo</div>
+                  <div class="font-bold text-base">MainActivity</div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col gap-4">
+                  <!-- Result Display -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                    <div class="text-[11px] font-mono text-slate-400 mb-1">TextView (R.id.txtResult)</div>
+                    <div id="sim-txtResult" class="text-sm font-bold text-slate-800 min-h-[24px]">
+                      Waiting for result...
+                    </div>
+                  </div>
+
+                  <!-- Launch Second Activity Button -->
+                  <button onclick="simLaunchSecond()" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Launch SecondActivity (P91)
+                  </button>
+
+                  <hr class="border-slate-200 my-1" />
+
+                  <!-- Quick SMS Form inside MainActivity -->
+                  <div class="space-y-2.5">
+                    <div class="text-xs font-bold text-slate-600 uppercase tracking-wide flex items-center gap-1.5">
+                      <i class="fa-solid fa-comment-sms text-emerald-600"></i> Prepare SMS Intent (P93)
+                    </div>
+                    <input id="sim-phone" type="text" value="0123456789" placeholder="Phone number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    <textarea id="sim-sms-body" rows="2" placeholder="SMS message body" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none">Hello, this is a test message.</textarea>
+                    <button onclick="simOpenSms()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                      <i class="fa-solid fa-paper-plane"></i>
+                      Open SMS App
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN 2: SecondActivity -->
+              <div id="sim-second" class="hidden screen-fade flex flex-col flex-1">
+                <div class="bg-indigo-600 text-white px-5 py-4 shadow-sm flex items-center gap-3">
+                  <button onclick="simCancelSecond()" class="p-1 rounded-lg hover:bg-indigo-500 transition" title="Cancel and go back">
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider opacity-80">Returning Result (P92)</div>
+                    <div class="font-bold text-base">SecondActivity</div>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col gap-4">
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Choose a message below to return back to <code class="font-mono text-indigo-700">MainActivity</code> via <code class="font-mono text-indigo-700">setResult(RESULT_OK, result)</code> and <code class="font-mono text-indigo-700">finish()</code>.
+                  </p>
+                  <div class="space-y-2">
+                    <button onclick="simReturnResult('Selected successfully')" class="w-full p-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-sm font-semibold text-left transition flex items-center justify-between">
+                      <span>"Selected successfully"</span>
+                      <i class="fa-solid fa-check-circle text-indigo-600"></i>
+                    </button>
+                    <button onclick="simReturnResult('Option A: Lab Approved')" class="w-full p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold text-left transition flex items-center justify-between">
+                      <span>"Option A: Lab Approved"</span>
+                      <i class="fa-solid fa-circle-chevron-right text-slate-400"></i>
+                    </button>
+                    <button onclick="simReturnResult('Option B: Student Verified')" class="w-full p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold text-left transition flex items-center justify-between">
+                      <span>"Option B: Student Verified"</span>
+                      <i class="fa-solid fa-circle-chevron-right text-slate-400"></i>
+                    </button>
+                  </div>
+                  <div class="mt-auto">
+                    <button onclick="simCancelSecond()" class="w-full py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm transition">
+                      Cancel (RESULT_CANCELED)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN 3: Device SMS App -->
+              <div id="sim-sms" class="hidden screen-fade flex flex-col flex-1">
+                <div class="bg-sky-600 text-white px-5 py-4 shadow-sm flex items-center gap-3">
+                  <button onclick="simBackToMainFromSms()" class="p-1 rounded-lg hover:bg-sky-500 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider opacity-80">Implicit Intent App</div>
+                    <div class="font-bold text-base">Messages (SMS)</div>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col gap-4 bg-slate-50">
+                  <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+                    <div class="text-[11px] text-slate-400 font-semibold uppercase">To (smsto:)</div>
+                    <div id="sms-preview-to" class="font-mono font-bold text-slate-900 text-sm mt-0.5">0123456789</div>
+                  </div>
+
+                  <div class="flex-1 flex flex-col justify-end">
+                    <div class="bg-sky-100 border border-sky-200 text-sky-900 text-xs rounded-xl p-3 mb-3">
+                      <i class="fa-solid fa-circle-info mr-1"></i>
+                      Message pre-filled from <code class="font-mono">sms_body</code>. User must tap <strong>Send</strong> manually.
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-2xl border border-slate-300 p-2 flex items-end gap-2 shadow-sm">
+                    <div id="sms-preview-body" class="flex-1 text-sm text-slate-800 px-2 py-1.5 min-h-[40px] max-h-[90px] overflow-y-auto">
+                      Hello, this is a test message.
+                    </div>
+                    <button onclick="simSendSmsManual()" class="w-10 h-10 rounded-xl bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 transition" title="Send manually">
+                      <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Android Navigation Bar -->
+              <div class="bg-slate-100 border-t border-slate-200 py-2.5 flex items-center justify-around text-slate-500 text-sm">
+                <button onclick="simResetMain()" class="hover:text-slate-800 px-4"><i class="fa-solid fa-caret-left text-lg"></i></button>
+                <button onclick="simResetMain()" class="hover:text-slate-800 px-4"><i class="fa-regular fa-circle"></i></button>
+                <button onclick="simResetMain()" class="hover:text-slate-800 px-4"><i class="fa-regular fa-square"></i></button>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-3 text-center">
+            Interactive Simulator: Test <strong>P89–P93</strong> live above.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: CODE PATTERN BANK (P89–P93) ==================== -->
+    <section id="panel-part2" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Code Pattern Bank (P89–P93)</h2>
+          <p class="text-sm text-slate-600 mt-1">Copy-ready Java patterns for Activity Result API and Telephony/SMS Intent.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold self-start sm:self-center">
+          5 Java Patterns
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- P89 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-indigo-600">P89</span>
+              <h3 class="font-bold text-slate-900 text-sm">Declare Activity Result Launcher</h3>
+            </div>
+            <button onclick="copyCode('code-p89')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre id="code-p89" class="p-5 bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto flex-1">private ActivityResultLauncher&lt;Intent&gt; launcher;</pre>
+        </div>
+
+        <!-- P91 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-indigo-600">P91</span>
+              <h3 class="font-bold text-slate-900 text-sm">Launch Second Activity</h3>
+            </div>
+            <button onclick="copyCode('code-p91')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre id="code-p91" class="p-5 bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto flex-1">Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+
+launcher.launch(intent);</pre>
+        </div>
+
+        <!-- P90 (Full Width) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden lg:col-span-2 flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-indigo-600">P90</span>
+              <h3 class="font-bold text-slate-900 text-sm">Register Activity Result Launcher</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Register the launcher in <code class="font-mono">onCreate()</code> before the Activity reaches the STARTED state.</p>
+            </div>
+            <button onclick="copyCode('code-p90')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre id="code-p90" class="p-5 bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">TextView txtResult = findViewById(R.id.txtResult);
+
+launcher = registerForActivityResult(
+    new ActivityResultContracts.StartActivityForResult(), result -&gt; {
+        if (result.getResultCode() == RESULT_OK) {
+            Intent data = result.getData();
+            if (data != null) {
+                String message = data.getStringExtra("resultData");
+                txtResult.setText(message);
+            }
+        }
+    }
+);</pre>
+        </div>
+
+        <!-- P92 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-indigo-600">P92</span>
+              <h3 class="font-bold text-slate-900 text-sm">Return Result from Second Activity</h3>
+            </div>
+            <button onclick="copyCode('code-p92')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre id="code-p92" class="p-5 bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed flex-1">Intent result = new Intent();
+result.putExtra("resultData", "Selected successfully");
+setResult(RESULT_OK, result);
+finish();</pre>
+        </div>
+
+        <!-- P93 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-emerald-600">P93</span>
+              <h3 class="font-bold text-slate-900 text-sm">Open SMS Application</h3>
+            </div>
+            <button onclick="copyCode('code-p93')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre id="code-p93" class="p-5 bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed flex-1">Intent intent = new Intent(Intent.ACTION_SENDTO);
+intent.setData(Uri.parse("smsto:0123456789"));
+intent.putExtra("sms_body", "Hello, this is a test message.");
+startActivity(intent);</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: CODE RECALL WORKBOOK & ACTIVITIES ==================== -->
+    <section id="panel-part3" class="hidden space-y-6">
+
+      <!-- Activity A: Recall -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-indigo-600">Activity A</span>
+            <h2 class="text-lg font-bold text-slate-900">Recall Questions</h2>
+          </div>
+          <button onclick="toggleAllAnswers()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+            Show / Hide All Model Answers
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-sm font-semibold text-slate-800 mb-2">1. What is the purpose of Activity Result API?</label>
+            <textarea rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Write your answer here..."></textarea>
+            <button onclick="toggleAnswer('ans-1')" class="mt-2 text-xs font-semibold text-indigo-600 hover:underline">Toggle Model Answer</button>
+            <div id="ans-1" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              To launch another Activity (or system contract) and safely receive a result/data back while respecting the Activity lifecycle.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-sm font-semibold text-slate-800 mb-2">2. What is the purpose of <code class="font-mono text-indigo-700">launcher.launch()</code>?</label>
+            <textarea rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Write your answer here..."></textarea>
+            <button onclick="toggleAnswer('ans-2')" class="mt-2 text-xs font-semibold text-indigo-600 hover:underline">Toggle Model Answer</button>
+            <div id="ans-2" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              It triggers/starts the target Activity using the registered <code class="font-mono">ActivityResultLauncher</code> and passes the Intent.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-sm font-semibold text-slate-800 mb-2">3. What is the purpose of <code class="font-mono text-indigo-700">setResult()</code>?</label>
+            <textarea rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Write your answer here..."></textarea>
+            <button onclick="toggleAnswer('ans-3')" class="mt-2 text-xs font-semibold text-indigo-600 hover:underline">Toggle Model Answer</button>
+            <div id="ans-3" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              It attaches the result code (e.g., <code class="font-mono">RESULT_OK</code>) and the Intent containing return data before closing the second Activity with <code class="font-mono">finish()</code>.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-sm font-semibold text-slate-800 mb-2">4. Which Intent action is used to open the SMS application?</label>
+            <textarea rows="1" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Write your answer here..."></textarea>
+            <button onclick="toggleAnswer('ans-4')" class="mt-2 text-xs font-semibold text-indigo-600 hover:underline">Toggle Model Answer</button>
+            <div id="ans-4" class="hidden mt-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              <code class="font-mono font-bold">Intent.ACTION_SENDTO</code> (paired with URI <code class="font-mono">Uri.parse("smsto:...")</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activities B, C, D Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Activity B -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
+          <span class="text-xs font-bold uppercase text-indigo-600">Activity B</span>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Reconstruction</h3>
+          <p class="text-xs text-slate-600 mb-3">Create an application:</p>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside flex-1">
+            <li><code class="font-mono text-xs bg-slate-100 px-1 rounded">MainActivity</code> opens <code class="font-mono text-xs bg-slate-100 px-1 rounded">SecondActivity</code>.</li>
+            <li><code class="font-mono text-xs bg-slate-100 px-1 rounded">SecondActivity</code> returns a selected message.</li>
+            <li><code class="font-mono text-xs bg-slate-100 px-1 rounded">MainActivity</code> displays the returned message.</li>
+          </ul>
+          <label class="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-700 pt-3 border-t border-slate-100 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" /> Mark as completed
+          </label>
+        </div>
+
+        <!-- Activity C -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
+          <span class="text-xs font-bold uppercase text-emerald-600">Activity C</span>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Modification</h3>
+          <p class="text-xs text-slate-600 mb-3">Modify the SMS application:</p>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside flex-1">
+            <li>Change the phone number.</li>
+            <li>Change the SMS message.</li>
+            <li>Add a button to open the SMS application.</li>
+          </ul>
+          <label class="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-700 pt-3 border-t border-slate-100 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" /> Mark as completed
+          </label>
+        </div>
+
+        <!-- Activity D -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
+          <span class="text-xs font-bold uppercase text-sky-600">Activity D</span>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Independent Challenge</h3>
+          <p class="text-xs text-slate-600 mb-3">Create a <strong>Student Contact Application</strong>:</p>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside flex-1">
+            <li>Enter contact number.</li>
+            <li>Enter message.</li>
+            <li>Click <strong>Send SMS</strong>.</li>
+            <li>Open the device messaging app with the details prepared.</li>
+          </ul>
+          <label class="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-700 pt-3 border-t border-slate-100 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" /> Mark as completed
+          </label>
+        </div>
+      </div>
+
+      <!-- Evidence of Learning -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
+        <h3 class="text-base font-bold text-emerald-900 flex items-center gap-2 mb-3">
+          <i class="fa-solid fa-clipboard-check"></i> Evidence of Learning Checklist
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-emerald-200 cursor-pointer text-sm font-medium text-slate-800">
+            <input type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
+            Activity result returned correctly.
+          </label>
+          <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-emerald-200 cursor-pointer text-sm font-medium text-slate-800">
+            <input type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
+            SMS application opens.
+          </label>
+          <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-emerald-200 cursor-pointer text-sm font-medium text-slate-800">
+            <input type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
+            Recipient and message displayed correctly.
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+      &copy; 2026 DFP40453 Mobile Application Development &mdash; Pn Farihan Elyana binti Zahari, JTMK PTSS
+    </div>
+  </footer>
+
+  <script>
+    // ---- Tab Switching ----
+    function switchTab(tabName) {
+      const tabs = ['part1', 'part2', 'part3'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+          btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        }
+      });
+    }
+
+    // ---- Learning Outcomes Progress ----
+    function updateLoProgress() {
+      const checks = document.querySelectorAll('.lo-check');
+      const checked = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('lo-progress').textContent = `${checked} / ${checks.length} Checked`;
+    }
+
+    // ---- Toast Helper (No alert()) ----
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // ---- Copy Code Helper ----
+    function copyCode(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Code copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy code.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ---- Simulator Functions ----
+    function setTrace(fileName, codeText) {
+      document.getElementById('trace-badge').textContent = fileName;
+      document.getElementById('trace-code').textContent = codeText;
+    }
+
+    function showSimScreen(screenId) {
+      ['sim-main', 'sim-second', 'sim-sms'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    function simLaunchSecond() {
+      showSimScreen('sim-second');
+      setTrace('MainActivity.java (P91)',
+`Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+launcher.launch(intent);`);
+    }
+
+    function simReturnResult(message) {
+      showSimScreen('sim-main');
+      document.getElementById('sim-txtResult').textContent = message;
+      setTrace('SecondActivity.java (P92) → MainActivity.java (P90)',
+`// In SecondActivity:
+Intent result = new Intent();
+result.putExtra("resultData", "${message}");
+setResult(RESULT_OK, result);
+finish();
+
+// Returned to MainActivity:
+txtResult.setText("${message}");`);
+      showToast('Result returned: RESULT_OK');
+    }
+
+    function simCancelSecond() {
+      showSimScreen('sim-main');
+      setTrace('MainActivity.java',
+`// User pressed back / cancelled
+// result.getResultCode() == RESULT_CANCELED
+// txtResult remains unchanged.`);
+      showToast('Returned with RESULT_CANCELED');
+    }
+
+    function simOpenSms() {
+      const phone = document.getElementById('sim-phone').value.trim() || '0123456789';
+      const body = document.getElementById('sim-sms-body').value.trim() || 'Hello, this is a test message.';
+      document.getElementById('sms-preview-to').textContent = phone;
+      document.getElementById('sms-preview-body').textContent = body;
+      showSimScreen('sim-sms');
+      setTrace('MainActivity.java (P93)',
+`Intent intent = new Intent(Intent.ACTION_SENDTO);
+intent.setData(Uri.parse("smsto:${phone}"));
+intent.putExtra("sms_body", "${body}");
+startActivity(intent);`);
+    }
+
+    function simSendSmsManual() {
+      showToast('SMS sent manually by user!');
+      setTrace('Messages App', '// User reviewed and tapped Send manually.');
+    }
+
+    function simBackToMainFromSms() {
+      showSimScreen('sim-main');
+      setTrace('MainActivity.java', '// Returned to MainActivity from Messages app.');
+    }
+
+    function simResetMain() {
+      showSimScreen('sim-main');
+    }
+
+    // ---- Workbook Answer Toggles ----
+    function toggleAnswer(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    let allAnswersVisible = false;
+    function toggleAllAnswers() {
+      allAnswersVisible = !allAnswersVisible;
+      ['ans-1', 'ans-2', 'ans-3', 'ans-4'].forEach(id => {
+        const el = document.getElementById(id);
+        if (allAnswersVisible) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
