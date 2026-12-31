@@ -264,14 +264,14 @@
                     <input type="text" id="search-input" oninput="filterSessions()" placeholder="Cari nombor sesi, content link atau kategori..." class="w-full pl-10 pr-4 py-2 text-base sketch-input focus:outline-none focus:bg-white">
                 </div>
                 <select id="status-filter" onchange="filterSessions()" class="px-4 py-2 text-base font-bold sketch-input focus:outline-none focus:bg-white cursor-pointer">
-                    <option value="all">Semua Sesi (20)</option>
+                    <option value="all">Semua Sesi (28)</option>
                     <option value="linked">Telah Dipautkan</option>
                     <option value="upcoming">Akan Dikemaskini</option>
                 </select>
             </div>
         </section>
 
-        <!-- Grid 20 Slot Sesi Pembelajaran -->
+        <!-- Grid 28 Slot Sesi Pembelajaran -->
         <section id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Kad sesi dijana secara dinamik oleh JavaScript -->
         </section>
@@ -606,7 +606,11 @@
             13: "https://farihan-ptss.github.io/dfp40453/s13.html",
             14: "https://farihan-ptss.github.io/dfp40453/s14.html",
             15: "https://farihan-ptss.github.io/dfp40453/s15.html",
-            16: "https://farihan-ptss.github.io/dfp40453/s16.html"
+            16: "https://farihan-ptss.github.io/dfp40453/s16.html",
+            17: "https://farihan-ptss.github.io/dfp40453/s11.html",
+            18: "https://farihan-ptss.github.io/dfp40453/s12.html",
+            19: "https://farihan-ptss.github.io/dfp40453/s13.html",
+            20: "https://farihan-ptss.github.io/dfp40453/s14.html"
         };
 
         // Tajuk Content Link awal bagi sesi tertentu
@@ -625,12 +629,16 @@
             12: "Interactive UI & Event Handling",
             13: "List & Adapter (RecyclerView / ListView)",
             14: "Graphics & Multimedia (Audio)",
-            15: "Data Persistence: SharedPreferences",
-            16: "Intent and Activity Navigation"
+            15: "Options Menu and PopupMenu",
+            16: "Intent and Activity Navigation",
+            17: "Passing Data Between Activities",
+            18: "Activity Result API and Telephony/SMS",
+            19: "Graphics and Animation",
+            20: "Multimedia – Audio and Video"
         };
 
-        // Bina array 20 sesi dengan Content Link
-        let sessions = Array.from({ length: 20 }, (_, index) => {
+        // Bina array 28 sesi dengan Content Link
+        let sessions = Array.from({ length: 28 }, (_, index) => {
             const num = index + 1;
             const formattedNum = num < 10 ? `0${num}` : `${num}`;
             const link = presetLinks[num] || "";
@@ -808,9 +816,21 @@
                 const badgeClass = getCategoryBadgeStyle(session.category);
                 // Selang-seli bentuk sempadan lakaran tangan supaya nampak organik
                 const boxStyle = idx % 2 === 0 ? 'sketch-box' : 'sketch-box-alt';
+                // Warna khusus mengikut kumpulan sesi
+                let cardBgClass = 'bg-white';
+                let isDarkCard = false;
+                if (session.id <= 7) {
+                    cardBgClass = 'bg-emerald-100';
+                } else if (session.id >= 21 && session.id <= 27) {
+                    cardBgClass = 'bg-[#800020] text-white';
+                    isDarkCard = true;
+                } else if (session.id === 28) {
+                    cardBgClass = 'bg-purple-700 text-white';
+                    isDarkCard = true;
+                }
 
                 const card = document.createElement('div');
-                card.className = `${boxStyle} sketch-card p-5 bg-white flex flex-col justify-between cursor-pointer relative group`;
+                card.className = `${boxStyle} sketch-card p-5 ${cardBgClass} flex flex-col justify-between cursor-pointer relative group`;
                 card.onclick = () => openSessionModal(session.id);
 
                 // Paparan kawasan Content Link
@@ -823,8 +843,8 @@
                            <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">Content Link:</span>
                            <h3 class="font-heading font-bold text-slate-900 text-base leading-snug mt-0.5 break-words">${contentLinkLabel}</h3>
                        </div>`
-                    : `<div class="my-2 py-2.5 px-3 border-2 border-dashed border-slate-400 rounded-lg bg-sketch-paper/80 text-center">
-                           <p class="font-mono text-xs font-bold text-slate-500 uppercase tracking-wide">
+                    : `<div class="my-2 py-2.5 px-3 border-2 border-dashed ${isDarkCard ? 'border-white/50 bg-white/10' : 'border-slate-400 bg-sketch-paper/80'} rounded-lg text-center">
+                           <p class="font-mono text-xs font-bold ${isDarkCard ? 'text-white/90' : 'text-slate-500'} uppercase tracking-wide">
                                [ Content Link Akan Dikemaskini ]
                            </p>
                        </div>`;
@@ -866,7 +886,7 @@
                         ${titleDisplay}
 
                         <!-- Catatan Ringkas -->
-                        <p class="text-sm text-slate-600 line-clamp-2 leading-relaxed mt-2">
+                        <p class="text-sm ${isDarkCard ? 'text-white/85' : 'text-slate-600'} line-clamp-2 leading-relaxed mt-2">
                             ${session.notes}
                         </p>
 
@@ -875,9 +895,9 @@
                     </div>
 
                     <!-- Bahagian Bawah Kad -->
-                    <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-300 flex items-center justify-between text-sm">
-                        <span class="font-mono text-xs text-slate-500 font-bold">Slot #${session.id}</span>
-                        <span class="text-slate-900 font-bold group-hover:underline flex items-center gap-1.5">
+                    <div class="mt-4 pt-3 border-t-2 border-dashed ${isDarkCard ? 'border-white/40' : 'border-slate-300'} flex items-center justify-between text-sm">
+                        <span class="font-mono text-xs ${isDarkCard ? 'text-white/80' : 'text-slate-500'} font-bold">Slot #${session.id}</span>
+                        <span class="${isDarkCard ? 'text-white' : 'text-slate-900'} font-bold group-hover:underline flex items-center gap-1.5">
                             <span>Isi / Kemaskini</span>
                             <i class="fa-solid fa-pencil text-xs"></i>
                         </span>
